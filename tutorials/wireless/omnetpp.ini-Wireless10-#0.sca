@@ -1,8 +1,8 @@
 version 3
-run Wireless10-0-20261118-19:00:04-6145
+run Wireless10-0-20261128-22:38:42-1015603
 attr configname Wireless10
-attr datetime 20261118-19:00:04
-attr datetimef 20261118-190004
+attr datetime 20261128-22:38:42
+attr datetimef 20261128-223842
 attr experiment Wireless10
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,14 +10,14 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network WirelessB
-attr processid 6145
+attr processid 1015603
 attr repetition 0
 attr replication #0
 attr resultdir results
 attr runnumber 0
 attr seedset 0
 config **.param-recording false
-config image-path /home/runner/work/inet/inet/inet/images
+config image-path /opt/workspace-opt/inet-manet-rebase-20261128.jiamCT/model/images
 config output-scalar-file results/omnetpp.ini-Wireless10-#0.sca
 config output-scalar-precision 17
 config output-vector-file results/omnetpp.ini-Wireless10-#0.vec
@@ -30,12 +30,16 @@ config *.configurator.addStaticRoutes false
 config *.host*.typename AodvRouter
 config *.hostB.wlan[0].radio.displayCommunicationRange true
 config *.visualizer.dataLinkVisualizer.packetFilter "\"AODV*\""
+config description "Configuring node movements"
+config extends Wireless08
 config *.hostR*.mobility.typename LinearMobility
 config *.hostR*.mobility.speed 12mps
 config *.hostR*.mobility.initialMovementHeading 270deg
 config *.host*.wlan[0].queue.packetCapacity 10
 config *.visualizer.mobilityVisualizer.displayVelocities true
 config *.visualizer.mobilityVisualizer.displayMovementTrails true
+config description "Modeling energy consumption"
+config extends Wireless07
 config *.host*.wlan[0].radio.energyConsumer.typename StateBasedEpEnergyConsumer
 config *.host*.wlan[0].radio.energyConsumer.offPowerConsumption 0mW
 config *.host*.wlan[0].radio.energyConsumer.sleepPowerConsumption 1mW
@@ -49,15 +53,25 @@ config *.host*.energyStorage.typename IdealEpEnergyStorage
 config *.host*.wlan[0].radio.displayInterferenceRange false
 config *.hostR1.wlan[0].radio.displayCommunicationRange false
 config *.visualizer.mediumVisualizer.displaySignals false
+config description "Turning on ACKs in CSMA"
+config extends Wireless06
 config *.host*.wlan[0].mac.useAck true
+config description "Using CSMA to better utilize the medium"
+config extends Wireless05
 config *.host*.wlan[0].typename WirelessInterface
 config *.host*.wlan[0].radio.typename GenericRadio
 config *.host*.wlan[0].mac.typename CsmaCaMac
 config *.host*.wlan[0].mac.ackTimeout 300us
 config *.host*.wlan[0].queue.typename DropTailQueue
+config *.host*.wlan[0].queue.packetCapacity -1
+config description "Taking interference into account"
+config extends Wireless04
 config *.host*.wlan[0].radio.receiver.ignoreInterference false
 config *.host*.wlan[0].radio.transmitter.analogModel.interferenceRange 500m
 config *.hostA.wlan[0].radio.displayInterferenceRange true
+config *.visualizer.dataLinkVisualizer.packetFilter "\"\""
+config description "Setting up static routing"
+config extends Wireless03
 config *.host*.forwarding true
 config *.configurator.config "xml(\"<config><interface hosts='**' address='10.0.0.x' netmask='255.255.255.0'/><autoroute metric='errorRate'/></config>\")"
 config *.configurator.optimizeRoutes false
@@ -68,11 +82,21 @@ config *.visualizer.networkRouteVisualizer.displayRoutes true
 config *.visualizer.*LinkVisualizer.lineShift 0
 config *.visualizer.networkRouteVisualizer.lineShift 0
 config *.visualizer.networkRouteVisualizer.packetFilter "\"UDPData*\""
+config description "Adding more nodes and decreasing the communication range"
+config extends Wireless02
 config network WirelessB
 config *.host*.wlan[0].radio.transmitter.analogModel.communicationRange 250m
+config *.hostR1.wlan[0].radio.displayCommunicationRange true
+config description "Setting up some animations"
+config extends Wireless01
 config *.hostA.wlan[0].radio.displayCommunicationRange true
 config *.visualizer.sceneVisualizer.descriptionFigure "\"title\""
+config *.visualizer.mediumVisualizer.displaySignals true
+config *.visualizer.physicalLinkVisualizer.displayLinks true
 config *.visualizer.physicalLinkVisualizer.packetFilter "\"UDPData*\""
+config description "Two hosts communicating wirelessly"
+config network WirelessA
+config sim-time-limit 20s
 config *.radioMedium.signalAnalogRepresentation "\"unitDisk\""
 config *.host*.ipv4.arp.typename GlobalArp
 config *.hostA.numApps 1
@@ -85,25 +109,29 @@ config *.hostA.app[0].packetName "\"UDPData\""
 config *.hostB.numApps 1
 config *.hostB.app[0].typename UdpSink
 config *.hostB.app[0].localPort 5000
+config *.host*.wlan[0].typename AckingWirelessInterface
+config *.host*.wlan[0].mac.useAck false
 config *.host*.wlan[0].mac.fullDuplex false
 config *.host*.wlan[0].radio.signalAnalogRepresentation "\"unitDisk\""
+config *.host*.wlan[0].radio.transmitter.analogModel.communicationRange 500m
+config *.host*.wlan[0].radio.receiver.ignoreInterference true
 config *.host*.wlan[0].mac.headerLength 23B
 config *.host*.**.bitrate 1Mbps
 
-scalar WirelessB.radioMedium.propagation "Arrival computation count" 16968
-scalar WirelessB.radioMedium "transmission count" 4242
-scalar WirelessB.radioMedium "signal send count" 16968
-scalar WirelessB.radioMedium "reception computation count" 16968
-scalar WirelessB.radioMedium "interference computation count" 54605
-scalar WirelessB.radioMedium "reception decision computation count" 11110
-scalar WirelessB.radioMedium "listening decision computation count" 26685
-scalar WirelessB.radioMedium "reception cache hit" 83.28012297505025
+scalar WirelessB.radioMedium.propagation "Arrival computation count" 16948
+scalar WirelessB.radioMedium "transmission count" 4237
+scalar WirelessB.radioMedium "signal send count" 16948
+scalar WirelessB.radioMedium "reception computation count" 16948
+scalar WirelessB.radioMedium "interference computation count" 54536
+scalar WirelessB.radioMedium "reception decision computation count" 11096
+scalar WirelessB.radioMedium "listening decision computation count" 26650
+scalar WirelessB.radioMedium "reception cache hit" 83.28022492970946
 scalar WirelessB.radioMedium "interference cache hit" 66.66666666666667
 scalar WirelessB.radioMedium "noise cache hit" 0
 scalar WirelessB.radioMedium "snir cache hit" 50
 scalar WirelessB.radioMedium "reception decision cache hit" 50
 scalar WirelessB.radioMedium "reception result cache hit" 0
-scalar WirelessB.hostA.energyStorage residualEnergyCapacity:last -0.9534808090088844
+scalar WirelessB.hostA.energyStorage residualEnergyCapacity:last -0.9573339242656846
 scalar WirelessB.hostA.lo[0].lo rcvdPkFromHl:count 0
 scalar WirelessB.hostA.lo[0].lo rcvdPkFromHl:sum(packetBytes) 0
 scalar WirelessB.hostA.lo[0].lo passedUpPk:count 0
@@ -112,38 +140,38 @@ scalar WirelessB.hostA.lo[0] packetDropInterfaceDown:count 0
 scalar WirelessB.hostA.lo[0] packetDropInterfaceDown:sum(packetBytes) 0
 scalar WirelessB.hostA.lo[0] packetDropNoCarrier:count 0
 scalar WirelessB.hostA.lo[0] packetDropNoCarrier:sum(packetBytes) 0
-scalar WirelessB.hostA.wlan[0].queue queueLength:last 9
+scalar WirelessB.hostA.wlan[0].queue queueLength:last 10
 scalar WirelessB.hostA.wlan[0].queue queueLength:max 10
-scalar WirelessB.hostA.wlan[0].queue queueLength:timeavg 8.648783963081751
-scalar WirelessB.hostA.wlan[0].queue queueBitLength:last 74016
+scalar WirelessB.hostA.wlan[0].queue queueLength:timeavg 8.73348604487895
+scalar WirelessB.hostA.wlan[0].queue queueBitLength:last 82240
 scalar WirelessB.hostA.wlan[0].queue queueBitLength:max 82240
-scalar WirelessB.hostA.wlan[0].queue queueBitLength:timeavg 69853.50605350468
-scalar WirelessB.hostA.wlan[0].queue outgoingPackets:count 876
-scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:sum 7165216
-scalar WirelessB.hostA.wlan[0].queue incomingPackets:count 1582
-scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:sum 12963552
-scalar WirelessB.hostA.wlan[0].queue droppedPacketsQueueOverflow:count 697
-scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:sum 5724320
-scalar WirelessB.hostA.wlan[0].mac numRetry 140
-scalar WirelessB.hostA.wlan[0].mac numSentWithoutRetry 801
+scalar WirelessB.hostA.wlan[0].queue queueBitLength:timeavg 70550.09597420486
+scalar WirelessB.hostA.wlan[0].queue outgoingPackets:count 877
+scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:sum 7173440
+scalar WirelessB.hostA.wlan[0].queue incomingPackets:count 1586
+scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:sum 12996448
+scalar WirelessB.hostA.wlan[0].queue droppedPacketsQueueOverflow:count 699
+scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:sum 5740768
+scalar WirelessB.hostA.wlan[0].mac numRetry 144
+scalar WirelessB.hostA.wlan[0].mac numSentWithoutRetry 797
 scalar WirelessB.hostA.wlan[0].mac numGivenUp 11
-scalar WirelessB.hostA.wlan[0].mac numCollision 13
-scalar WirelessB.hostA.wlan[0].mac numSent 859
-scalar WirelessB.hostA.wlan[0].mac numReceived 4
+scalar WirelessB.hostA.wlan[0].mac numCollision 11
+scalar WirelessB.hostA.wlan[0].mac numSent 860
+scalar WirelessB.hostA.wlan[0].mac numReceived 2
 scalar WirelessB.hostA.wlan[0].mac numSentBroadcast 5
 scalar WirelessB.hostA.wlan[0].mac numReceivedBroadcast 5
-scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:count 13
-scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:sum(packetBytes) 12735
-scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:count 830
-scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:sum(packetBytes) 875650
+scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:count 11
+scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:sum(packetBytes) 11605
+scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:count 827
+scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:sum(packetBytes) 872485
 scalar WirelessB.hostA.wlan[0].mac packetDropQueueOverflow:count 0
 scalar WirelessB.hostA.wlan[0].mac packetDropQueueOverflow:sum(packetBytes) 0
 scalar WirelessB.hostA.wlan[0].mac packetDropRetryLimitReached:count 11
 scalar WirelessB.hostA.wlan[0].mac packetDropRetryLimitReached:sum(packetBytes) 11605
 scalar WirelessB.hostA.wlan[0].mac linkBroken:count 11
-scalar WirelessB.hostA.wlan[0].radio radioMode:count 2041
-scalar WirelessB.hostA.wlan[0].radio receptionState:count 8403
-scalar WirelessB.hostA.wlan[0].radio transmissionState:count 4076
+scalar WirelessB.hostA.wlan[0].radio radioMode:count 2047
+scalar WirelessB.hostA.wlan[0].radio receptionState:count 8394
+scalar WirelessB.hostA.wlan[0].radio transmissionState:count 4088
 scalar WirelessB.hostA.wlan[0] packetDropInterfaceDown:count 0
 scalar WirelessB.hostA.wlan[0] packetDropInterfaceDown:sum(packetBytes) 0
 scalar WirelessB.hostA.wlan[0] packetDropNoCarrier:count 0
@@ -164,20 +192,20 @@ scalar WirelessB.hostA.ipv4.ip packetDropPacketTooBig:count 0
 scalar WirelessB.hostA.ipv4.ip packetDropPacketTooBig:sum(packetBytes) 0
 scalar WirelessB.hostA.ipv4.ip packetDropUndefined:count 0
 scalar WirelessB.hostA.ipv4.ip packetDropUndefined:sum(packetBytes) 0
-scalar WirelessB.hostA.udp packetReceived:count 9
-scalar WirelessB.hostA.udp packetReceived:sum(packetBytes) 272
-scalar WirelessB.hostA.udp packetSent:count 1582
-scalar WirelessB.hostA.udp packetSent:sum(packetBytes) 1588804
-scalar WirelessB.hostA.udp passedUpPk:count 9
+scalar WirelessB.hostA.udp packetReceived:count 7
+scalar WirelessB.hostA.udp packetReceived:sum(packetBytes) 216
+scalar WirelessB.hostA.udp packetSent:count 1586
+scalar WirelessB.hostA.udp packetSent:sum(packetBytes) 1592836
+scalar WirelessB.hostA.udp passedUpPk:count 7
 scalar WirelessB.hostA.udp droppedPkWrongPort:count 0
 scalar WirelessB.hostA.udp droppedPkBadChecksum:count 0
-scalar WirelessB.hostA.app[0] "packets sent" 1576
+scalar WirelessB.hostA.app[0] "packets sent" 1580
 scalar WirelessB.hostA.app[0] "packets received" 0
 scalar WirelessB.hostA.app[0] packetReceived:count 0
 scalar WirelessB.hostA.app[0] packetReceived:sum(packetBytes) 0
-scalar WirelessB.hostA.app[0] packetSent:count 1576
-scalar WirelessB.hostA.app[0] packetSent:sum(packetBytes) 1576000
-scalar WirelessB.hostB.energyStorage residualEnergyCapacity:last -0.1544452155613404
+scalar WirelessB.hostA.app[0] packetSent:count 1580
+scalar WirelessB.hostA.app[0] packetSent:sum(packetBytes) 1580000
+scalar WirelessB.hostB.energyStorage residualEnergyCapacity:last -0.15467212413368392
 scalar WirelessB.hostB.lo[0].lo rcvdPkFromHl:count 0
 scalar WirelessB.hostB.lo[0].lo rcvdPkFromHl:sum(packetBytes) 0
 scalar WirelessB.hostB.lo[0].lo passedUpPk:count 0
@@ -201,13 +229,13 @@ scalar WirelessB.hostB.wlan[0].queue droppedPacketLengthsQueueOverflow:sum 0
 scalar WirelessB.hostB.wlan[0].mac numRetry 0
 scalar WirelessB.hostB.wlan[0].mac numSentWithoutRetry 2
 scalar WirelessB.hostB.wlan[0].mac numGivenUp 0
-scalar WirelessB.hostB.wlan[0].mac numCollision 60
+scalar WirelessB.hostB.wlan[0].mac numCollision 63
 scalar WirelessB.hostB.wlan[0].mac numSent 2
 scalar WirelessB.hostB.wlan[0].mac numReceived 822
 scalar WirelessB.hostB.wlan[0].mac numSentBroadcast 0
 scalar WirelessB.hostB.wlan[0].mac numReceivedBroadcast 2
-scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:count 60
-scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:sum(packetBytes) 60360
+scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:count 63
+scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:sum(packetBytes) 65485
 scalar WirelessB.hostB.wlan[0].mac packetDropNotAddressedToUs:count 4
 scalar WirelessB.hostB.wlan[0].mac packetDropNotAddressedToUs:sum(packetBytes) 300
 scalar WirelessB.hostB.wlan[0].mac packetDropQueueOverflow:count 0
@@ -216,7 +244,7 @@ scalar WirelessB.hostB.wlan[0].mac packetDropRetryLimitReached:count 0
 scalar WirelessB.hostB.wlan[0].mac packetDropRetryLimitReached:sum(packetBytes) 0
 scalar WirelessB.hostB.wlan[0].mac linkBroken:count 0
 scalar WirelessB.hostB.wlan[0].radio radioMode:count 1651
-scalar WirelessB.hostB.wlan[0].radio receptionState:count 8388
+scalar WirelessB.hostB.wlan[0].radio receptionState:count 8379
 scalar WirelessB.hostB.wlan[0].radio transmissionState:count 3296
 scalar WirelessB.hostB.wlan[0] packetDropInterfaceDown:count 0
 scalar WirelessB.hostB.wlan[0] packetDropInterfaceDown:sum(packetBytes) 0
@@ -247,7 +275,7 @@ scalar WirelessB.hostB.udp droppedPkWrongPort:count 0
 scalar WirelessB.hostB.udp droppedPkBadChecksum:count 0
 scalar WirelessB.hostB.app[0] packetReceived:count 822
 scalar WirelessB.hostB.app[0] packetReceived:sum(packetBytes) 822000
-scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:last -0.6707937224945871
+scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:last -0.6708441492314413
 scalar WirelessB.hostR1.lo[0].lo rcvdPkFromHl:count 0
 scalar WirelessB.hostR1.lo[0].lo rcvdPkFromHl:sum(packetBytes) 0
 scalar WirelessB.hostR1.lo[0].lo passedUpPk:count 0
@@ -271,22 +299,22 @@ scalar WirelessB.hostR1.wlan[0].queue droppedPacketLengthsQueueOverflow:sum 1069
 scalar WirelessB.hostR1.wlan[0].mac numRetry 70
 scalar WirelessB.hostR1.wlan[0].mac numSentWithoutRetry 525
 scalar WirelessB.hostR1.wlan[0].mac numGivenUp 6
-scalar WirelessB.hostR1.wlan[0].mac numCollision 47
+scalar WirelessB.hostR1.wlan[0].mac numCollision 49
 scalar WirelessB.hostR1.wlan[0].mac numSent 553
 scalar WirelessB.hostR1.wlan[0].mac numReceived 572
 scalar WirelessB.hostR1.wlan[0].mac numSentBroadcast 5
 scalar WirelessB.hostR1.wlan[0].mac numReceivedBroadcast 6
-scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:count 47
-scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:sum(packetBytes) 47625
-scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:count 554
-scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:sum(packetBytes) 578590
+scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:count 49
+scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:sum(packetBytes) 51695
+scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:count 549
+scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:sum(packetBytes) 575275
 scalar WirelessB.hostR1.wlan[0].mac packetDropQueueOverflow:count 0
 scalar WirelessB.hostR1.wlan[0].mac packetDropQueueOverflow:sum(packetBytes) 0
 scalar WirelessB.hostR1.wlan[0].mac packetDropRetryLimitReached:count 6
 scalar WirelessB.hostR1.wlan[0].mac packetDropRetryLimitReached:sum(packetBytes) 6330
 scalar WirelessB.hostR1.wlan[0].mac linkBroken:count 6
 scalar WirelessB.hostR1.wlan[0].radio radioMode:count 2415
-scalar WirelessB.hostR1.wlan[0].radio receptionState:count 8405
+scalar WirelessB.hostR1.wlan[0].radio receptionState:count 8394
 scalar WirelessB.hostR1.wlan[0].radio transmissionState:count 4824
 scalar WirelessB.hostR1.wlan[0] packetDropInterfaceDown:count 0
 scalar WirelessB.hostR1.wlan[0] packetDropInterfaceDown:sum(packetBytes) 0
@@ -315,7 +343,7 @@ scalar WirelessB.hostR1.udp packetSent:sum(packetBytes) 184
 scalar WirelessB.hostR1.udp passedUpPk:count 7
 scalar WirelessB.hostR1.udp droppedPkWrongPort:count 0
 scalar WirelessB.hostR1.udp droppedPkBadChecksum:count 0
-scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:last -0.43447341890366487
+scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:last -0.429749170624518
 scalar WirelessB.hostR2.lo[0].lo rcvdPkFromHl:count 0
 scalar WirelessB.hostR2.lo[0].lo rcvdPkFromHl:sum(packetBytes) 0
 scalar WirelessB.hostR2.lo[0].lo passedUpPk:count 0
@@ -326,26 +354,26 @@ scalar WirelessB.hostR2.lo[0] packetDropNoCarrier:count 0
 scalar WirelessB.hostR2.lo[0] packetDropNoCarrier:sum(packetBytes) 0
 scalar WirelessB.hostR2.wlan[0].queue queueLength:last 1
 scalar WirelessB.hostR2.wlan[0].queue queueLength:max 10
-scalar WirelessB.hostR2.wlan[0].queue queueLength:timeavg 0.91775558446555
+scalar WirelessB.hostR2.wlan[0].queue queueLength:timeavg 1.37693577446385
 scalar WirelessB.hostR2.wlan[0].queue queueBitLength:last 8224
 scalar WirelessB.hostR2.wlan[0].queue queueBitLength:max 82240
-scalar WirelessB.hostR2.wlan[0].queue queueBitLength:timeavg 7512.414192843896
-scalar WirelessB.hostR2.wlan[0].queue outgoingPackets:count 286
-scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:sum 2297312
-scalar WirelessB.hostR2.wlan[0].queue incomingPackets:count 296
-scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:sum 2379552
-scalar WirelessB.hostR2.wlan[0].queue droppedPacketsQueueOverflow:count 9
-scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:sum 74016
-scalar WirelessB.hostR2.wlan[0].mac numRetry 31
-scalar WirelessB.hostR2.wlan[0].mac numSentWithoutRetry 253
+scalar WirelessB.hostR2.wlan[0].queue queueBitLength:timeavg 11322.613879338347
+scalar WirelessB.hostR2.wlan[0].queue outgoingPackets:count 281
+scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:sum 2271872
+scalar WirelessB.hostR2.wlan[0].queue incomingPackets:count 295
+scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:sum 2387008
+scalar WirelessB.hostR2.wlan[0].queue droppedPacketsQueueOverflow:count 13
+scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:sum 106912
+scalar WirelessB.hostR2.wlan[0].mac numRetry 27
+scalar WirelessB.hostR2.wlan[0].mac numSentWithoutRetry 250
 scalar WirelessB.hostR2.wlan[0].mac numGivenUp 0
-scalar WirelessB.hostR2.wlan[0].mac numCollision 46
-scalar WirelessB.hostR2.wlan[0].mac numSent 281
-scalar WirelessB.hostR2.wlan[0].mac numReceived 292
+scalar WirelessB.hostR2.wlan[0].mac numCollision 52
+scalar WirelessB.hostR2.wlan[0].mac numSent 276
+scalar WirelessB.hostR2.wlan[0].mac numReceived 293
 scalar WirelessB.hostR2.wlan[0].mac numSentBroadcast 4
 scalar WirelessB.hostR2.wlan[0].mac numReceivedBroadcast 10
-scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:count 46
-scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:sum(packetBytes) 47554
+scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:count 52
+scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:sum(packetBytes) 53884
 scalar WirelessB.hostR2.wlan[0].mac packetDropNotAddressedToUs:count 1528
 scalar WirelessB.hostR2.wlan[0].mac packetDropNotAddressedToUs:sum(packetBytes) 1611060
 scalar WirelessB.hostR2.wlan[0].mac packetDropQueueOverflow:count 0
@@ -353,9 +381,9 @@ scalar WirelessB.hostR2.wlan[0].mac packetDropQueueOverflow:sum(packetBytes) 0
 scalar WirelessB.hostR2.wlan[0].mac packetDropRetryLimitReached:count 0
 scalar WirelessB.hostR2.wlan[0].mac packetDropRetryLimitReached:sum(packetBytes) 0
 scalar WirelessB.hostR2.wlan[0].mac linkBroken:count 0
-scalar WirelessB.hostR2.wlan[0].radio radioMode:count 1220
-scalar WirelessB.hostR2.wlan[0].radio receptionState:count 8399
-scalar WirelessB.hostR2.wlan[0].radio transmissionState:count 2434
+scalar WirelessB.hostR2.wlan[0].radio radioMode:count 1203
+scalar WirelessB.hostR2.wlan[0].radio receptionState:count 8392
+scalar WirelessB.hostR2.wlan[0].radio transmissionState:count 2400
 scalar WirelessB.hostR2.wlan[0] packetDropInterfaceDown:count 0
 scalar WirelessB.hostR2.wlan[0] packetDropInterfaceDown:sum(packetBytes) 0
 scalar WirelessB.hostR2.wlan[0] packetDropNoCarrier:count 0
@@ -378,12 +406,12 @@ scalar WirelessB.hostR2.ipv4.ip packetDropUndefined:count 0
 scalar WirelessB.hostR2.ipv4.ip packetDropUndefined:sum(packetBytes) 0
 scalar WirelessB.hostR2.udp packetReceived:count 13
 scalar WirelessB.hostR2.udp packetReceived:sum(packetBytes) 404
-scalar WirelessB.hostR2.udp packetSent:count 7
-scalar WirelessB.hostR2.udp packetSent:sum(packetBytes) 212
+scalar WirelessB.hostR2.udp packetSent:count 5
+scalar WirelessB.hostR2.udp packetSent:sum(packetBytes) 156
 scalar WirelessB.hostR2.udp passedUpPk:count 13
 scalar WirelessB.hostR2.udp droppedPkWrongPort:count 0
 scalar WirelessB.hostR2.udp droppedPkBadChecksum:count 0
-scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:last -0.3869519275153145
+scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:last -0.3906534778402735
 scalar WirelessB.hostR3.lo[0].lo rcvdPkFromHl:count 0
 scalar WirelessB.hostR3.lo[0].lo rcvdPkFromHl:sum(packetBytes) 0
 scalar WirelessB.hostR3.lo[0].lo passedUpPk:count 0
@@ -392,38 +420,38 @@ scalar WirelessB.hostR3.lo[0] packetDropInterfaceDown:count 0
 scalar WirelessB.hostR3.lo[0] packetDropInterfaceDown:sum(packetBytes) 0
 scalar WirelessB.hostR3.lo[0] packetDropNoCarrier:count 0
 scalar WirelessB.hostR3.lo[0] packetDropNoCarrier:sum(packetBytes) 0
-scalar WirelessB.hostR3.wlan[0].queue queueLength:last 1
-scalar WirelessB.hostR3.wlan[0].queue queueLength:max 10
-scalar WirelessB.hostR3.wlan[0].queue queueLength:timeavg 1.08486716769185
-scalar WirelessB.hostR3.wlan[0].queue queueBitLength:last 8224
-scalar WirelessB.hostR3.wlan[0].queue queueBitLength:max 82240
-scalar WirelessB.hostR3.wlan[0].queue queueBitLength:timeavg 8919.934337027895
+scalar WirelessB.hostR3.wlan[0].queue queueLength:last 4
+scalar WirelessB.hostR3.wlan[0].queue queueLength:max 9
+scalar WirelessB.hostR3.wlan[0].queue queueLength:timeavg 1.00340551535695
+scalar WirelessB.hostR3.wlan[0].queue queueBitLength:last 32896
+scalar WirelessB.hostR3.wlan[0].queue queueBitLength:max 74016
+scalar WirelessB.hostR3.wlan[0].queue queueBitLength:timeavg 8249.993708225677
 scalar WirelessB.hostR3.wlan[0].queue outgoingPackets:count 275
 scalar WirelessB.hostR3.wlan[0].queue outgoingPacketLengths:sum 2230272
-scalar WirelessB.hostR3.wlan[0].queue incomingPackets:count 282
-scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:sum 2287840
-scalar WirelessB.hostR3.wlan[0].queue droppedPacketsQueueOverflow:count 6
-scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:sum 49344
-scalar WirelessB.hostR3.wlan[0].mac numRetry 31
-scalar WirelessB.hostR3.wlan[0].mac numSentWithoutRetry 245
+scalar WirelessB.hostR3.wlan[0].queue incomingPackets:count 279
+scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:sum 2263168
+scalar WirelessB.hostR3.wlan[0].queue droppedPacketsQueueOverflow:count 0
+scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:sum 0
+scalar WirelessB.hostR3.wlan[0].mac numRetry 34
+scalar WirelessB.hostR3.wlan[0].mac numSentWithoutRetry 242
 scalar WirelessB.hostR3.wlan[0].mac numGivenUp 0
-scalar WirelessB.hostR3.wlan[0].mac numCollision 46
+scalar WirelessB.hostR3.wlan[0].mac numCollision 45
 scalar WirelessB.hostR3.wlan[0].mac numSent 273
-scalar WirelessB.hostR3.wlan[0].mac numReceived 279
+scalar WirelessB.hostR3.wlan[0].mac numReceived 276
 scalar WirelessB.hostR3.wlan[0].mac numSentBroadcast 1
 scalar WirelessB.hostR3.wlan[0].mac numReceivedBroadcast 8
-scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:count 46
-scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:sum(packetBytes) 48530
-scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:count 604
-scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:sum(packetBytes) 632320
+scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:count 45
+scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:sum(packetBytes) 47475
+scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:count 602
+scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:sum(packetBytes) 632170
 scalar WirelessB.hostR3.wlan[0].mac packetDropQueueOverflow:count 0
 scalar WirelessB.hostR3.wlan[0].mac packetDropQueueOverflow:sum(packetBytes) 0
 scalar WirelessB.hostR3.wlan[0].mac packetDropRetryLimitReached:count 0
 scalar WirelessB.hostR3.wlan[0].mac packetDropRetryLimitReached:sum(packetBytes) 0
 scalar WirelessB.hostR3.wlan[0].mac linkBroken:count 0
-scalar WirelessB.hostR3.wlan[0].radio radioMode:count 1171
-scalar WirelessB.hostR3.wlan[0].radio receptionState:count 8399
-scalar WirelessB.hostR3.wlan[0].radio transmissionState:count 2336
+scalar WirelessB.hostR3.wlan[0].radio radioMode:count 1172
+scalar WirelessB.hostR3.wlan[0].radio receptionState:count 8388
+scalar WirelessB.hostR3.wlan[0].radio transmissionState:count 2338
 scalar WirelessB.hostR3.wlan[0] packetDropInterfaceDown:count 0
 scalar WirelessB.hostR3.wlan[0] packetDropInterfaceDown:sum(packetBytes) 0
 scalar WirelessB.hostR3.wlan[0] packetDropNoCarrier:count 0
@@ -458,10 +486,10 @@ scalar WirelessB.hostA.app[0] rcvdPkLifetime:stats:stddev nan
 scalar WirelessB.hostA.app[0] rcvdPkLifetime:stats:min nan
 scalar WirelessB.hostA.app[0] rcvdPkLifetime:stats:max nan
 scalar WirelessB.hostA.app[0] rcvdPkLifetime:stats:numbins 0
-scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:count 876
-scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:sumweights 876
-scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:mean 0.1955647142276564
-scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:stddev 0.12716708754980985
+scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:count 877
+scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:sumweights 877
+scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:mean 0.19771453295468644
+scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:stddev 0.1282701657311649
 scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:min 0
 scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:max 1.516748591949
 scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:numbins 76
@@ -469,10 +497,10 @@ scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:rangemin 0
 scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:rangemax 1.5200000000000002
 scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:underflows 0
 scalar WirelessB.hostA.wlan[0].queue queueingTime:histogram:overflows 0
-scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:histogram:count 876
-scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:histogram:sumweights 876
-scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:histogram:mean 8179.470319634704
-scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:histogram:stddev 588.0608503288535
+scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:histogram:count 877
+scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:histogram:sumweights 877
+scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:histogram:mean 8179.521094640821
+scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:histogram:stddev 587.7270268237437
 scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:histogram:min 416
 scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:histogram:max 8224
 scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:histogram:numbins 51
@@ -491,10 +519,10 @@ scalar WirelessB.hostA.wlan[0].queue flowQueueingTime:histogram:rangemin 0
 scalar WirelessB.hostA.wlan[0].queue flowQueueingTime:histogram:rangemax 1
 scalar WirelessB.hostA.wlan[0].queue flowQueueingTime:histogram:underflows 0
 scalar WirelessB.hostA.wlan[0].queue flowQueueingTime:histogram:overflows 0
-scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:count 1582
-scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:sumweights 1582
-scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:mean 8194.407079646018
-scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:stddev 479.7645122859966
+scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:count 1586
+scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:sumweights 1586
+scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:mean 8194.481715006305
+scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:stddev 479.16104914936517
 scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:min 416
 scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:max 8224
 scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:numbins 51
@@ -502,8 +530,8 @@ scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:rangemin 0
 scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:rangemax 10200
 scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:underflows 0
 scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram:overflows 0
-scalar WirelessB.hostA.wlan[0].radio minSnir:histogram:count 1715
-scalar WirelessB.hostA.wlan[0].radio minSnir:histogram:sumweights 1715
+scalar WirelessB.hostA.wlan[0].radio minSnir:histogram:count 1709
+scalar WirelessB.hostA.wlan[0].radio minSnir:histogram:sumweights 1709
 scalar WirelessB.hostA.wlan[0].radio minSnir:histogram:mean nan
 scalar WirelessB.hostA.wlan[0].radio minSnir:histogram:stddev nan
 scalar WirelessB.hostA.wlan[0].radio minSnir:histogram:min 0
@@ -512,11 +540,11 @@ scalar WirelessB.hostA.wlan[0].radio minSnir:histogram:numbins 50
 scalar WirelessB.hostA.wlan[0].radio minSnir:histogram:rangemin -0.5
 scalar WirelessB.hostA.wlan[0].radio minSnir:histogram:rangemax 0.5
 scalar WirelessB.hostA.wlan[0].radio minSnir:histogram:underflows 0
-scalar WirelessB.hostA.wlan[0].radio minSnir:histogram:overflows 1702
-scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:count 1715
-scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:sumweights 1715
-scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:mean 0.007580174927113703
-scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:stddev 0.08675888921379943
+scalar WirelessB.hostA.wlan[0].radio minSnir:histogram:overflows 1698
+scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:count 1709
+scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:sumweights 1709
+scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:mean 0.006436512580456407
+scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:stddev 0.07999267516823544
 scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:min 0
 scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:max 1
 scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:numbins 76
@@ -524,10 +552,10 @@ scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:rangemin -0.5
 scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:rangemax 1.02
 scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:underflows 0
 scalar WirelessB.hostA.wlan[0].radio packetErrorRate:histogram:overflows 0
-scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:count 1715
-scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:sumweights 1715
-scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:mean 0.007580174927113703
-scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:stddev 0.08675888921379943
+scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:count 1709
+scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:sumweights 1709
+scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:mean 0.006436512580456407
+scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:stddev 0.07999267516823544
 scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:min 0
 scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:max 1
 scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:numbins 76
@@ -535,10 +563,10 @@ scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:rangemin -0.5
 scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:rangemax 1.02
 scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:underflows 0
 scalar WirelessB.hostA.wlan[0].radio bitErrorRate:histogram:overflows 0
-scalar WirelessB.hostA.wlan[0].radio symbolErrorRate:histogram:count 1715
-scalar WirelessB.hostA.wlan[0].radio symbolErrorRate:histogram:sumweights 1715
-scalar WirelessB.hostA.wlan[0].radio symbolErrorRate:histogram:mean 0.007580174927113703
-scalar WirelessB.hostA.wlan[0].radio symbolErrorRate:histogram:stddev 0.08675888921379943
+scalar WirelessB.hostA.wlan[0].radio symbolErrorRate:histogram:count 1709
+scalar WirelessB.hostA.wlan[0].radio symbolErrorRate:histogram:sumweights 1709
+scalar WirelessB.hostA.wlan[0].radio symbolErrorRate:histogram:mean 0.006436512580456407
+scalar WirelessB.hostA.wlan[0].radio symbolErrorRate:histogram:stddev 0.07999267516823544
 scalar WirelessB.hostA.wlan[0].radio symbolErrorRate:histogram:min 0
 scalar WirelessB.hostA.wlan[0].radio symbolErrorRate:histogram:max 1
 scalar WirelessB.hostA.wlan[0].radio symbolErrorRate:histogram:numbins 76
@@ -600,11 +628,11 @@ scalar WirelessB.hostB.wlan[0].radio minSnir:histogram:numbins 50
 scalar WirelessB.hostB.wlan[0].radio minSnir:histogram:rangemin -0.5
 scalar WirelessB.hostB.wlan[0].radio minSnir:histogram:rangemax 0.5
 scalar WirelessB.hostB.wlan[0].radio minSnir:histogram:underflows 0
-scalar WirelessB.hostB.wlan[0].radio minSnir:histogram:overflows 1678
+scalar WirelessB.hostB.wlan[0].radio minSnir:histogram:overflows 1675
 scalar WirelessB.hostB.wlan[0].radio packetErrorRate:histogram:count 1738
 scalar WirelessB.hostB.wlan[0].radio packetErrorRate:histogram:sumweights 1738
-scalar WirelessB.hostB.wlan[0].radio packetErrorRate:histogram:mean 0.03452243958573072
-scalar WirelessB.hostB.wlan[0].radio packetErrorRate:histogram:stddev 0.18261935651862593
+scalar WirelessB.hostB.wlan[0].radio packetErrorRate:histogram:mean 0.03624856156501726
+scalar WirelessB.hostB.wlan[0].radio packetErrorRate:histogram:stddev 0.18696180193732684
 scalar WirelessB.hostB.wlan[0].radio packetErrorRate:histogram:min 0
 scalar WirelessB.hostB.wlan[0].radio packetErrorRate:histogram:max 1
 scalar WirelessB.hostB.wlan[0].radio packetErrorRate:histogram:numbins 2
@@ -614,8 +642,8 @@ scalar WirelessB.hostB.wlan[0].radio packetErrorRate:histogram:underflows 0
 scalar WirelessB.hostB.wlan[0].radio packetErrorRate:histogram:overflows 0
 scalar WirelessB.hostB.wlan[0].radio bitErrorRate:histogram:count 1738
 scalar WirelessB.hostB.wlan[0].radio bitErrorRate:histogram:sumweights 1738
-scalar WirelessB.hostB.wlan[0].radio bitErrorRate:histogram:mean 0.03452243958573072
-scalar WirelessB.hostB.wlan[0].radio bitErrorRate:histogram:stddev 0.18261935651862593
+scalar WirelessB.hostB.wlan[0].radio bitErrorRate:histogram:mean 0.03624856156501726
+scalar WirelessB.hostB.wlan[0].radio bitErrorRate:histogram:stddev 0.18696180193732684
 scalar WirelessB.hostB.wlan[0].radio bitErrorRate:histogram:min 0
 scalar WirelessB.hostB.wlan[0].radio bitErrorRate:histogram:max 1
 scalar WirelessB.hostB.wlan[0].radio bitErrorRate:histogram:numbins 2
@@ -625,8 +653,8 @@ scalar WirelessB.hostB.wlan[0].radio bitErrorRate:histogram:underflows 0
 scalar WirelessB.hostB.wlan[0].radio bitErrorRate:histogram:overflows 0
 scalar WirelessB.hostB.wlan[0].radio symbolErrorRate:histogram:count 1738
 scalar WirelessB.hostB.wlan[0].radio symbolErrorRate:histogram:sumweights 1738
-scalar WirelessB.hostB.wlan[0].radio symbolErrorRate:histogram:mean 0.03452243958573072
-scalar WirelessB.hostB.wlan[0].radio symbolErrorRate:histogram:stddev 0.18261935651862593
+scalar WirelessB.hostB.wlan[0].radio symbolErrorRate:histogram:mean 0.03624856156501726
+scalar WirelessB.hostB.wlan[0].radio symbolErrorRate:histogram:stddev 0.18696180193732684
 scalar WirelessB.hostB.wlan[0].radio symbolErrorRate:histogram:min 0
 scalar WirelessB.hostB.wlan[0].radio symbolErrorRate:histogram:max 1
 scalar WirelessB.hostB.wlan[0].radio symbolErrorRate:histogram:numbins 2
@@ -636,13 +664,13 @@ scalar WirelessB.hostB.wlan[0].radio symbolErrorRate:histogram:underflows 0
 scalar WirelessB.hostB.wlan[0].radio symbolErrorRate:histogram:overflows 0
 scalar WirelessB.hostB.app[0] endToEndDelay:histogram:count 822
 scalar WirelessB.hostB.app[0] endToEndDelay:histogram:sumweights 822
-scalar WirelessB.hostB.app[0] endToEndDelay:histogram:mean 0.345658536729253
-scalar WirelessB.hostB.app[0] endToEndDelay:histogram:stddev 0.19291701738019332
+scalar WirelessB.hostB.app[0] endToEndDelay:histogram:mean 0.3580306899700389
+scalar WirelessB.hostB.app[0] endToEndDelay:histogram:stddev 0.20189868594863825
 scalar WirelessB.hostB.app[0] endToEndDelay:histogram:min 0.051024837721
-scalar WirelessB.hostB.app[0] endToEndDelay:histogram:max 1.783364792464
-scalar WirelessB.hostB.app[0] endToEndDelay:histogram:numbins 60
+scalar WirelessB.hostB.app[0] endToEndDelay:histogram:max 1.7273513597949999
+scalar WirelessB.hostB.app[0] endToEndDelay:histogram:numbins 58
 scalar WirelessB.hostB.app[0] endToEndDelay:histogram:rangemin 0
-scalar WirelessB.hostB.app[0] endToEndDelay:histogram:rangemax 1.8000000000000003
+scalar WirelessB.hostB.app[0] endToEndDelay:histogram:rangemax 1.7400000000000004
 scalar WirelessB.hostB.app[0] endToEndDelay:histogram:underflows 0
 scalar WirelessB.hostB.app[0] endToEndDelay:histogram:overflows 0
 scalar WirelessB.hostR1.wlan[0].queue queueingTime:histogram:count 564
@@ -689,8 +717,8 @@ scalar WirelessB.hostR1.wlan[0].queue incomingPacketLengths:histogram:rangemin 0
 scalar WirelessB.hostR1.wlan[0].queue incomingPacketLengths:histogram:rangemax 10200
 scalar WirelessB.hostR1.wlan[0].queue incomingPacketLengths:histogram:underflows 0
 scalar WirelessB.hostR1.wlan[0].queue incomingPacketLengths:histogram:overflows 0
-scalar WirelessB.hostR1.wlan[0].radio minSnir:histogram:count 2303
-scalar WirelessB.hostR1.wlan[0].radio minSnir:histogram:sumweights 2303
+scalar WirelessB.hostR1.wlan[0].radio minSnir:histogram:count 2298
+scalar WirelessB.hostR1.wlan[0].radio minSnir:histogram:sumweights 2298
 scalar WirelessB.hostR1.wlan[0].radio minSnir:histogram:mean nan
 scalar WirelessB.hostR1.wlan[0].radio minSnir:histogram:stddev nan
 scalar WirelessB.hostR1.wlan[0].radio minSnir:histogram:min 0
@@ -699,11 +727,11 @@ scalar WirelessB.hostR1.wlan[0].radio minSnir:histogram:numbins 50
 scalar WirelessB.hostR1.wlan[0].radio minSnir:histogram:rangemin -0.5
 scalar WirelessB.hostR1.wlan[0].radio minSnir:histogram:rangemax 0.5
 scalar WirelessB.hostR1.wlan[0].radio minSnir:histogram:underflows 0
-scalar WirelessB.hostR1.wlan[0].radio minSnir:histogram:overflows 2256
-scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:count 2303
-scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:sumweights 2303
-scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:mean 0.02040816326530612
-scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:stddev 0.1414226099894094
+scalar WirelessB.hostR1.wlan[0].radio minSnir:histogram:overflows 2249
+scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:count 2298
+scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:sumweights 2298
+scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:mean 0.02132288946910357
+scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:stddev 0.14448982263324275
 scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:min 0
 scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:max 1
 scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:numbins 76
@@ -711,10 +739,10 @@ scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:rangemin -0.5
 scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:rangemax 1.02
 scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:underflows 0
 scalar WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram:overflows 0
-scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:count 2303
-scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:sumweights 2303
-scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:mean 0.02040816326530612
-scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:stddev 0.1414226099894094
+scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:count 2298
+scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:sumweights 2298
+scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:mean 0.02132288946910357
+scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:stddev 0.14448982263324275
 scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:min 0
 scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:max 1
 scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:numbins 76
@@ -722,10 +750,10 @@ scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:rangemin -0.5
 scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:rangemax 1.02
 scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:underflows 0
 scalar WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram:overflows 0
-scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:count 2303
-scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:sumweights 2303
-scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:mean 0.02040816326530612
-scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:stddev 0.1414226099894094
+scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:count 2298
+scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:sumweights 2298
+scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:mean 0.02132288946910357
+scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:stddev 0.14448982263324275
 scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:min 0
 scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:max 1
 scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:numbins 76
@@ -733,21 +761,21 @@ scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:rangemin -0.5
 scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:rangemax 1.02
 scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:underflows 0
 scalar WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram:overflows 0
-scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:count 286
-scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:sumweights 286
-scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:mean 0.06412642459073777
-scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:stddev 0.07072091920605332
+scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:count 281
+scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:sumweights 281
+scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:mean 0.09789909495230961
+scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:stddev 0.0912790254204858
 scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:min 0
-scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:max 0.304201253325
-scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:numbins 70
+scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:max 0.32327531586999997
+scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:numbins 81
 scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:rangemin 0
-scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:rangemax 0.35000000000000003
+scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:rangemax 0.405
 scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:underflows 0
 scalar WirelessB.hostR2.wlan[0].queue queueingTime:histogram:overflows 0
-scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:histogram:count 286
-scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:histogram:sumweights 286
-scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:histogram:mean 8032.55944055944
-scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:histogram:stddev 1210.7334336391386
+scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:histogram:count 281
+scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:histogram:sumweights 281
+scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:histogram:mean 8084.953736654804
+scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:histogram:stddev 1034.9124193424318
 scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:histogram:min 384
 scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:histogram:max 8224
 scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:histogram:numbins 51
@@ -766,10 +794,10 @@ scalar WirelessB.hostR2.wlan[0].queue flowQueueingTime:histogram:rangemin 0
 scalar WirelessB.hostR2.wlan[0].queue flowQueueingTime:histogram:rangemax 1
 scalar WirelessB.hostR2.wlan[0].queue flowQueueingTime:histogram:underflows 0
 scalar WirelessB.hostR2.wlan[0].queue flowQueueingTime:histogram:overflows 0
-scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:count 296
-scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:sumweights 296
-scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:mean 8039.027027027027
-scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:stddev 1190.5398516009946
+scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:count 295
+scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:sumweights 295
+scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:mean 8091.552542372881
+scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:stddev 1010.4051671590687
 scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:min 384
 scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:max 8224
 scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:numbins 51
@@ -777,8 +805,8 @@ scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:rangemin 0
 scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:rangemax 10200
 scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:underflows 0
 scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram:overflows 0
-scalar WirelessB.hostR2.wlan[0].radio minSnir:histogram:count 2731
-scalar WirelessB.hostR2.wlan[0].radio minSnir:histogram:sumweights 2731
+scalar WirelessB.hostR2.wlan[0].radio minSnir:histogram:count 2733
+scalar WirelessB.hostR2.wlan[0].radio minSnir:histogram:sumweights 2733
 scalar WirelessB.hostR2.wlan[0].radio minSnir:histogram:mean nan
 scalar WirelessB.hostR2.wlan[0].radio minSnir:histogram:stddev nan
 scalar WirelessB.hostR2.wlan[0].radio minSnir:histogram:min 0
@@ -787,11 +815,11 @@ scalar WirelessB.hostR2.wlan[0].radio minSnir:histogram:numbins 50
 scalar WirelessB.hostR2.wlan[0].radio minSnir:histogram:rangemin -0.5
 scalar WirelessB.hostR2.wlan[0].radio minSnir:histogram:rangemax 0.5
 scalar WirelessB.hostR2.wlan[0].radio minSnir:histogram:underflows 0
-scalar WirelessB.hostR2.wlan[0].radio minSnir:histogram:overflows 2685
-scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:count 2731
-scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:sumweights 2731
-scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:mean 0.016843647015745148
-scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:stddev 0.12870899145948808
+scalar WirelessB.hostR2.wlan[0].radio minSnir:histogram:overflows 2681
+scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:count 2733
+scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:sumweights 2733
+scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:mean 0.0190267105744603
+scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:stddev 0.13664379509769142
 scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:min 0
 scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:max 1
 scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:numbins 2
@@ -799,10 +827,10 @@ scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:rangemin 0
 scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:rangemax 2
 scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:underflows 0
 scalar WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram:overflows 0
-scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:count 2731
-scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:sumweights 2731
-scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:mean 0.016843647015745148
-scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:stddev 0.12870899145948808
+scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:count 2733
+scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:sumweights 2733
+scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:mean 0.0190267105744603
+scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:stddev 0.13664379509769142
 scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:min 0
 scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:max 1
 scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:numbins 2
@@ -810,10 +838,10 @@ scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:rangemin 0
 scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:rangemax 2
 scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:underflows 0
 scalar WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram:overflows 0
-scalar WirelessB.hostR2.wlan[0].radio symbolErrorRate:histogram:count 2731
-scalar WirelessB.hostR2.wlan[0].radio symbolErrorRate:histogram:sumweights 2731
-scalar WirelessB.hostR2.wlan[0].radio symbolErrorRate:histogram:mean 0.016843647015745148
-scalar WirelessB.hostR2.wlan[0].radio symbolErrorRate:histogram:stddev 0.12870899145948808
+scalar WirelessB.hostR2.wlan[0].radio symbolErrorRate:histogram:count 2733
+scalar WirelessB.hostR2.wlan[0].radio symbolErrorRate:histogram:sumweights 2733
+scalar WirelessB.hostR2.wlan[0].radio symbolErrorRate:histogram:mean 0.0190267105744603
+scalar WirelessB.hostR2.wlan[0].radio symbolErrorRate:histogram:stddev 0.13664379509769142
 scalar WirelessB.hostR2.wlan[0].radio symbolErrorRate:histogram:min 0
 scalar WirelessB.hostR2.wlan[0].radio symbolErrorRate:histogram:max 1
 scalar WirelessB.hostR2.wlan[0].radio symbolErrorRate:histogram:numbins 2
@@ -823,13 +851,13 @@ scalar WirelessB.hostR2.wlan[0].radio symbolErrorRate:histogram:underflows 0
 scalar WirelessB.hostR2.wlan[0].radio symbolErrorRate:histogram:overflows 0
 scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:count 275
 scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:sumweights 275
-scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:mean 0.07874643181172726
-scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:stddev 0.07108385094618108
+scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:mean 0.07255168023924727
+scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:stddev 0.06129825093066501
 scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:min 0
-scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:max 0.28752703984
-scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:numbins 72
+scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:max 0.277480482157
+scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:numbins 70
 scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:rangemin 0
-scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:rangemax 0.288
+scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:rangemax 0.35000000000000003
 scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:underflows 0
 scalar WirelessB.hostR3.wlan[0].queue queueingTime:histogram:overflows 0
 scalar WirelessB.hostR3.wlan[0].queue outgoingPacketLengths:histogram:count 275
@@ -854,10 +882,10 @@ scalar WirelessB.hostR3.wlan[0].queue flowQueueingTime:histogram:rangemin 0
 scalar WirelessB.hostR3.wlan[0].queue flowQueueingTime:histogram:rangemax 1
 scalar WirelessB.hostR3.wlan[0].queue flowQueueingTime:histogram:underflows 0
 scalar WirelessB.hostR3.wlan[0].queue flowQueueingTime:histogram:overflows 0
-scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:count 282
-scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:sumweights 282
-scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:mean 8112.90780141844
-scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:stddev 927.7864975647558
+scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:count 279
+scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:sumweights 279
+scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:mean 8111.713261648745
+scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:stddev 932.7069466990267
 scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:min 384
 scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:max 8224
 scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:numbins 51
@@ -865,8 +893,8 @@ scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:rangemin 0
 scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:rangemax 10200
 scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:underflows 0
 scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram:overflows 0
-scalar WirelessB.hostR3.wlan[0].radio minSnir:histogram:count 2623
-scalar WirelessB.hostR3.wlan[0].radio minSnir:histogram:sumweights 2623
+scalar WirelessB.hostR3.wlan[0].radio minSnir:histogram:count 2618
+scalar WirelessB.hostR3.wlan[0].radio minSnir:histogram:sumweights 2618
 scalar WirelessB.hostR3.wlan[0].radio minSnir:histogram:mean nan
 scalar WirelessB.hostR3.wlan[0].radio minSnir:histogram:stddev nan
 scalar WirelessB.hostR3.wlan[0].radio minSnir:histogram:min 0
@@ -875,11 +903,11 @@ scalar WirelessB.hostR3.wlan[0].radio minSnir:histogram:numbins 50
 scalar WirelessB.hostR3.wlan[0].radio minSnir:histogram:rangemin -0.5
 scalar WirelessB.hostR3.wlan[0].radio minSnir:histogram:rangemax 0.5
 scalar WirelessB.hostR3.wlan[0].radio minSnir:histogram:underflows 0
-scalar WirelessB.hostR3.wlan[0].radio minSnir:histogram:overflows 2577
-scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:count 2623
-scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:sumweights 2623
-scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:mean 0.017537171178040413
-scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:stddev 0.13128667098884267
+scalar WirelessB.hostR3.wlan[0].radio minSnir:histogram:overflows 2573
+scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:count 2618
+scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:sumweights 2618
+scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:mean 0.017188693659281894
+scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:stddev 0.1299988371620376
 scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:min 0
 scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:max 1
 scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:numbins 2
@@ -887,10 +915,10 @@ scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:rangemin 0
 scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:rangemax 2
 scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:underflows 0
 scalar WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram:overflows 0
-scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:count 2623
-scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:sumweights 2623
-scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:mean 0.017537171178040413
-scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:stddev 0.13128667098884267
+scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:count 2618
+scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:sumweights 2618
+scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:mean 0.017188693659281894
+scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:stddev 0.1299988371620376
 scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:min 0
 scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:max 1
 scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:numbins 2
@@ -898,10 +926,10 @@ scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:rangemin 0
 scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:rangemax 2
 scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:underflows 0
 scalar WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram:overflows 0
-scalar WirelessB.hostR3.wlan[0].radio symbolErrorRate:histogram:count 2623
-scalar WirelessB.hostR3.wlan[0].radio symbolErrorRate:histogram:sumweights 2623
-scalar WirelessB.hostR3.wlan[0].radio symbolErrorRate:histogram:mean 0.017537171178040413
-scalar WirelessB.hostR3.wlan[0].radio symbolErrorRate:histogram:stddev 0.13128667098884267
+scalar WirelessB.hostR3.wlan[0].radio symbolErrorRate:histogram:count 2618
+scalar WirelessB.hostR3.wlan[0].radio symbolErrorRate:histogram:sumweights 2618
+scalar WirelessB.hostR3.wlan[0].radio symbolErrorRate:histogram:mean 0.017188693659281894
+scalar WirelessB.hostR3.wlan[0].radio symbolErrorRate:histogram:stddev 0.1299988371620376
 scalar WirelessB.hostR3.wlan[0].radio symbolErrorRate:histogram:min 0
 scalar WirelessB.hostR3.wlan[0].radio symbolErrorRate:histogram:max 1
 scalar WirelessB.hostR3.wlan[0].radio symbolErrorRate:histogram:numbins 2
@@ -918,38 +946,38 @@ field max nan
 field sum 0
 field sqrsum 0
 statistic WirelessB.hostA.wlan[0].queue queueingTime:histogram
-field count 876
-field mean 0.1955647142276564
-field stddev 0.12716708754980985
+field count 877
+field mean 0.19771453295468644
+field stddev 0.1282701657311649
 field min 0
 field max 1.516748591949
-field sum 171.314689663427
-field sqrsum 47.65314296344112
+field sum 173.39564540126
+field sqrsum 48.69587327191619
 bin	-inf	0
-bin	0	8
-bin	0.02	5
-bin	0.04	6
+bin	0	7
+bin	0.02	6
+bin	0.04	4
 bin	0.06	9
 bin	0.08	34
-bin	0.1	66
-bin	0.12	81
-bin	0.14	131
+bin	0.1	67
+bin	0.12	79
+bin	0.14	127
 bin	0.16	143
-bin	0.18	99
-bin	0.2	61
-bin	0.22	47
-bin	0.24	43
-bin	0.26	43
-bin	0.28	27
-bin	0.30000000000000004	28
-bin	0.32	14
-bin	0.33999999999999997	9
-bin	0.36	5
+bin	0.18	102
+bin	0.2	64
+bin	0.22	42
+bin	0.24	38
+bin	0.26	45
+bin	0.28	41
+bin	0.30000000000000004	19
+bin	0.32	18
+bin	0.33999999999999997	7
+bin	0.36	3
 bin	0.38	3
-bin	0.4	2
-bin	0.42	0
-bin	0.44	1
-bin	0.46	0
+bin	0.4	1
+bin	0.42	1
+bin	0.44	3
+bin	0.46	3
 bin	0.48	0
 bin	0.5	0
 bin	0.52	0
@@ -1004,13 +1032,13 @@ bin	1.4800000000000002	0
 bin	1.5000000000000002	1
 bin	1.5200000000000002	0
 statistic WirelessB.hostA.wlan[0].queue outgoingPacketLengths:histogram
-field count 876
-field mean 8179.470319634704
-field stddev 588.0608503288535
+field count 877
+field mean 8179.521094640821
+field stddev 587.7270268237437
 field min 416
 field max 8224
-field sum 7165216
-field sqrsum 58910260224
+field sum 7173440
+field sqrsum 58977894400
 bin	-inf	0
 bin	0	0
 bin	200	0
@@ -1053,7 +1081,7 @@ bin	7400	0
 bin	7600	0
 bin	7800	0
 bin	8000	0
-bin	8200	871
+bin	8200	872
 bin	8400	0
 bin	8600	0
 bin	8800	0
@@ -1076,13 +1104,13 @@ bin	-inf	0
 bin	0	0
 bin	1	0
 statistic WirelessB.hostA.wlan[0].queue incomingPacketLengths:histogram
-field count 1582
-field mean 8194.407079646018
-field stddev 479.7645122859966
+field count 1586
+field mean 8194.481715006305
+field stddev 479.16104914936517
 field min 416
 field max 8224
-field sum 12963552
-field sqrsum 106592527360
+field sum 12996448
+field sqrsum 106863064064
 bin	-inf	0
 bin	0	0
 bin	200	0
@@ -1125,7 +1153,7 @@ bin	7400	0
 bin	7600	0
 bin	7800	0
 bin	8000	0
-bin	8200	1576
+bin	8200	1580
 bin	8400	0
 bin	8600	0
 bin	8800	0
@@ -1137,7 +1165,7 @@ bin	9800	0
 bin	10000	0
 bin	10200	0
 statistic WirelessB.hostA.wlan[0].radio minSnir:histogram
-field count 1715
+field count 1709
 field mean nan
 field stddev nan
 field min 0
@@ -1170,7 +1198,7 @@ bin	-0.08000000000000002	0
 bin	-0.06	0
 bin	-0.03999999999999998	0
 bin	-0.020000000000000018	0
-bin	0	13
+bin	0	11
 bin	0.020000000000000018	0
 bin	0.040000000000000036	0
 bin	0.06000000000000005	0
@@ -1195,15 +1223,15 @@ bin	0.42000000000000004	0
 bin	0.44000000000000006	0
 bin	0.45999999999999996	0
 bin	0.48	0
-bin	0.5	1702
+bin	0.5	1698
 statistic WirelessB.hostA.wlan[0].radio packetErrorRate:histogram
-field count 1715
-field mean 0.007580174927113703
-field stddev 0.08675888921379943
+field count 1709
+field mean 0.006436512580456407
+field stddev 0.07999267516823544
 field min 0
 field max 1
-field sum 13
-field sqrsum 13
+field sum 11
+field sqrsum 11
 bin	-inf	0
 bin	-0.5	0
 bin	-0.48	0
@@ -1230,7 +1258,7 @@ bin	-0.08000000000000002	0
 bin	-0.06	0
 bin	-0.03999999999999998	0
 bin	-0.020000000000000018	0
-bin	0	1702
+bin	0	1698
 bin	0.020000000000000018	0
 bin	0.040000000000000036	0
 bin	0.06000000000000005	0
@@ -1280,16 +1308,16 @@ bin	0.9199999999999999	0
 bin	0.94	0
 bin	0.96	0
 bin	0.98	0
-bin	1	13
+bin	1	11
 bin	1.02	0
 statistic WirelessB.hostA.wlan[0].radio bitErrorRate:histogram
-field count 1715
-field mean 0.007580174927113703
-field stddev 0.08675888921379943
+field count 1709
+field mean 0.006436512580456407
+field stddev 0.07999267516823544
 field min 0
 field max 1
-field sum 13
-field sqrsum 13
+field sum 11
+field sqrsum 11
 bin	-inf	0
 bin	-0.5	0
 bin	-0.48	0
@@ -1316,7 +1344,7 @@ bin	-0.08000000000000002	0
 bin	-0.06	0
 bin	-0.03999999999999998	0
 bin	-0.020000000000000018	0
-bin	0	1702
+bin	0	1698
 bin	0.020000000000000018	0
 bin	0.040000000000000036	0
 bin	0.06000000000000005	0
@@ -1366,16 +1394,16 @@ bin	0.9199999999999999	0
 bin	0.94	0
 bin	0.96	0
 bin	0.98	0
-bin	1	13
+bin	1	11
 bin	1.02	0
 statistic WirelessB.hostA.wlan[0].radio symbolErrorRate:histogram
-field count 1715
-field mean 0.007580174927113703
-field stddev 0.08675888921379943
+field count 1709
+field mean 0.006436512580456407
+field stddev 0.07999267516823544
 field min 0
 field max 1
-field sum 13
-field sqrsum 13
+field sum 11
+field sqrsum 11
 bin	-inf	0
 bin	-0.5	0
 bin	-0.48	0
@@ -1402,7 +1430,7 @@ bin	-0.08000000000000002	0
 bin	-0.06	0
 bin	-0.03999999999999998	0
 bin	-0.020000000000000018	0
-bin	0	1702
+bin	0	1698
 bin	0.020000000000000018	0
 bin	0.040000000000000036	0
 bin	0.06000000000000005	0
@@ -1452,7 +1480,7 @@ bin	0.9199999999999999	0
 bin	0.94	0
 bin	0.96	0
 bin	0.98	0
-bin	1	13
+bin	1	11
 bin	1.02	0
 statistic WirelessB.hostB.wlan[0].queue queueingTime:histogram
 field count 2
@@ -1583,7 +1611,7 @@ bin	-0.08000000000000002	0
 bin	-0.06	0
 bin	-0.03999999999999998	0
 bin	-0.020000000000000018	0
-bin	0	60
+bin	0	63
 bin	0.020000000000000018	0
 bin	0.040000000000000036	0
 bin	0.06000000000000005	0
@@ -1608,51 +1636,51 @@ bin	0.42000000000000004	0
 bin	0.44000000000000006	0
 bin	0.45999999999999996	0
 bin	0.48	0
-bin	0.5	1678
+bin	0.5	1675
 statistic WirelessB.hostB.wlan[0].radio packetErrorRate:histogram
 field count 1738
-field mean 0.03452243958573072
-field stddev 0.18261935651862593
+field mean 0.03624856156501726
+field stddev 0.18696180193732684
 field min 0
 field max 1
-field sum 60
-field sqrsum 60
+field sum 63
+field sqrsum 63
 bin	-inf	0
-bin	0	1678
-bin	1	60
+bin	0	1675
+bin	1	63
 bin	2	0
 statistic WirelessB.hostB.wlan[0].radio bitErrorRate:histogram
 field count 1738
-field mean 0.03452243958573072
-field stddev 0.18261935651862593
+field mean 0.03624856156501726
+field stddev 0.18696180193732684
 field min 0
 field max 1
-field sum 60
-field sqrsum 60
+field sum 63
+field sqrsum 63
 bin	-inf	0
-bin	0	1678
-bin	1	60
+bin	0	1675
+bin	1	63
 bin	2	0
 statistic WirelessB.hostB.wlan[0].radio symbolErrorRate:histogram
 field count 1738
-field mean 0.03452243958573072
-field stddev 0.18261935651862593
+field mean 0.03624856156501726
+field stddev 0.18696180193732684
 field min 0
 field max 1
-field sum 60
-field sqrsum 60
+field sum 63
+field sqrsum 63
 bin	-inf	0
-bin	0	1678
-bin	1	60
+bin	0	1675
+bin	1	63
 bin	2	0
 statistic WirelessB.hostB.app[0] endToEndDelay:histogram
 field count 822
-field mean 0.345658536729253
-field stddev 0.19291701738019332
+field mean 0.3580306899700389
+field stddev 0.20189868594863825
 field min 0.051024837721
-field max 1.783364792464
-field sum 284.131317191446
-field sqrsum 128.76755230273858
+field max 1.7273513597949999
+field sum 294.301227155372
+field sqrsum 138.83535959483999
 bin	-inf	0
 bin	0	0
 bin	0.03	2
@@ -1664,20 +1692,20 @@ bin	0.18	59
 bin	0.21	113
 bin	0.24	90
 bin	0.27	104
-bin	0.3	79
-bin	0.33	42
-bin	0.36000000000000004	46
-bin	0.39000000000000007	53
+bin	0.3	78
+bin	0.33	41
+bin	0.36000000000000004	26
+bin	0.39000000000000007	36
 bin	0.4200000000000001	34
-bin	0.45000000000000007	26
-bin	0.4800000000000001	21
-bin	0.5100000000000001	18
-bin	0.54	20
-bin	0.5700000000000001	26
-bin	0.6000000000000001	23
-bin	0.6300000000000001	7
-bin	0.6600000000000001	0
-bin	0.6900000000000002	2
+bin	0.45000000000000007	22
+bin	0.4800000000000001	16
+bin	0.5100000000000001	31
+bin	0.54	22
+bin	0.5700000000000001	14
+bin	0.6000000000000001	34
+bin	0.6300000000000001	27
+bin	0.6600000000000001	12
+bin	0.6900000000000002	4
 bin	0.7200000000000001	0
 bin	0.7500000000000001	0
 bin	0.78	0
@@ -1704,17 +1732,15 @@ bin	1.3800000000000001	0
 bin	1.4100000000000001	0
 bin	1.4400000000000002	0
 bin	1.4700000000000002	0
-bin	1.5000000000000002	0
-bin	1.5300000000000002	0
-bin	1.5600000000000003	1
-bin	1.59	3
-bin	1.62	3
-bin	1.6500000000000001	0
-bin	1.6800000000000002	0
-bin	1.7100000000000002	1
-bin	1.7400000000000002	1
-bin	1.7700000000000002	1
-bin	1.8000000000000003	0
+bin	1.5000000000000002	1
+bin	1.5300000000000002	1
+bin	1.5600000000000003	2
+bin	1.5900000000000003	0
+bin	1.6200000000000003	0
+bin	1.6500000000000004	2
+bin	1.6800000000000004	3
+bin	1.7100000000000004	1
+bin	1.7400000000000004	0
 statistic WirelessB.hostR1.wlan[0].queue queueingTime:histogram
 field count 564
 field mean 0.07455751327827836
@@ -1917,7 +1943,7 @@ bin	9800	0
 bin	10000	0
 bin	10200	0
 statistic WirelessB.hostR1.wlan[0].radio minSnir:histogram
-field count 2303
+field count 2298
 field mean nan
 field stddev nan
 field min 0
@@ -1950,7 +1976,7 @@ bin	-0.08000000000000002	0
 bin	-0.06	0
 bin	-0.03999999999999998	0
 bin	-0.020000000000000018	0
-bin	0	47
+bin	0	49
 bin	0.020000000000000018	0
 bin	0.040000000000000036	0
 bin	0.06000000000000005	0
@@ -1975,15 +2001,15 @@ bin	0.42000000000000004	0
 bin	0.44000000000000006	0
 bin	0.45999999999999996	0
 bin	0.48	0
-bin	0.5	2256
+bin	0.5	2249
 statistic WirelessB.hostR1.wlan[0].radio packetErrorRate:histogram
-field count 2303
-field mean 0.02040816326530612
-field stddev 0.1414226099894094
+field count 2298
+field mean 0.02132288946910357
+field stddev 0.14448982263324275
 field min 0
 field max 1
-field sum 47
-field sqrsum 47
+field sum 49
+field sqrsum 49
 bin	-inf	0
 bin	-0.5	0
 bin	-0.48	0
@@ -2010,7 +2036,7 @@ bin	-0.08000000000000002	0
 bin	-0.06	0
 bin	-0.03999999999999998	0
 bin	-0.020000000000000018	0
-bin	0	2256
+bin	0	2249
 bin	0.020000000000000018	0
 bin	0.040000000000000036	0
 bin	0.06000000000000005	0
@@ -2060,16 +2086,16 @@ bin	0.9199999999999999	0
 bin	0.94	0
 bin	0.96	0
 bin	0.98	0
-bin	1	47
+bin	1	49
 bin	1.02	0
 statistic WirelessB.hostR1.wlan[0].radio bitErrorRate:histogram
-field count 2303
-field mean 0.02040816326530612
-field stddev 0.1414226099894094
+field count 2298
+field mean 0.02132288946910357
+field stddev 0.14448982263324275
 field min 0
 field max 1
-field sum 47
-field sqrsum 47
+field sum 49
+field sqrsum 49
 bin	-inf	0
 bin	-0.5	0
 bin	-0.48	0
@@ -2096,7 +2122,7 @@ bin	-0.08000000000000002	0
 bin	-0.06	0
 bin	-0.03999999999999998	0
 bin	-0.020000000000000018	0
-bin	0	2256
+bin	0	2249
 bin	0.020000000000000018	0
 bin	0.040000000000000036	0
 bin	0.06000000000000005	0
@@ -2146,16 +2172,16 @@ bin	0.9199999999999999	0
 bin	0.94	0
 bin	0.96	0
 bin	0.98	0
-bin	1	47
+bin	1	49
 bin	1.02	0
 statistic WirelessB.hostR1.wlan[0].radio symbolErrorRate:histogram
-field count 2303
-field mean 0.02040816326530612
-field stddev 0.1414226099894094
+field count 2298
+field mean 0.02132288946910357
+field stddev 0.14448982263324275
 field min 0
 field max 1
-field sum 47
-field sqrsum 47
+field sum 49
+field sqrsum 49
 bin	-inf	0
 bin	-0.5	0
 bin	-0.48	0
@@ -2182,7 +2208,7 @@ bin	-0.08000000000000002	0
 bin	-0.06	0
 bin	-0.03999999999999998	0
 bin	-0.020000000000000018	0
-bin	0	2256
+bin	0	2249
 bin	0.020000000000000018	0
 bin	0.040000000000000036	0
 bin	0.06000000000000005	0
@@ -2232,99 +2258,110 @@ bin	0.9199999999999999	0
 bin	0.94	0
 bin	0.96	0
 bin	0.98	0
-bin	1	47
+bin	1	49
 bin	1.02	0
 statistic WirelessB.hostR2.wlan[0].queue queueingTime:histogram
-field count 286
-field mean 0.06412642459073777
-field stddev 0.07072091920605332
+field count 281
+field mean 0.09789909495230961
+field stddev 0.0912790254204858
 field min 0
-field max 0.304201253325
-field sum 18.340157432951
-field sqrsum 2.6015015204108907
+field max 0.32327531586999997
+field sum 27.509645681599
+field sqrsum 5.026090349567088
 bin	-inf	0
-bin	0	52
-bin	0.005	27
-bin	0.01	1
-bin	0.015	23
+bin	0	50
+bin	0.005	13
+bin	0.01	0
+bin	0.015	14
 bin	0.02	0
-bin	0.025	18
+bin	0.025	15
 bin	0.03	0
-bin	0.035	13
-bin	0.04	4
-bin	0.045	15
+bin	0.035	9
+bin	0.04	12
+bin	0.045	4
 bin	0.05	15
 bin	0.055	0
-bin	0.06	19
+bin	0.06	6
 bin	0.065	0
-bin	0.07	14
+bin	0.07	10
 bin	0.075	0
-bin	0.08	16
-bin	0.085	6
-bin	0.09	4
-bin	0.095	2
+bin	0.08	10
+bin	0.085	4
+bin	0.09	3
+bin	0.095	5
 bin	0.1	0
-bin	0.105	9
+bin	0.105	8
 bin	0.11	0
-bin	0.115	4
+bin	0.115	7
 bin	0.12	0
-bin	0.125	4
-bin	0.13	2
+bin	0.125	6
+bin	0.13	1
 bin	0.135	0
-bin	0.14	5
+bin	0.14	6
 bin	0.145	0
-bin	0.15	1
+bin	0.15	6
 bin	0.155	0
-bin	0.16	1
-bin	0.165	0
-bin	0.17	3
-bin	0.17500000000000002	1
+bin	0.16	7
+bin	0.165	4
+bin	0.17	2
+bin	0.17500000000000002	4
 bin	0.18	0
-bin	0.185	1
+bin	0.185	3
 bin	0.19	0
-bin	0.195	2
+bin	0.195	1
 bin	0.2	0
 bin	0.20500000000000002	4
 bin	0.21	1
-bin	0.215	1
+bin	0.215	6
 bin	0.22	3
-bin	0.225	0
-bin	0.23	0
+bin	0.225	1
+bin	0.23	4
 bin	0.23500000000000001	0
-bin	0.24	1
+bin	0.24	12
 bin	0.245	0
-bin	0.25	4
-bin	0.255	2
-bin	0.26	1
-bin	0.265	2
+bin	0.25	10
+bin	0.255	0
+bin	0.26	0
+bin	0.265	4
 bin	0.27	0
-bin	0.275	2
+bin	0.275	3
 bin	0.28	0
-bin	0.28500000000000003	2
+bin	0.28500000000000003	3
 bin	0.29	0
-bin	0.295	0
-bin	0.3	1
-bin	0.305	0
+bin	0.295	2
+bin	0.3	0
+bin	0.305	2
 bin	0.31	0
 bin	0.315	0
-bin	0.32	0
+bin	0.32	1
 bin	0.325	0
 bin	0.33	0
 bin	0.335	0
 bin	0.34	0
 bin	0.34500000000000003	0
 bin	0.35000000000000003	0
+bin	0.355	0
+bin	0.36	0
+bin	0.365	0
+bin	0.37	0
+bin	0.375	0
+bin	0.38	0
+bin	0.385	0
+bin	0.39	0
+bin	0.395	0
+bin	0.4	0
+bin	0.405	0
 statistic WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:histogram
-field count 286
-field mean 8032.55944055944
-field stddev 1210.7334336391386
+field count 281
+field mean 8084.953736654804
+field stddev 1034.9124193424318
 field min 384
 field max 8224
-field sum 2297312
-field sqrsum 18871069696
+field sum 2271872
+field sqrsum 18667872256
 bin	-inf	0
 bin	0	0
-bin	200	3
+bin	200	1
 bin	400	4
 bin	600	0
 bin	800	0
@@ -2364,7 +2401,7 @@ bin	7400	0
 bin	7600	0
 bin	7800	0
 bin	8000	0
-bin	8200	279
+bin	8200	276
 bin	8400	0
 bin	8600	0
 bin	8800	0
@@ -2387,16 +2424,16 @@ bin	-inf	0
 bin	0	0
 bin	1	0
 statistic WirelessB.hostR2.wlan[0].queue incomingPacketLengths:histogram
-field count 296
-field mean 8039.027027027027
-field stddev 1190.5398516009946
+field count 295
+field mean 8091.552542372881
+field stddev 1010.4051671590687
 field min 384
 field max 8224
-field sum 2379552
-field sqrsum 19547411456
+field sum 2387008
+field sqrsum 19614750720
 bin	-inf	0
 bin	0	0
-bin	200	3
+bin	200	1
 bin	400	4
 bin	600	0
 bin	800	0
@@ -2436,7 +2473,7 @@ bin	7400	0
 bin	7600	0
 bin	7800	0
 bin	8000	0
-bin	8200	289
+bin	8200	290
 bin	8400	0
 bin	8600	0
 bin	8800	0
@@ -2448,7 +2485,7 @@ bin	9800	0
 bin	10000	0
 bin	10200	0
 statistic WirelessB.hostR2.wlan[0].radio minSnir:histogram
-field count 2731
+field count 2733
 field mean nan
 field stddev nan
 field min 0
@@ -2481,7 +2518,7 @@ bin	-0.08000000000000002	0
 bin	-0.06	0
 bin	-0.03999999999999998	0
 bin	-0.020000000000000018	0
-bin	0	46
+bin	0	52
 bin	0.020000000000000018	0
 bin	0.040000000000000036	0
 bin	0.06000000000000005	0
@@ -2506,125 +2543,123 @@ bin	0.42000000000000004	0
 bin	0.44000000000000006	0
 bin	0.45999999999999996	0
 bin	0.48	0
-bin	0.5	2685
+bin	0.5	2681
 statistic WirelessB.hostR2.wlan[0].radio packetErrorRate:histogram
-field count 2731
-field mean 0.016843647015745148
-field stddev 0.12870899145948808
+field count 2733
+field mean 0.0190267105744603
+field stddev 0.13664379509769142
 field min 0
 field max 1
-field sum 46
-field sqrsum 46
+field sum 52
+field sqrsum 52
 bin	-inf	0
-bin	0	2685
-bin	1	46
+bin	0	2681
+bin	1	52
 bin	2	0
 statistic WirelessB.hostR2.wlan[0].radio bitErrorRate:histogram
-field count 2731
-field mean 0.016843647015745148
-field stddev 0.12870899145948808
+field count 2733
+field mean 0.0190267105744603
+field stddev 0.13664379509769142
 field min 0
 field max 1
-field sum 46
-field sqrsum 46
+field sum 52
+field sqrsum 52
 bin	-inf	0
-bin	0	2685
-bin	1	46
+bin	0	2681
+bin	1	52
 bin	2	0
 statistic WirelessB.hostR2.wlan[0].radio symbolErrorRate:histogram
-field count 2731
-field mean 0.016843647015745148
-field stddev 0.12870899145948808
+field count 2733
+field mean 0.0190267105744603
+field stddev 0.13664379509769142
 field min 0
 field max 1
-field sum 46
-field sqrsum 46
+field sum 52
+field sqrsum 52
 bin	-inf	0
-bin	0	2685
-bin	1	46
+bin	0	2681
+bin	1	52
 bin	2	0
 statistic WirelessB.hostR3.wlan[0].queue queueingTime:histogram
 field count 275
-field mean 0.07874643181172726
-field stddev 0.07108385094618108
+field mean 0.07255168023924727
+field stddev 0.06129825093066501
 field min 0
-field max 0.28752703984
-field sum 21.655268748224998
-field sqrsum 3.0897735429495836
+field max 0.277480482157
+field sum 19.951712065793
+field sqrsum 2.477078539424449
 bin	-inf	0
-bin	0	42
-bin	0.004	0
-bin	0.008	19
-bin	0.012	0
-bin	0.016	13
+bin	0	46
+bin	0.005	16
+bin	0.01	0
+bin	0.015	14
 bin	0.02	0
-bin	0.024	18
-bin	0.028	1
-bin	0.032	5
-bin	0.036000000000000004	8
-bin	0.04	0
-bin	0.044	10
-bin	0.048	0
-bin	0.052000000000000005	11
-bin	0.056	0
-bin	0.06	14
-bin	0.064	0
-bin	0.068	7
-bin	0.07200000000000001	5
-bin	0.076	0
-bin	0.08	13
-bin	0.084	0
-bin	0.088	12
-bin	0.092	0
-bin	0.096	12
+bin	0.025	15
+bin	0.03	0
+bin	0.035	9
+bin	0.04	6
+bin	0.045	7
+bin	0.05	14
+bin	0.055	0
+bin	0.06	19
+bin	0.065	0
+bin	0.07	18
+bin	0.075	0
+bin	0.08	16
+bin	0.085	6
+bin	0.09	4
+bin	0.095	9
 bin	0.1	0
-bin	0.10400000000000001	5
-bin	0.108	4
-bin	0.112	0
-bin	0.116	14
+bin	0.105	6
+bin	0.11	0
+bin	0.115	4
 bin	0.12	0
-bin	0.124	10
-bin	0.128	0
-bin	0.132	4
-bin	0.136	0
-bin	0.14	1
-bin	0.14400000000000002	2
-bin	0.148	0
-bin	0.152	1
-bin	0.156	0
-bin	0.16	3
-bin	0.164	0
-bin	0.168	6
-bin	0.17200000000000001	0
-bin	0.17600000000000002	9
-bin	0.18000000000000002	0
-bin	0.18400000000000002	0
-bin	0.188	3
-bin	0.192	0
-bin	0.196	4
+bin	0.125	9
+bin	0.13	5
+bin	0.135	0
+bin	0.14	8
+bin	0.145	0
+bin	0.15	6
+bin	0.155	0
+bin	0.16	7
+bin	0.165	0
+bin	0.17	9
+bin	0.17500000000000002	7
+bin	0.18	2
+bin	0.185	6
+bin	0.19	0
+bin	0.195	3
 bin	0.2	0
-bin	0.20400000000000001	2
-bin	0.20800000000000002	0
-bin	0.21200000000000002	2
-bin	0.21600000000000003	0
-bin	0.22000000000000003	1
-bin	0.22400000000000003	1
-bin	0.228	0
-bin	0.232	1
-bin	0.23600000000000002	0
-bin	0.24000000000000002	2
-bin	0.244	0
-bin	0.248	4
-bin	0.252	0
-bin	0.256	1
-bin	0.26	1
-bin	0.264	0
-bin	0.268	0
-bin	0.272	0
-bin	0.276	0
+bin	0.20500000000000002	2
+bin	0.21	0
+bin	0.215	0
+bin	0.22	0
+bin	0.225	0
+bin	0.23	1
+bin	0.23500000000000001	0
+bin	0.24	0
+bin	0.245	0
+bin	0.25	0
+bin	0.255	0
+bin	0.26	0
+bin	0.265	0
+bin	0.27	0
+bin	0.275	1
 bin	0.28	0
-bin	0.284	4
-bin	0.288	0
+bin	0.28500000000000003	0
+bin	0.29	0
+bin	0.295	0
+bin	0.3	0
+bin	0.305	0
+bin	0.31	0
+bin	0.315	0
+bin	0.32	0
+bin	0.325	0
+bin	0.33	0
+bin	0.335	0
+bin	0.34	0
+bin	0.34500000000000003	0
+bin	0.35000000000000003	0
 statistic WirelessB.hostR3.wlan[0].queue outgoingPacketLengths:histogram
 field count 275
 field mean 8110.08
@@ -2698,13 +2733,13 @@ bin	-inf	0
 bin	0	0
 bin	1	0
 statistic WirelessB.hostR3.wlan[0].queue incomingPacketLengths:histogram
-field count 282
-field mean 8112.90780141844
-field stddev 927.7864975647558
+field count 279
+field mean 8111.713261648745
+field stddev 932.7069466990267
 field min 384
 field max 8224
-field sum 2287840
-field sqrsum 18802916352
+field sum 2263168
+field sqrsum 18600013824
 bin	-inf	0
 bin	0	0
 bin	200	3
@@ -2747,7 +2782,7 @@ bin	7400	0
 bin	7600	0
 bin	7800	0
 bin	8000	0
-bin	8200	278
+bin	8200	275
 bin	8400	0
 bin	8600	0
 bin	8800	0
@@ -2759,7 +2794,7 @@ bin	9800	0
 bin	10000	0
 bin	10200	0
 statistic WirelessB.hostR3.wlan[0].radio minSnir:histogram
-field count 2623
+field count 2618
 field mean nan
 field stddev nan
 field min 0
@@ -2792,7 +2827,7 @@ bin	-0.08000000000000002	0
 bin	-0.06	0
 bin	-0.03999999999999998	0
 bin	-0.020000000000000018	0
-bin	0	46
+bin	0	45
 bin	0.020000000000000018	0
 bin	0.040000000000000036	0
 bin	0.06000000000000005	0
@@ -2817,52 +2852,52 @@ bin	0.42000000000000004	0
 bin	0.44000000000000006	0
 bin	0.45999999999999996	0
 bin	0.48	0
-bin	0.5	2577
+bin	0.5	2573
 statistic WirelessB.hostR3.wlan[0].radio packetErrorRate:histogram
-field count 2623
-field mean 0.017537171178040413
-field stddev 0.13128667098884267
+field count 2618
+field mean 0.017188693659281894
+field stddev 0.1299988371620376
 field min 0
 field max 1
-field sum 46
-field sqrsum 46
+field sum 45
+field sqrsum 45
 bin	-inf	0
-bin	0	2577
-bin	1	46
+bin	0	2573
+bin	1	45
 bin	2	0
 statistic WirelessB.hostR3.wlan[0].radio bitErrorRate:histogram
-field count 2623
-field mean 0.017537171178040413
-field stddev 0.13128667098884267
+field count 2618
+field mean 0.017188693659281894
+field stddev 0.1299988371620376
 field min 0
 field max 1
-field sum 46
-field sqrsum 46
+field sum 45
+field sqrsum 45
 bin	-inf	0
-bin	0	2577
-bin	1	46
+bin	0	2573
+bin	1	45
 bin	2	0
 statistic WirelessB.hostR3.wlan[0].radio symbolErrorRate:histogram
-field count 2623
-field mean 0.017537171178040413
-field stddev 0.13128667098884267
+field count 2618
+field mean 0.017188693659281894
+field stddev 0.1299988371620376
 field min 0
 field max 1
-field sum 46
-field sqrsum 46
+field sum 45
+field sqrsum 45
 bin	-inf	0
-bin	0	2577
-bin	1	46
+bin	0	2573
+bin	1	45
 bin	2	0
-scalar WirelessB.hostA.energyStorage powerConsumption:vector:count 19048
-scalar WirelessB.hostA.energyStorage powerConsumption:vector:sum 148.701
-scalar WirelessB.hostA.energyStorage powerConsumption:vector:sumweights 19048
-scalar WirelessB.hostA.energyStorage powerConsumption:vector:mean 0.007806646367072658
-scalar WirelessB.hostA.energyStorage powerConsumption:vector:stddev 0.02209477963121034
+scalar WirelessB.hostA.energyStorage powerConsumption:vector:count 19046
+scalar WirelessB.hostA.energyStorage powerConsumption:vector:sum 148.96800000000002
+scalar WirelessB.hostA.energyStorage powerConsumption:vector:sumweights 19046
+scalar WirelessB.hostA.energyStorage powerConsumption:vector:mean 0.007821484826210229
+scalar WirelessB.hostA.energyStorage powerConsumption:vector:stddev 0.022125949227445492
 scalar WirelessB.hostA.energyStorage powerConsumption:vector:min 0
 scalar WirelessB.hostA.energyStorage powerConsumption:vector:max 0.1
 scalar WirelessB.hostA.energyStorage powerConsumption:vector:starttime 0
-scalar WirelessB.hostA.energyStorage powerConsumption:vector:endtime 19.994344498454005
+scalar WirelessB.hostA.energyStorage powerConsumption:vector:endtime 19.998143511390005
 scalar WirelessB.hostA.energyStorage powerGeneration:vector:count 0
 scalar WirelessB.hostA.energyStorage powerGeneration:vector:sum 0
 scalar WirelessB.hostA.energyStorage powerGeneration:vector:sumweights 0
@@ -2872,15 +2907,15 @@ scalar WirelessB.hostA.energyStorage powerGeneration:vector:min inf
 scalar WirelessB.hostA.energyStorage powerGeneration:vector:max -inf
 scalar WirelessB.hostA.energyStorage powerGeneration:vector:starttime nan
 scalar WirelessB.hostA.energyStorage powerGeneration:vector:endtime nan
-scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:count 8402
-scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:sum -4272.28233399346
-scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:sumweights 8402
-scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:mean -0.5084839721487099
-scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:stddev 0.2864287295002966
-scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:min -0.9534808090088844
+scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:count 8393
+scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:sum -4273.240256360015
+scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:sumweights 8393
+scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:mean -0.5091433642749928
+scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:stddev 0.28750580858842284
+scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:min -0.9573339242656846
 scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:max -4.8604916304e-05
 scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:starttime 0.024302458152000005
-scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:endtime 19.994344498454005
+scalar WirelessB.hostA.energyStorage residualEnergyCapacity:vector:endtime 19.998143511390005
 scalar WirelessB.hostA.lo[0].lo rcvdPkFromHl:vector(packetBytes):count 0
 scalar WirelessB.hostA.lo[0].lo rcvdPkFromHl:vector(packetBytes):sum 0
 scalar WirelessB.hostA.lo[0].lo rcvdPkFromHl:vector(packetBytes):sumweights 0
@@ -2917,78 +2952,78 @@ scalar WirelessB.hostA.lo[0] packetDropNoCarrier:vector(packetBytes):min inf
 scalar WirelessB.hostA.lo[0] packetDropNoCarrier:vector(packetBytes):max -inf
 scalar WirelessB.hostA.lo[0] packetDropNoCarrier:vector(packetBytes):starttime nan
 scalar WirelessB.hostA.lo[0] packetDropNoCarrier:vector(packetBytes):endtime nan
-scalar WirelessB.hostA.wlan[0].queue queueLength:vector:count 2462
-scalar WirelessB.hostA.wlan[0].queue queueLength:vector:sum 21796
-scalar WirelessB.hostA.wlan[0].queue queueLength:vector:sumweights 2462
-scalar WirelessB.hostA.wlan[0].queue queueLength:vector:mean 8.852965069049553
-scalar WirelessB.hostA.wlan[0].queue queueLength:vector:stddev 1.5929514281153712
+scalar WirelessB.hostA.wlan[0].queue queueLength:vector:count 2467
+scalar WirelessB.hostA.wlan[0].queue queueLength:vector:sum 21985
+scalar WirelessB.hostA.wlan[0].queue queueLength:vector:sumweights 2467
+scalar WirelessB.hostA.wlan[0].queue queueLength:vector:mean 8.911633563032023
+scalar WirelessB.hostA.wlan[0].queue queueLength:vector:stddev 1.5439934262228496
 scalar WirelessB.hostA.wlan[0].queue queueLength:vector:min 0
 scalar WirelessB.hostA.wlan[0].queue queueLength:vector:max 10
 scalar WirelessB.hostA.wlan[0].queue queueLength:vector:starttime 0
-scalar WirelessB.hostA.wlan[0].queue queueLength:vector:endtime 19.985296251532002
-scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:count 2462
-scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:sum 178954048
-scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:sumweights 2462
-scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:mean 72686.45329000812
-scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:stddev 13433.543368872108
+scalar WirelessB.hostA.wlan[0].queue queueLength:vector:endtime 19.999836176995004
+scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:count 2467
+scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:sum 180508384
+scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:sumweights 2467
+scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:mean 73169.18686663965
+scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:stddev 13044.959397748644
 scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:min 0
 scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:max 82240
 scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:starttime 0
-scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:endtime 19.985296251532002
-scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:count 876
-scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:sum 171.314689663427
-scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:sumweights 876
-scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:mean 0.1955647142276564
-scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:stddev 0.12716708754980985
+scalar WirelessB.hostA.wlan[0].queue queueBitLength:vector:endtime 19.999836176995004
+scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:count 877
+scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:sum 173.39564540126
+scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:sumweights 877
+scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:mean 0.19771453295468644
+scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:stddev 0.1282701657311649
 scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:min 0
 scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:max 1.516748591949
 scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:starttime 0.024232458152000005
-scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:endtime 19.985296251532002
-scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:count 1582
-scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:sum 12963552
-scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:sumweights 1582
-scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:mean 8194.407079646018
-scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:stddev 479.7645122859966
+scalar WirelessB.hostA.wlan[0].queue queueingTime:vector:endtime 19.971180699788004
+scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:count 1586
+scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:sum 12996448
+scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:sumweights 1586
+scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:mean 8194.481715006305
+scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:stddev 479.16104914936517
 scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:min 416
 scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:max 8224
 scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:starttime 0.024232458152000005
-scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:endtime 19.983567908563003
+scalar WirelessB.hostA.wlan[0].queue incomingPacketLengths:vector:endtime 19.999836176995004
 scalar WirelessB.hostA.wlan[0].queue incomingDataRate:vector:count 201
-scalar WirelessB.hostA.wlan[0].queue incomingDataRate:vector:sum 133242099.44084229
+scalar WirelessB.hostA.wlan[0].queue incomingDataRate:vector:sum 133328920.25228785
 scalar WirelessB.hostA.wlan[0].queue incomingDataRate:vector:sumweights 201
-scalar WirelessB.hostA.wlan[0].queue incomingDataRate:vector:mean 662896.0171186184
-scalar WirelessB.hostA.wlan[0].queue incomingDataRate:vector:stddev 811729.1903083764
+scalar WirelessB.hostA.wlan[0].queue incomingDataRate:vector:mean 663327.9614541684
+scalar WirelessB.hostA.wlan[0].queue incomingDataRate:vector:stddev 809795.1794000177
 scalar WirelessB.hostA.wlan[0].queue incomingDataRate:vector:min 0
-scalar WirelessB.hostA.wlan[0].queue incomingDataRate:vector:max 11409305.322063252
+scalar WirelessB.hostA.wlan[0].queue incomingDataRate:vector:max 11377752.156136196
 scalar WirelessB.hostA.wlan[0].queue incomingDataRate:vector:starttime 0.1
 scalar WirelessB.hostA.wlan[0].queue incomingDataRate:vector:endtime 20
-scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:count 876
-scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:sum 7165216
-scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:sumweights 876
-scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:mean 8179.470319634704
-scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:stddev 588.0608503288535
+scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:count 877
+scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:sum 7173440
+scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:sumweights 877
+scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:mean 8179.521094640821
+scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:stddev 587.7270268237437
 scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:min 416
 scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:max 8224
 scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:starttime 0.024232458152000005
-scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:endtime 19.985296251532002
+scalar WirelessB.hostA.wlan[0].queue outgoingPacketLengths:vector:endtime 19.971180699788004
 scalar WirelessB.hostA.wlan[0].queue outgoingDataRate:vector:count 200
-scalar WirelessB.hostA.wlan[0].queue outgoingDataRate:vector:sum 71652160
+scalar WirelessB.hostA.wlan[0].queue outgoingDataRate:vector:sum 71734400
 scalar WirelessB.hostA.wlan[0].queue outgoingDataRate:vector:sumweights 200
-scalar WirelessB.hostA.wlan[0].queue outgoingDataRate:vector:mean 358260.8
-scalar WirelessB.hostA.wlan[0].queue outgoingDataRate:vector:stddev 149230.7810386553
+scalar WirelessB.hostA.wlan[0].queue outgoingDataRate:vector:mean 358672
+scalar WirelessB.hostA.wlan[0].queue outgoingDataRate:vector:stddev 148349.34729961277
 scalar WirelessB.hostA.wlan[0].queue outgoingDataRate:vector:min 0
 scalar WirelessB.hostA.wlan[0].queue outgoingDataRate:vector:max 657920
 scalar WirelessB.hostA.wlan[0].queue outgoingDataRate:vector:starttime 0.1
 scalar WirelessB.hostA.wlan[0].queue outgoingDataRate:vector:endtime 20
-scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:count 697
-scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:sum 5724320
-scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:sumweights 697
-scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:mean 8212.797704447632
-scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:stddev 295.7490890482839
+scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:count 699
+scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:sum 5740768
+scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:sumweights 699
+scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:mean 8212.829756795421
+scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:stddev 295.3256828339686
 scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:min 416
 scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:max 8224
 scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:starttime 0.44026223990300006
-scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:endtime 19.983567908563003
+scalar WirelessB.hostA.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:endtime 19.957714255275004
 scalar WirelessB.hostA.wlan[0].queue flowQueueingTime:vector:count 0
 scalar WirelessB.hostA.wlan[0].queue flowQueueingTime:vector:sum 0
 scalar WirelessB.hostA.wlan[0].queue flowQueueingTime:vector:sumweights 0
@@ -3016,24 +3051,24 @@ scalar WirelessB.hostA.wlan[0].queue flowOutgoingDataRate:vector:min 0
 scalar WirelessB.hostA.wlan[0].queue flowOutgoingDataRate:vector:max 0
 scalar WirelessB.hostA.wlan[0].queue flowOutgoingDataRate:vector:starttime 0.1
 scalar WirelessB.hostA.wlan[0].queue flowOutgoingDataRate:vector:endtime 20
-scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 13
-scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 12735
-scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sumweights 13
-scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):mean 979.6153846153846
-scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):stddev 271.8030961503622
-scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):min 75
+scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 11
+scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 11605
+scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sumweights 11
+scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):mean 1055
+scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):stddev 0
+scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):min 1055
 scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):max 1055
-scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):starttime 12.082110655592002
-scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):endtime 19.967082568608003
-scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):count 830
-scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sum 875650
-scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sumweights 830
+scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):starttime 12.861346102397002
+scalar WirelessB.hostA.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):endtime 19.567716644062003
+scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):count 827
+scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sum 872485
+scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sumweights 827
 scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):mean 1055
 scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):stddev 0
 scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):min 1055
 scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):max 1055
 scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 0.07334008826600001
-scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 19.957925234076004
+scalar WirelessB.hostA.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 19.997662280607003
 scalar WirelessB.hostA.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):count 0
 scalar WirelessB.hostA.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sum 0
 scalar WirelessB.hostA.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sumweights 0
@@ -3052,42 +3087,42 @@ scalar WirelessB.hostA.wlan[0].mac packetDropRetryLimitReached:vector(packetByte
 scalar WirelessB.hostA.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):max 1055
 scalar WirelessB.hostA.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):starttime 10.588284861940004
 scalar WirelessB.hostA.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):endtime 12.055147470979001
-scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:count 19047
-scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:sum 148.701
-scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:sumweights 19047
-scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:mean 0.007807056229327453
-scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:stddev 0.02209528724767622
+scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:count 19045
+scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:sum 148.96800000000002
+scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:sumweights 19045
+scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:mean 0.007821895510632714
+scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:stddev 0.022126457542407798
 scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:min 0
 scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:max 0.1
 scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:starttime 0
-scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:endtime 19.994344498454005
-scalar WirelessB.hostA.wlan[0].radio radioMode:vector:count 2041
-scalar WirelessB.hostA.wlan[0].radio radioMode:vector:sum 5097
-scalar WirelessB.hostA.wlan[0].radio radioMode:vector:sumweights 2041
-scalar WirelessB.hostA.wlan[0].radio radioMode:vector:mean 2.4973052425281725
-scalar WirelessB.hostA.wlan[0].radio radioMode:vector:stddev 0.5059620901641609
+scalar WirelessB.hostA.wlan[0].radio.energyConsumer powerConsumption:vector:endtime 19.998143511390005
+scalar WirelessB.hostA.wlan[0].radio radioMode:vector:count 2047
+scalar WirelessB.hostA.wlan[0].radio radioMode:vector:sum 5112
+scalar WirelessB.hostA.wlan[0].radio radioMode:vector:sumweights 2047
+scalar WirelessB.hostA.wlan[0].radio radioMode:vector:mean 2.497313141182218
+scalar WirelessB.hostA.wlan[0].radio radioMode:vector:stddev 0.5059447297273261
 scalar WirelessB.hostA.wlan[0].radio radioMode:vector:min 0
 scalar WirelessB.hostA.wlan[0].radio radioMode:vector:max 3
 scalar WirelessB.hostA.wlan[0].radio radioMode:vector:starttime 0
-scalar WirelessB.hostA.wlan[0].radio radioMode:vector:endtime 19.985045236006005
-scalar WirelessB.hostA.wlan[0].radio receptionState:vector:count 8403
-scalar WirelessB.hostA.wlan[0].radio receptionState:vector:sum 12320
-scalar WirelessB.hostA.wlan[0].radio receptionState:vector:sumweights 8403
-scalar WirelessB.hostA.wlan[0].radio receptionState:vector:mean 1.4661430441508985
-scalar WirelessB.hostA.wlan[0].radio receptionState:vector:stddev 0.9486404970670734
+scalar WirelessB.hostA.wlan[0].radio radioMode:vector:endtime 19.970929685114005
+scalar WirelessB.hostA.wlan[0].radio receptionState:vector:count 8394
+scalar WirelessB.hostA.wlan[0].radio receptionState:vector:sum 12295
+scalar WirelessB.hostA.wlan[0].radio receptionState:vector:sumweights 8394
+scalar WirelessB.hostA.wlan[0].radio receptionState:vector:mean 1.4647367167024066
+scalar WirelessB.hostA.wlan[0].radio receptionState:vector:stddev 0.9484548232084284
 scalar WirelessB.hostA.wlan[0].radio receptionState:vector:min 0
 scalar WirelessB.hostA.wlan[0].radio receptionState:vector:max 3
 scalar WirelessB.hostA.wlan[0].radio receptionState:vector:starttime 0
-scalar WirelessB.hostA.wlan[0].radio receptionState:vector:endtime 19.994344498454005
-scalar WirelessB.hostA.wlan[0].radio transmissionState:vector:count 4076
-scalar WirelessB.hostA.wlan[0].radio transmissionState:vector:sum 4076
-scalar WirelessB.hostA.wlan[0].radio transmissionState:vector:sumweights 4076
+scalar WirelessB.hostA.wlan[0].radio receptionState:vector:endtime 19.998143511390005
+scalar WirelessB.hostA.wlan[0].radio transmissionState:vector:count 4088
+scalar WirelessB.hostA.wlan[0].radio transmissionState:vector:sum 4088
+scalar WirelessB.hostA.wlan[0].radio transmissionState:vector:sumweights 4088
 scalar WirelessB.hostA.wlan[0].radio transmissionState:vector:mean 1
-scalar WirelessB.hostA.wlan[0].radio transmissionState:vector:stddev 0.7071935374326487
+scalar WirelessB.hostA.wlan[0].radio transmissionState:vector:stddev 0.7071932827198317
 scalar WirelessB.hostA.wlan[0].radio transmissionState:vector:min 0
 scalar WirelessB.hostA.wlan[0].radio transmissionState:vector:max 2
 scalar WirelessB.hostA.wlan[0].radio transmissionState:vector:starttime 0.024302458152000005
-scalar WirelessB.hostA.wlan[0].radio transmissionState:vector:endtime 19.985045236006005
+scalar WirelessB.hostA.wlan[0].radio transmissionState:vector:endtime 19.970929685114005
 scalar WirelessB.hostA.wlan[0] packetDropInterfaceDown:vector(packetBytes):count 0
 scalar WirelessB.hostA.wlan[0] packetDropInterfaceDown:vector(packetBytes):sum 0
 scalar WirelessB.hostA.wlan[0] packetDropInterfaceDown:vector(packetBytes):sumweights 0
@@ -3178,42 +3213,42 @@ scalar WirelessB.hostA.ipv4.ip packetDropUndefined:vector(packetBytes):min inf
 scalar WirelessB.hostA.ipv4.ip packetDropUndefined:vector(packetBytes):max -inf
 scalar WirelessB.hostA.ipv4.ip packetDropUndefined:vector(packetBytes):starttime nan
 scalar WirelessB.hostA.ipv4.ip packetDropUndefined:vector(packetBytes):endtime nan
-scalar WirelessB.hostA.udp packetSent:vector(packetBytes):count 1582
-scalar WirelessB.hostA.udp packetSent:vector(packetBytes):sum 1588804
-scalar WirelessB.hostA.udp packetSent:vector(packetBytes):sumweights 1582
-scalar WirelessB.hostA.udp packetSent:vector(packetBytes):mean 1004.3008849557522
-scalar WirelessB.hostA.udp packetSent:vector(packetBytes):stddev 59.970564035750535
+scalar WirelessB.hostA.udp packetSent:vector(packetBytes):count 1586
+scalar WirelessB.hostA.udp packetSent:vector(packetBytes):sum 1592836
+scalar WirelessB.hostA.udp packetSent:vector(packetBytes):sumweights 1586
+scalar WirelessB.hostA.udp packetSent:vector(packetBytes):mean 1004.3102143757882
+scalar WirelessB.hostA.udp packetSent:vector(packetBytes):stddev 59.89513114366968
 scalar WirelessB.hostA.udp packetSent:vector(packetBytes):min 32
 scalar WirelessB.hostA.udp packetSent:vector(packetBytes):max 1008
 scalar WirelessB.hostA.udp packetSent:vector(packetBytes):starttime 0.022315250545000005
-scalar WirelessB.hostA.udp packetSent:vector(packetBytes):endtime 19.983567908563003
+scalar WirelessB.hostA.udp packetSent:vector(packetBytes):endtime 19.999836176995004
 scalar WirelessB.hostA.udp outgoingDataRate:vector:count 200
-scalar WirelessB.hostA.udp outgoingDataRate:vector:sum 127104320.00000001
+scalar WirelessB.hostA.udp outgoingDataRate:vector:sum 127426880.00000001
 scalar WirelessB.hostA.udp outgoingDataRate:vector:sumweights 200
-scalar WirelessB.hostA.udp outgoingDataRate:vector:mean 635521.6000000001
-scalar WirelessB.hostA.udp outgoingDataRate:vector:stddev 221622.92150887873
-scalar WirelessB.hostA.udp outgoingDataRate:vector:min 161280
+scalar WirelessB.hostA.udp outgoingDataRate:vector:mean 637134.4
+scalar WirelessB.hostA.udp outgoingDataRate:vector:stddev 221253.9405926568
+scalar WirelessB.hostA.udp outgoingDataRate:vector:min 241920.00000000003
 scalar WirelessB.hostA.udp outgoingDataRate:vector:max 1532160.0000000002
 scalar WirelessB.hostA.udp outgoingDataRate:vector:starttime 0.1
 scalar WirelessB.hostA.udp outgoingDataRate:vector:endtime 20
-scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):count 9
-scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):sum 272
-scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):sumweights 9
-scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):mean 30.22222222222222
-scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):stddev 2.108185106778926
+scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):count 7
+scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):sum 216
+scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):sumweights 7
+scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):mean 30.857142857142858
+scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):stddev 1.9518001458970617
 scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):min 28
 scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):max 32
 scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):starttime 0.030210646692000007
-scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):endtime 12.254883472664002
-scalar WirelessB.hostA.udp passedUpPk:vector(count):count 10
-scalar WirelessB.hostA.udp passedUpPk:vector(count):sum 45
-scalar WirelessB.hostA.udp passedUpPk:vector(count):sumweights 10
-scalar WirelessB.hostA.udp passedUpPk:vector(count):mean 4.5
-scalar WirelessB.hostA.udp passedUpPk:vector(count):stddev 3.0276503540974917
+scalar WirelessB.hostA.udp packetReceived:vector(packetBytes):endtime 12.072317975353002
+scalar WirelessB.hostA.udp passedUpPk:vector(count):count 8
+scalar WirelessB.hostA.udp passedUpPk:vector(count):sum 28
+scalar WirelessB.hostA.udp passedUpPk:vector(count):sumweights 8
+scalar WirelessB.hostA.udp passedUpPk:vector(count):mean 3.5
+scalar WirelessB.hostA.udp passedUpPk:vector(count):stddev 2.449489742783178
 scalar WirelessB.hostA.udp passedUpPk:vector(count):min 0
-scalar WirelessB.hostA.udp passedUpPk:vector(count):max 9
+scalar WirelessB.hostA.udp passedUpPk:vector(count):max 7
 scalar WirelessB.hostA.udp passedUpPk:vector(count):starttime 0
-scalar WirelessB.hostA.udp passedUpPk:vector(count):endtime 12.254883472664002
+scalar WirelessB.hostA.udp passedUpPk:vector(count):endtime 12.072317975353002
 scalar WirelessB.hostA.udp droppedPkWrongPort:vector(count):count 1
 scalar WirelessB.hostA.udp droppedPkWrongPort:vector(count):sum 0
 scalar WirelessB.hostA.udp droppedPkWrongPort:vector(count):sumweights 1
@@ -3250,15 +3285,15 @@ scalar WirelessB.hostA.app[0] throughput:vector:min 0
 scalar WirelessB.hostA.app[0] throughput:vector:max 0
 scalar WirelessB.hostA.app[0] throughput:vector:starttime 0.1
 scalar WirelessB.hostA.app[0] throughput:vector:endtime 20
-scalar WirelessB.hostA.app[0] packetSent:vector(packetBytes):count 1576
-scalar WirelessB.hostA.app[0] packetSent:vector(packetBytes):sum 1576000
-scalar WirelessB.hostA.app[0] packetSent:vector(packetBytes):sumweights 1576
+scalar WirelessB.hostA.app[0] packetSent:vector(packetBytes):count 1580
+scalar WirelessB.hostA.app[0] packetSent:vector(packetBytes):sum 1580000
+scalar WirelessB.hostA.app[0] packetSent:vector(packetBytes):sumweights 1580
 scalar WirelessB.hostA.app[0] packetSent:vector(packetBytes):mean 1000
 scalar WirelessB.hostA.app[0] packetSent:vector(packetBytes):stddev 0
 scalar WirelessB.hostA.app[0] packetSent:vector(packetBytes):min 1000
 scalar WirelessB.hostA.app[0] packetSent:vector(packetBytes):max 1000
 scalar WirelessB.hostA.app[0] packetSent:vector(packetBytes):starttime 0.022315250545000005
-scalar WirelessB.hostA.app[0] packetSent:vector(packetBytes):endtime 19.983567908563003
+scalar WirelessB.hostA.app[0] packetSent:vector(packetBytes):endtime 19.999836176995004
 scalar WirelessB.hostA.app[0] rcvdPkLifetime:vector:count 0
 scalar WirelessB.hostA.app[0] rcvdPkLifetime:vector:sum 0
 scalar WirelessB.hostA.app[0] rcvdPkLifetime:vector:sumweights 0
@@ -3277,15 +3312,15 @@ scalar WirelessB.hostA.app[0] rcvdPkSeqNo:vector:min inf
 scalar WirelessB.hostA.app[0] rcvdPkSeqNo:vector:max -inf
 scalar WirelessB.hostA.app[0] rcvdPkSeqNo:vector:starttime nan
 scalar WirelessB.hostA.app[0] rcvdPkSeqNo:vector:endtime nan
-scalar WirelessB.hostB.energyStorage powerConsumption:vector:count 17500
-scalar WirelessB.hostB.energyStorage powerConsumption:vector:sum 126.67500000000001
-scalar WirelessB.hostB.energyStorage powerConsumption:vector:sumweights 17500
-scalar WirelessB.hostB.energyStorage powerConsumption:vector:mean 0.007238571428571429
-scalar WirelessB.hostB.energyStorage powerConsumption:vector:stddev 0.020814489743265715
+scalar WirelessB.hostB.energyStorage powerConsumption:vector:count 17494
+scalar WirelessB.hostB.energyStorage powerConsumption:vector:sum 126.646
+scalar WirelessB.hostB.energyStorage powerConsumption:vector:sumweights 17494
+scalar WirelessB.hostB.energyStorage powerConsumption:vector:mean 0.007239396364467817
+scalar WirelessB.hostB.energyStorage powerConsumption:vector:stddev 0.020818089878192607
 scalar WirelessB.hostB.energyStorage powerConsumption:vector:min 0
 scalar WirelessB.hostB.energyStorage powerConsumption:vector:max 0.1
 scalar WirelessB.hostB.energyStorage powerConsumption:vector:starttime 0
-scalar WirelessB.hostB.energyStorage powerConsumption:vector:endtime 19.994345061896002
+scalar WirelessB.hostB.energyStorage powerConsumption:vector:endtime 19.998142948007004
 scalar WirelessB.hostB.energyStorage powerGeneration:vector:count 0
 scalar WirelessB.hostB.energyStorage powerGeneration:vector:sum 0
 scalar WirelessB.hostB.energyStorage powerGeneration:vector:sumweights 0
@@ -3295,15 +3330,15 @@ scalar WirelessB.hostB.energyStorage powerGeneration:vector:min inf
 scalar WirelessB.hostB.energyStorage powerGeneration:vector:max -inf
 scalar WirelessB.hostB.energyStorage powerGeneration:vector:starttime nan
 scalar WirelessB.hostB.energyStorage powerGeneration:vector:endtime nan
-scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:count 8388
-scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:sum -669.3589362829055
-scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:sumweights 8388
-scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:mean -0.07979958706281658
-scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:stddev 0.0449120739842776
-scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:min -0.1544452155613404
+scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:count 8378
+scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:sum -668.8313040256952
+scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:sumweights 8378
+scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:mean -0.07983185772567382
+scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:stddev 0.045023502545762
+scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:min -0.15467212413368392
 scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:max -4.8607584816e-05
 scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:starttime 0.024303792408000003
-scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:endtime 19.994345061896002
+scalar WirelessB.hostB.energyStorage residualEnergyCapacity:vector:endtime 19.998142948007004
 scalar WirelessB.hostB.lo[0].lo rcvdPkFromHl:vector(packetBytes):count 0
 scalar WirelessB.hostB.lo[0].lo rcvdPkFromHl:vector(packetBytes):sum 0
 scalar WirelessB.hostB.lo[0].lo rcvdPkFromHl:vector(packetBytes):sumweights 0
@@ -3439,15 +3474,15 @@ scalar WirelessB.hostB.wlan[0].queue flowOutgoingDataRate:vector:min 0
 scalar WirelessB.hostB.wlan[0].queue flowOutgoingDataRate:vector:max 0
 scalar WirelessB.hostB.wlan[0].queue flowOutgoingDataRate:vector:starttime 0.1
 scalar WirelessB.hostB.wlan[0].queue flowOutgoingDataRate:vector:endtime 20
-scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 60
-scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 60360
-scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sumweights 60
-scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):mean 1006
-scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):stddev 215.38849409806113
+scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 63
+scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 65485
+scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sumweights 63
+scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):mean 1039.4444444444443
+scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):stddev 123.46839451634798
 scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):min 75
 scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):max 1055
 scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):starttime 0.06445408822000001
-scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):endtime 19.967081901480004
+scalar WirelessB.hostB.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):endtime 19.603715523894003
 scalar WirelessB.hostB.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):count 4
 scalar WirelessB.hostB.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sum 300
 scalar WirelessB.hostB.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sumweights 4
@@ -3456,7 +3491,7 @@ scalar WirelessB.hostB.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes
 scalar WirelessB.hostB.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):min 75
 scalar WirelessB.hostB.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):max 75
 scalar WirelessB.hostB.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 0.036943398004000004
-scalar WirelessB.hostB.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 12.146602062894003
+scalar WirelessB.hostB.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 12.108982013811001
 scalar WirelessB.hostB.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):count 0
 scalar WirelessB.hostB.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sum 0
 scalar WirelessB.hostB.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sumweights 0
@@ -3475,15 +3510,15 @@ scalar WirelessB.hostB.wlan[0].mac packetDropRetryLimitReached:vector(packetByte
 scalar WirelessB.hostB.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):max -inf
 scalar WirelessB.hostB.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):starttime nan
 scalar WirelessB.hostB.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):endtime nan
-scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:count 17499
-scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:sum 126.67500000000001
-scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:sumweights 17499
-scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:mean 0.007238985084861993
-scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:stddev 0.020815012568365928
+scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:count 17493
+scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:sum 126.646
+scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:sumweights 17493
+scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:mean 0.007239810209798205
+scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:stddev 0.020818612981576588
 scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:min 0
 scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:max 0.1
 scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:starttime 0
-scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:endtime 19.994345061896002
+scalar WirelessB.hostB.wlan[0].radio.energyConsumer powerConsumption:vector:endtime 19.998142948007004
 scalar WirelessB.hostB.wlan[0].radio radioMode:vector:count 1651
 scalar WirelessB.hostB.wlan[0].radio radioMode:vector:sum 4122
 scalar WirelessB.hostB.wlan[0].radio radioMode:vector:sumweights 1651
@@ -3492,16 +3527,16 @@ scalar WirelessB.hostB.wlan[0].radio radioMode:vector:stddev 0.5073589834062856
 scalar WirelessB.hostB.wlan[0].radio radioMode:vector:min 0
 scalar WirelessB.hostB.wlan[0].radio radioMode:vector:max 3
 scalar WirelessB.hostB.wlan[0].radio radioMode:vector:starttime 0
-scalar WirelessB.hostB.wlan[0].radio radioMode:vector:endtime 19.994192918671004
-scalar WirelessB.hostB.wlan[0].radio receptionState:vector:count 8388
-scalar WirelessB.hostB.wlan[0].radio receptionState:vector:sum 12702
-scalar WirelessB.hostB.wlan[0].radio receptionState:vector:sumweights 8388
-scalar WirelessB.hostB.wlan[0].radio receptionState:vector:mean 1.5143061516452074
-scalar WirelessB.hostB.wlan[0].radio receptionState:vector:stddev 0.9277772515902344
+scalar WirelessB.hostB.wlan[0].radio radioMode:vector:endtime 19.980117366928003
+scalar WirelessB.hostB.wlan[0].radio receptionState:vector:count 8379
+scalar WirelessB.hostB.wlan[0].radio receptionState:vector:sum 12691
+scalar WirelessB.hostB.wlan[0].radio receptionState:vector:sumweights 8379
+scalar WirelessB.hostB.wlan[0].radio receptionState:vector:mean 1.5146198830409356
+scalar WirelessB.hostB.wlan[0].radio receptionState:vector:stddev 0.9282546031659723
 scalar WirelessB.hostB.wlan[0].radio receptionState:vector:min 0
 scalar WirelessB.hostB.wlan[0].radio receptionState:vector:max 3
 scalar WirelessB.hostB.wlan[0].radio receptionState:vector:starttime 0
-scalar WirelessB.hostB.wlan[0].radio receptionState:vector:endtime 19.994345061896002
+scalar WirelessB.hostB.wlan[0].radio receptionState:vector:endtime 19.998142948007004
 scalar WirelessB.hostB.wlan[0].radio transmissionState:vector:count 3296
 scalar WirelessB.hostB.wlan[0].radio transmissionState:vector:sum 3296
 scalar WirelessB.hostB.wlan[0].radio transmissionState:vector:sumweights 3296
@@ -3510,7 +3545,7 @@ scalar WirelessB.hostB.wlan[0].radio transmissionState:vector:stddev 0.707214073
 scalar WirelessB.hostB.wlan[0].radio transmissionState:vector:min 0
 scalar WirelessB.hostB.wlan[0].radio transmissionState:vector:max 2
 scalar WirelessB.hostB.wlan[0].radio transmissionState:vector:starttime 0.031139659183000004
-scalar WirelessB.hostB.wlan[0].radio transmissionState:vector:endtime 19.994192918671004
+scalar WirelessB.hostB.wlan[0].radio transmissionState:vector:endtime 19.980117366928003
 scalar WirelessB.hostB.wlan[0] packetDropInterfaceDown:vector(packetBytes):count 0
 scalar WirelessB.hostB.wlan[0] packetDropInterfaceDown:vector(packetBytes):sum 0
 scalar WirelessB.hostB.wlan[0] packetDropInterfaceDown:vector(packetBytes):sumweights 0
@@ -3627,7 +3662,7 @@ scalar WirelessB.hostB.udp packetReceived:vector(packetBytes):stddev 48.05484721
 scalar WirelessB.hostB.udp packetReceived:vector(packetBytes):min 32
 scalar WirelessB.hostB.udp packetReceived:vector(packetBytes):max 1008
 scalar WirelessB.hostB.udp packetReceived:vector(packetBytes):starttime 0.030210646692000007
-scalar WirelessB.hostB.udp packetReceived:vector(packetBytes):endtime 19.993942918671003
+scalar WirelessB.hostB.udp packetReceived:vector(packetBytes):endtime 19.979867366928005
 scalar WirelessB.hostB.udp passedUpPk:vector(count):count 825
 scalar WirelessB.hostB.udp passedUpPk:vector(count):sum 339900
 scalar WirelessB.hostB.udp passedUpPk:vector(count):sumweights 825
@@ -3636,7 +3671,7 @@ scalar WirelessB.hostB.udp passedUpPk:vector(count):stddev 238.3012798958495
 scalar WirelessB.hostB.udp passedUpPk:vector(count):min 0
 scalar WirelessB.hostB.udp passedUpPk:vector(count):max 824
 scalar WirelessB.hostB.udp passedUpPk:vector(count):starttime 0
-scalar WirelessB.hostB.udp passedUpPk:vector(count):endtime 19.993942918671003
+scalar WirelessB.hostB.udp passedUpPk:vector(count):endtime 19.979867366928005
 scalar WirelessB.hostB.udp droppedPkWrongPort:vector(count):count 1
 scalar WirelessB.hostB.udp droppedPkWrongPort:vector(count):sum 0
 scalar WirelessB.hostB.udp droppedPkWrongPort:vector(count):sumweights 1
@@ -3663,43 +3698,43 @@ scalar WirelessB.hostB.app[0] packetReceived:vector(packetBytes):stddev 0
 scalar WirelessB.hostB.app[0] packetReceived:vector(packetBytes):min 1000
 scalar WirelessB.hostB.app[0] packetReceived:vector(packetBytes):max 1000
 scalar WirelessB.hostB.app[0] packetReceived:vector(packetBytes):starttime 0.07334008826600001
-scalar WirelessB.hostB.app[0] packetReceived:vector(packetBytes):endtime 19.993942918671003
+scalar WirelessB.hostB.app[0] packetReceived:vector(packetBytes):endtime 19.979867366928005
 scalar WirelessB.hostB.app[0] throughput:vector:count 200
 scalar WirelessB.hostB.app[0] throughput:vector:sum 65760000.00000001
 scalar WirelessB.hostB.app[0] throughput:vector:sumweights 200
 scalar WirelessB.hostB.app[0] throughput:vector:mean 328800.00000000006
-scalar WirelessB.hostB.app[0] throughput:vector:stddev 159756.59878161948
+scalar WirelessB.hostB.app[0] throughput:vector:stddev 157730.63993362026
 scalar WirelessB.hostB.app[0] throughput:vector:min 0
 scalar WirelessB.hostB.app[0] throughput:vector:max 640000
 scalar WirelessB.hostB.app[0] throughput:vector:starttime 0.1
 scalar WirelessB.hostB.app[0] throughput:vector:endtime 20
 scalar WirelessB.hostB.app[0] endToEndDelay:vector:count 822
-scalar WirelessB.hostB.app[0] endToEndDelay:vector:sum 284.131317191446
+scalar WirelessB.hostB.app[0] endToEndDelay:vector:sum 294.301227155372
 scalar WirelessB.hostB.app[0] endToEndDelay:vector:sumweights 822
-scalar WirelessB.hostB.app[0] endToEndDelay:vector:mean 0.345658536729253
-scalar WirelessB.hostB.app[0] endToEndDelay:vector:stddev 0.19291701738019332
+scalar WirelessB.hostB.app[0] endToEndDelay:vector:mean 0.3580306899700389
+scalar WirelessB.hostB.app[0] endToEndDelay:vector:stddev 0.20189868594863825
 scalar WirelessB.hostB.app[0] endToEndDelay:vector:min 0.051024837721
-scalar WirelessB.hostB.app[0] endToEndDelay:vector:max 1.783364792464
+scalar WirelessB.hostB.app[0] endToEndDelay:vector:max 1.7273513597949999
 scalar WirelessB.hostB.app[0] endToEndDelay:vector:starttime 0.07334008826600001
-scalar WirelessB.hostB.app[0] endToEndDelay:vector:endtime 19.993942918671003
+scalar WirelessB.hostB.app[0] endToEndDelay:vector:endtime 19.979867366928005
 scalar WirelessB.hostB.app[0] rcvdPkSeqNo:vector:count 822
-scalar WirelessB.hostB.app[0] rcvdPkSeqNo:vector:sum 536123
+scalar WirelessB.hostB.app[0] rcvdPkSeqNo:vector:sum 540421
 scalar WirelessB.hostB.app[0] rcvdPkSeqNo:vector:sumweights 822
-scalar WirelessB.hostB.app[0] rcvdPkSeqNo:vector:mean 652.2177615571776
-scalar WirelessB.hostB.app[0] rcvdPkSeqNo:vector:stddev 446.77847271245145
+scalar WirelessB.hostB.app[0] rcvdPkSeqNo:vector:mean 657.4464720194647
+scalar WirelessB.hostB.app[0] rcvdPkSeqNo:vector:stddev 453.3758676851154
 scalar WirelessB.hostB.app[0] rcvdPkSeqNo:vector:min 0
-scalar WirelessB.hostB.app[0] rcvdPkSeqNo:vector:max 1532
+scalar WirelessB.hostB.app[0] rcvdPkSeqNo:vector:max 1534
 scalar WirelessB.hostB.app[0] rcvdPkSeqNo:vector:starttime 0.07334008826600001
-scalar WirelessB.hostB.app[0] rcvdPkSeqNo:vector:endtime 19.993942918671003
-scalar WirelessB.hostR1.energyStorage powerConsumption:vector:count 20578
-scalar WirelessB.hostR1.energyStorage powerConsumption:vector:sum 169.285
-scalar WirelessB.hostR1.energyStorage powerConsumption:vector:sumweights 20578
-scalar WirelessB.hostR1.energyStorage powerConsumption:vector:mean 0.008226504033433764
-scalar WirelessB.hostR1.energyStorage powerConsumption:vector:stddev 0.02308675093957395
+scalar WirelessB.hostB.app[0] rcvdPkSeqNo:vector:endtime 19.979867366928005
+scalar WirelessB.hostR1.energyStorage powerConsumption:vector:count 20575
+scalar WirelessB.hostR1.energyStorage powerConsumption:vector:sum 169.231
+scalar WirelessB.hostR1.energyStorage powerConsumption:vector:sumweights 20575
+scalar WirelessB.hostR1.energyStorage powerConsumption:vector:mean 0.008225078979343863
+scalar WirelessB.hostR1.energyStorage powerConsumption:vector:stddev 0.02308862079865975
 scalar WirelessB.hostR1.energyStorage powerConsumption:vector:min 0
 scalar WirelessB.hostR1.energyStorage powerConsumption:vector:max 0.1
 scalar WirelessB.hostR1.energyStorage powerConsumption:vector:starttime 0
-scalar WirelessB.hostR1.energyStorage powerConsumption:vector:endtime 19.994344591622003
+scalar WirelessB.hostR1.energyStorage powerConsumption:vector:endtime 19.998143041061002
 scalar WirelessB.hostR1.energyStorage powerGeneration:vector:count 0
 scalar WirelessB.hostR1.energyStorage powerGeneration:vector:sum 0
 scalar WirelessB.hostR1.energyStorage powerGeneration:vector:sumweights 0
@@ -3709,15 +3744,15 @@ scalar WirelessB.hostR1.energyStorage powerGeneration:vector:min inf
 scalar WirelessB.hostR1.energyStorage powerGeneration:vector:max -inf
 scalar WirelessB.hostR1.energyStorage powerGeneration:vector:starttime nan
 scalar WirelessB.hostR1.energyStorage powerGeneration:vector:endtime nan
-scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:count 8405
-scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:sum -3700.074062646245
-scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:sumweights 8405
-scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:mean -0.4402229699757579
-scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:stddev 0.21372980851368345
-scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:min -0.6707937224945871
+scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:count 8393
+scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:sum -3692.83219114865
+scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:sumweights 8393
+scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:mean -0.4399895378468545
+scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:stddev 0.2137988783920432
+scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:min -0.6708441492314413
 scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:max -4.8606261186e-05
 scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:starttime 0.024303130593000006
-scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:endtime 19.994344591622003
+scalar WirelessB.hostR1.energyStorage residualEnergyCapacity:vector:endtime 19.998143041061002
 scalar WirelessB.hostR1.lo[0].lo rcvdPkFromHl:vector(packetBytes):count 0
 scalar WirelessB.hostR1.lo[0].lo rcvdPkFromHl:vector(packetBytes):sum 0
 scalar WirelessB.hostR1.lo[0].lo rcvdPkFromHl:vector(packetBytes):sumweights 0
@@ -3853,24 +3888,24 @@ scalar WirelessB.hostR1.wlan[0].queue flowOutgoingDataRate:vector:min 0
 scalar WirelessB.hostR1.wlan[0].queue flowOutgoingDataRate:vector:max 0
 scalar WirelessB.hostR1.wlan[0].queue flowOutgoingDataRate:vector:starttime 0.1
 scalar WirelessB.hostR1.wlan[0].queue flowOutgoingDataRate:vector:endtime 20
-scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 47
-scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 47625
-scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sumweights 47
-scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):mean 1013.2978723404256
-scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):stddev 199.9491147108071
-scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):min 75
+scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 49
+scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 51695
+scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sumweights 49
+scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):mean 1055
+scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):stddev 0
+scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):min 1055
 scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):max 1055
-scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):starttime 12.082110916778003
-scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):endtime 19.967081995729004
-scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):count 554
-scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sum 578590
-scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sumweights 554
-scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):mean 1044.3862815884477
-scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):stddev 101.52535859155074
+scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):starttime 12.252216369838003
+scalar WirelessB.hostR1.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):endtime 19.603715629005002
+scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):count 549
+scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sum 575275
+scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sumweights 549
+scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):mean 1047.8597449908925
+scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):stddev 83.42147625998184
 scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):min 75
 scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):max 1055
 scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 12.069145032550002
-scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 19.993943012109003
+scalar WirelessB.hostR1.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 19.997662373933004
 scalar WirelessB.hostR1.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):count 0
 scalar WirelessB.hostR1.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sum 0
 scalar WirelessB.hostR1.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sumweights 0
@@ -3889,15 +3924,15 @@ scalar WirelessB.hostR1.wlan[0].mac packetDropRetryLimitReached:vector(packetByt
 scalar WirelessB.hostR1.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):max 1055
 scalar WirelessB.hostR1.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):starttime 10.639455700751002
 scalar WirelessB.hostR1.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):endtime 11.507678610154002
-scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:count 20577
-scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:sum 169.285
-scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:sumweights 20577
-scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:mean 0.008226903824658599
-scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:stddev 0.023087240710272176
+scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:count 20574
+scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:sum 169.231
+scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:sumweights 20574
+scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:mean 0.008225478759599494
+scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:stddev 0.023089110716668804
 scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:min 0
 scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:max 0.1
 scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:starttime 0
-scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:endtime 19.994344591622003
+scalar WirelessB.hostR1.wlan[0].radio.energyConsumer powerConsumption:vector:endtime 19.998143041061002
 scalar WirelessB.hostR1.wlan[0].radio radioMode:vector:count 2415
 scalar WirelessB.hostR1.wlan[0].radio radioMode:vector:sum 6032
 scalar WirelessB.hostR1.wlan[0].radio radioMode:vector:sumweights 2415
@@ -3907,15 +3942,15 @@ scalar WirelessB.hostR1.wlan[0].radio radioMode:vector:min 0
 scalar WirelessB.hostR1.wlan[0].radio radioMode:vector:max 3
 scalar WirelessB.hostR1.wlan[0].radio radioMode:vector:starttime 0
 scalar WirelessB.hostR1.wlan[0].radio radioMode:vector:endtime 12.071331033934003
-scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:count 8405
-scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:sum 12538
-scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:sumweights 8405
-scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:mean 1.4917311124330757
-scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:stddev 1.0417667114313156
+scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:count 8394
+scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:sum 12517
+scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:sumweights 8394
+scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:mean 1.4911841791756015
+scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:stddev 1.0417158368844155
 scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:min 0
 scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:max 3
 scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:starttime 0
-scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:endtime 19.994344591622003
+scalar WirelessB.hostR1.wlan[0].radio receptionState:vector:endtime 19.998143041061002
 scalar WirelessB.hostR1.wlan[0].radio transmissionState:vector:count 4824
 scalar WirelessB.hostR1.wlan[0].radio transmissionState:vector:sum 4824
 scalar WirelessB.hostR1.wlan[0].radio transmissionState:vector:sumweights 4824
@@ -4069,15 +4104,15 @@ scalar WirelessB.hostR1.udp droppedPkBadChecksum:vector(count):min 0
 scalar WirelessB.hostR1.udp droppedPkBadChecksum:vector(count):max 0
 scalar WirelessB.hostR1.udp droppedPkBadChecksum:vector(count):starttime 0
 scalar WirelessB.hostR1.udp droppedPkBadChecksum:vector(count):endtime 0
-scalar WirelessB.hostR2.energyStorage powerConsumption:vector:count 15753
-scalar WirelessB.hostR2.energyStorage powerConsumption:vector:sum 110.992
-scalar WirelessB.hostR2.energyStorage powerConsumption:vector:sumweights 15753
-scalar WirelessB.hostR2.energyStorage powerConsumption:vector:mean 0.007045769059861614
-scalar WirelessB.hostR2.energyStorage powerConsumption:vector:stddev 0.018944366708778856
+scalar WirelessB.hostR2.energyStorage powerConsumption:vector:count 15667
+scalar WirelessB.hostR2.energyStorage powerConsumption:vector:sum 110.045
+scalar WirelessB.hostR2.energyStorage powerConsumption:vector:sumweights 15667
+scalar WirelessB.hostR2.energyStorage powerConsumption:vector:mean 0.007023999489372566
+scalar WirelessB.hostR2.energyStorage powerConsumption:vector:stddev 0.018860099915866325
 scalar WirelessB.hostR2.energyStorage powerConsumption:vector:min 0
 scalar WirelessB.hostR2.energyStorage powerConsumption:vector:max 0.1
 scalar WirelessB.hostR2.energyStorage powerConsumption:vector:starttime 0
-scalar WirelessB.hostR2.energyStorage powerConsumption:vector:endtime 19.994343990281003
+scalar WirelessB.hostR2.energyStorage powerConsumption:vector:endtime 19.998143106848005
 scalar WirelessB.hostR2.energyStorage powerGeneration:vector:count 0
 scalar WirelessB.hostR2.energyStorage powerGeneration:vector:sum 0
 scalar WirelessB.hostR2.energyStorage powerGeneration:vector:sumweights 0
@@ -4087,15 +4122,15 @@ scalar WirelessB.hostR2.energyStorage powerGeneration:vector:min inf
 scalar WirelessB.hostR2.energyStorage powerGeneration:vector:max -inf
 scalar WirelessB.hostR2.energyStorage powerGeneration:vector:starttime nan
 scalar WirelessB.hostR2.energyStorage powerGeneration:vector:endtime nan
-scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:count 8398
-scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:sum -1219.635030125201
-scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:sumweights 8398
-scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:mean -0.14522922483034068
-scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:stddev 0.12588701046596293
-scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:min -0.43447341890366487
+scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:count 8391
+scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:sum -1213.3617084904154
+scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:sumweights 8391
+scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:mean -0.1446027539614367
+scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:stddev 0.12490408080177486
+scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:min -0.429749170624518
 scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:max -4.8605982712e-05
 scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:starttime 0.024302991356000003
-scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:endtime 19.994343990281003
+scalar WirelessB.hostR2.energyStorage residualEnergyCapacity:vector:endtime 19.998143106848005
 scalar WirelessB.hostR2.lo[0].lo rcvdPkFromHl:vector(packetBytes):count 0
 scalar WirelessB.hostR2.lo[0].lo rcvdPkFromHl:vector(packetBytes):sum 0
 scalar WirelessB.hostR2.lo[0].lo rcvdPkFromHl:vector(packetBytes):sumweights 0
@@ -4132,78 +4167,78 @@ scalar WirelessB.hostR2.lo[0] packetDropNoCarrier:vector(packetBytes):min inf
 scalar WirelessB.hostR2.lo[0] packetDropNoCarrier:vector(packetBytes):max -inf
 scalar WirelessB.hostR2.lo[0] packetDropNoCarrier:vector(packetBytes):starttime nan
 scalar WirelessB.hostR2.lo[0] packetDropNoCarrier:vector(packetBytes):endtime nan
-scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:count 584
-scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:sum 1476
-scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:sumweights 584
-scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:mean 2.5273972602739727
-scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:stddev 2.7163066577737935
+scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:count 578
+scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:sum 2059
+scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:sumweights 578
+scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:mean 3.5622837370242215
+scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:stddev 3.1386939919038057
 scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:min 0
 scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:max 10
 scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:starttime 0
-scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:endtime 19.985045743640004
-scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:count 584
-scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:sum 12060256
-scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:sumweights 584
-scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:mean 20651.12328767123
-scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:stddev 22363.39287351011
+scalar WirelessB.hostR2.wlan[0].queue queueLength:vector:endtime 19.997913106848003
+scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:count 578
+scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:sum 16917568
+scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:sumweights 578
+scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:mean 29269.148788927334
+scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:stddev 25838.84110826912
 scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:min 0
 scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:max 82240
 scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:starttime 0
-scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:endtime 19.985045743640004
-scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:count 286
-scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:sum 18.340157432951
-scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:sumweights 286
-scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:mean 0.06412642459073777
-scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:stddev 0.07072091920605332
+scalar WirelessB.hostR2.wlan[0].queue queueBitLength:vector:endtime 19.997913106848003
+scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:count 281
+scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:sum 27.509645681599
+scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:sumweights 281
+scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:mean 0.09789909495230961
+scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:stddev 0.0912790254204858
 scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:min 0
-scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:max 0.304201253325
+scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:max 0.32327531586999997
 scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:starttime 0.028989616523000004
-scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:endtime 19.958176061516003
-scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:count 296
-scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:sum 2379552
-scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:sumweights 296
-scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:mean 8039.027027027027
-scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:stddev 1190.5398516009946
+scalar WirelessB.hostR2.wlan[0].queue queueingTime:vector:endtime 19.997913106848003
+scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:count 295
+scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:sum 2387008
+scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:sumweights 295
+scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:mean 8091.552542372881
+scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:stddev 1010.4051671590687
 scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:min 384
 scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:max 8224
 scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:starttime 0.028989616523000004
-scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:endtime 19.985045743640004
+scalar WirelessB.hostR2.wlan[0].queue incomingPacketLengths:vector:endtime 19.970930192322005
 scalar WirelessB.hostR2.wlan[0].queue incomingDataRate:vector:count 200
-scalar WirelessB.hostR2.wlan[0].queue incomingDataRate:vector:sum 23795520
+scalar WirelessB.hostR2.wlan[0].queue incomingDataRate:vector:sum 23870080
 scalar WirelessB.hostR2.wlan[0].queue incomingDataRate:vector:sumweights 200
-scalar WirelessB.hostR2.wlan[0].queue incomingDataRate:vector:mean 118977.6
-scalar WirelessB.hostR2.wlan[0].queue incomingDataRate:vector:stddev 161972.73162849352
+scalar WirelessB.hostR2.wlan[0].queue incomingDataRate:vector:mean 119350.4
+scalar WirelessB.hostR2.wlan[0].queue incomingDataRate:vector:stddev 161730.83326311005
 scalar WirelessB.hostR2.wlan[0].queue incomingDataRate:vector:min 0
-scalar WirelessB.hostR2.wlan[0].queue incomingDataRate:vector:max 575680
+scalar WirelessB.hostR2.wlan[0].queue incomingDataRate:vector:max 657920
 scalar WirelessB.hostR2.wlan[0].queue incomingDataRate:vector:starttime 0.1
 scalar WirelessB.hostR2.wlan[0].queue incomingDataRate:vector:endtime 20
-scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:count 286
-scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:sum 2297312
-scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:sumweights 286
-scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:mean 8032.55944055944
-scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:stddev 1210.7334336391386
+scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:count 281
+scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:sum 2271872
+scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:sumweights 281
+scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:mean 8084.953736654804
+scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:stddev 1034.9124193424318
 scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:min 384
 scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:max 8224
 scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:starttime 0.028989616523000004
-scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:endtime 19.958176061516003
+scalar WirelessB.hostR2.wlan[0].queue outgoingPacketLengths:vector:endtime 19.997913106848003
 scalar WirelessB.hostR2.wlan[0].queue outgoingDataRate:vector:count 200
-scalar WirelessB.hostR2.wlan[0].queue outgoingDataRate:vector:sum 22973120
+scalar WirelessB.hostR2.wlan[0].queue outgoingDataRate:vector:sum 22718720
 scalar WirelessB.hostR2.wlan[0].queue outgoingDataRate:vector:sumweights 200
-scalar WirelessB.hostR2.wlan[0].queue outgoingDataRate:vector:mean 114865.6
-scalar WirelessB.hostR2.wlan[0].queue outgoingDataRate:vector:stddev 156188.31046615288
+scalar WirelessB.hostR2.wlan[0].queue outgoingDataRate:vector:mean 113593.6
+scalar WirelessB.hostR2.wlan[0].queue outgoingDataRate:vector:stddev 156351.4666405251
 scalar WirelessB.hostR2.wlan[0].queue outgoingDataRate:vector:min 0
-scalar WirelessB.hostR2.wlan[0].queue outgoingDataRate:vector:max 822400.0000000001
+scalar WirelessB.hostR2.wlan[0].queue outgoingDataRate:vector:max 575680
 scalar WirelessB.hostR2.wlan[0].queue outgoingDataRate:vector:starttime 0.1
 scalar WirelessB.hostR2.wlan[0].queue outgoingDataRate:vector:endtime 20
-scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:count 9
-scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:sum 74016
-scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:sumweights 9
+scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:count 13
+scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:sum 106912
+scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:sumweights 13
 scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:mean 8224
 scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:stddev 0
 scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:min 8224
 scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:max 8224
-scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:starttime 13.518835884943002
-scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:endtime 15.387772758387003
+scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:starttime 13.112411611889002
+scalar WirelessB.hostR2.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:endtime 15.862138525004003
 scalar WirelessB.hostR2.wlan[0].queue flowQueueingTime:vector:count 0
 scalar WirelessB.hostR2.wlan[0].queue flowQueueingTime:vector:sum 0
 scalar WirelessB.hostR2.wlan[0].queue flowQueueingTime:vector:sumweights 0
@@ -4231,15 +4266,15 @@ scalar WirelessB.hostR2.wlan[0].queue flowOutgoingDataRate:vector:min 0
 scalar WirelessB.hostR2.wlan[0].queue flowOutgoingDataRate:vector:max 0
 scalar WirelessB.hostR2.wlan[0].queue flowOutgoingDataRate:vector:starttime 0.1
 scalar WirelessB.hostR2.wlan[0].queue flowOutgoingDataRate:vector:endtime 20
-scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 46
-scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 47554
-scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sumweights 46
-scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):mean 1033.7826086956522
-scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):stddev 143.90334920717936
+scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 52
+scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 53884
+scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sumweights 52
+scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):mean 1036.2307692307693
+scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):stddev 135.3468478789557
 scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):min 79
 scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):max 1055
 scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):starttime 0.06445401696000001
-scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):endtime 19.760648335139003
+scalar WirelessB.hostR2.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):endtime 19.603715694792005
 scalar WirelessB.hostR2.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):count 1528
 scalar WirelessB.hostR2.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sum 1611060
 scalar WirelessB.hostR2.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sumweights 1528
@@ -4248,7 +4283,7 @@ scalar WirelessB.hostR2.wlan[0].mac packetDropNotAddressedToUs:vector(packetByte
 scalar WirelessB.hostR2.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):min 75
 scalar WirelessB.hostR2.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):max 1055
 scalar WirelessB.hostR2.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 0.03694332684400001
-scalar WirelessB.hostR2.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 19.993943077896002
+scalar WirelessB.hostR2.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 19.979867526578005
 scalar WirelessB.hostR2.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):count 0
 scalar WirelessB.hostR2.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sum 0
 scalar WirelessB.hostR2.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sumweights 0
@@ -4267,42 +4302,42 @@ scalar WirelessB.hostR2.wlan[0].mac packetDropRetryLimitReached:vector(packetByt
 scalar WirelessB.hostR2.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):max -inf
 scalar WirelessB.hostR2.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):starttime nan
 scalar WirelessB.hostR2.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):endtime nan
-scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:count 15752
-scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:sum 110.992
-scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:sumweights 15752
-scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:mean 0.007046216353478923
-scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:stddev 0.01894488488292798
+scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:count 15666
+scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:sum 110.045
+scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:sumweights 15666
+scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:mean 0.007024447848844631
+scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:stddev 0.01886061838974686
 scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:min 0
 scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:max 0.1
 scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:starttime 0
-scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:endtime 19.994343990281003
-scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:count 1220
-scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:sum 3045
-scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:sumweights 1220
-scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:mean 2.4959016393442623
-scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:stddev 0.509933731315797
+scalar WirelessB.hostR2.wlan[0].radio.energyConsumer powerConsumption:vector:endtime 19.998143106848005
+scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:count 1203
+scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:sum 3002
+scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:sumweights 1203
+scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:mean 2.4954280964256026
+scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:stddev 0.5100690424460671
 scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:min 0
 scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:max 3
 scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:starttime 0
-scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:endtime 19.994343990281003
-scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:count 8399
-scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:sum 14147
-scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:sumweights 8399
-scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:mean 1.6843671865698298
-scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:stddev 1.0057146437736286
+scalar WirelessB.hostR2.wlan[0].radio radioMode:vector:endtime 19.997661772592004
+scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:count 8392
+scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:sum 14160
+scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:sumweights 8392
+scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:mean 1.6873212583412773
+scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:stddev 1.0047871936283341
 scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:min 0
 scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:max 3
 scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:starttime 0
-scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:endtime 19.994343990281003
-scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:count 2434
-scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:sum 2435
-scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:sumweights 2434
-scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:mean 1.0004108463434676
-scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:stddev 0.7072519626976557
+scalar WirelessB.hostR2.wlan[0].radio receptionState:vector:endtime 19.998143106848005
+scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:count 2400
+scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:sum 2400
+scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:sumweights 2400
+scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:mean 1
+scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:stddev 0.7072541411508829
 scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:min 0
 scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:max 2
 scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:starttime 0.030300575566000007
-scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:endtime 19.994343990281003
+scalar WirelessB.hostR2.wlan[0].radio transmissionState:vector:endtime 19.997661772592004
 scalar WirelessB.hostR2.wlan[0] packetDropInterfaceDown:vector(packetBytes):count 0
 scalar WirelessB.hostR2.wlan[0] packetDropInterfaceDown:vector(packetBytes):sum 0
 scalar WirelessB.hostR2.wlan[0] packetDropInterfaceDown:vector(packetBytes):sumweights 0
@@ -4393,22 +4428,22 @@ scalar WirelessB.hostR2.ipv4.ip packetDropUndefined:vector(packetBytes):min inf
 scalar WirelessB.hostR2.ipv4.ip packetDropUndefined:vector(packetBytes):max -inf
 scalar WirelessB.hostR2.ipv4.ip packetDropUndefined:vector(packetBytes):starttime nan
 scalar WirelessB.hostR2.ipv4.ip packetDropUndefined:vector(packetBytes):endtime nan
-scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):count 7
-scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):sum 212
-scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):sumweights 7
-scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):mean 30.285714285714285
-scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):stddev 2.1380899352994036
+scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):count 5
+scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):sum 156
+scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):sumweights 5
+scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):mean 31.2
+scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):stddev 1.7888543819998395
 scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):min 28
 scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):max 32
 scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):starttime 0.028989616523000004
-scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):endtime 12.149916671761002
+scalar WirelessB.hostR2.udp packetSent:vector(packetBytes):endtime 12.071110710409002
 scalar WirelessB.hostR2.udp outgoingDataRate:vector:count 200
-scalar WirelessB.hostR2.udp outgoingDataRate:vector:sum 16960
+scalar WirelessB.hostR2.udp outgoingDataRate:vector:sum 12480
 scalar WirelessB.hostR2.udp outgoingDataRate:vector:sumweights 200
-scalar WirelessB.hostR2.udp outgoingDataRate:vector:mean 84.8
-scalar WirelessB.hostR2.udp outgoingDataRate:vector:stddev 891.0458876339349
+scalar WirelessB.hostR2.udp outgoingDataRate:vector:mean 62.4
+scalar WirelessB.hostR2.udp outgoingDataRate:vector:stddev 723.549486418505
 scalar WirelessB.hostR2.udp outgoingDataRate:vector:min 0
-scalar WirelessB.hostR2.udp outgoingDataRate:vector:max 12160.000000000002
+scalar WirelessB.hostR2.udp outgoingDataRate:vector:max 9920
 scalar WirelessB.hostR2.udp outgoingDataRate:vector:starttime 0.1
 scalar WirelessB.hostR2.udp outgoingDataRate:vector:endtime 20
 scalar WirelessB.hostR2.udp packetReceived:vector(packetBytes):count 13
@@ -4419,7 +4454,7 @@ scalar WirelessB.hostR2.udp packetReceived:vector(packetBytes):stddev 2.39657875
 scalar WirelessB.hostR2.udp packetReceived:vector(packetBytes):min 28
 scalar WirelessB.hostR2.udp packetReceived:vector(packetBytes):max 36
 scalar WirelessB.hostR2.udp packetReceived:vector(packetBytes):starttime 0.025030991356000006
-scalar WirelessB.hostR2.udp packetReceived:vector(packetBytes):endtime 12.146602389352003
+scalar WirelessB.hostR2.udp packetReceived:vector(packetBytes):endtime 12.108982340572002
 scalar WirelessB.hostR2.udp passedUpPk:vector(count):count 14
 scalar WirelessB.hostR2.udp passedUpPk:vector(count):sum 91
 scalar WirelessB.hostR2.udp passedUpPk:vector(count):sumweights 14
@@ -4428,7 +4463,7 @@ scalar WirelessB.hostR2.udp passedUpPk:vector(count):stddev 4.183300132670378
 scalar WirelessB.hostR2.udp passedUpPk:vector(count):min 0
 scalar WirelessB.hostR2.udp passedUpPk:vector(count):max 13
 scalar WirelessB.hostR2.udp passedUpPk:vector(count):starttime 0
-scalar WirelessB.hostR2.udp passedUpPk:vector(count):endtime 12.146602389352003
+scalar WirelessB.hostR2.udp passedUpPk:vector(count):endtime 12.108982340572002
 scalar WirelessB.hostR2.udp droppedPkWrongPort:vector(count):count 1
 scalar WirelessB.hostR2.udp droppedPkWrongPort:vector(count):sum 0
 scalar WirelessB.hostR2.udp droppedPkWrongPort:vector(count):sumweights 1
@@ -4447,15 +4482,15 @@ scalar WirelessB.hostR2.udp droppedPkBadChecksum:vector(count):min 0
 scalar WirelessB.hostR2.udp droppedPkBadChecksum:vector(count):max 0
 scalar WirelessB.hostR2.udp droppedPkBadChecksum:vector(count):starttime 0
 scalar WirelessB.hostR2.udp droppedPkBadChecksum:vector(count):endtime 0
-scalar WirelessB.hostR3.energyStorage powerConsumption:vector:count 15604
-scalar WirelessB.hostR3.energyStorage powerConsumption:vector:sum 107.742
-scalar WirelessB.hostR3.energyStorage powerConsumption:vector:sumweights 15604
-scalar WirelessB.hostR3.energyStorage powerConsumption:vector:mean 0.006904768008203025
-scalar WirelessB.hostR3.energyStorage powerConsumption:vector:stddev 0.01865892585387468
+scalar WirelessB.hostR3.energyStorage powerConsumption:vector:count 15588
+scalar WirelessB.hostR3.energyStorage powerConsumption:vector:sum 107.75800000000001
+scalar WirelessB.hostR3.energyStorage powerConsumption:vector:sumweights 15588
+scalar WirelessB.hostR3.energyStorage powerConsumption:vector:mean 0.006912881703874776
+scalar WirelessB.hostR3.energyStorage powerConsumption:vector:stddev 0.018682820359015896
 scalar WirelessB.hostR3.energyStorage powerConsumption:vector:min 0
 scalar WirelessB.hostR3.energyStorage powerConsumption:vector:max 0.1
 scalar WirelessB.hostR3.energyStorage powerConsumption:vector:starttime 0
-scalar WirelessB.hostR3.energyStorage powerConsumption:vector:endtime 19.994344657409005
+scalar WirelessB.hostR3.energyStorage powerConsumption:vector:endtime 19.998142439720006
 scalar WirelessB.hostR3.energyStorage powerGeneration:vector:count 0
 scalar WirelessB.hostR3.energyStorage powerGeneration:vector:sum 0
 scalar WirelessB.hostR3.energyStorage powerGeneration:vector:sumweights 0
@@ -4465,15 +4500,15 @@ scalar WirelessB.hostR3.energyStorage powerGeneration:vector:min inf
 scalar WirelessB.hostR3.energyStorage powerGeneration:vector:max -inf
 scalar WirelessB.hostR3.energyStorage powerGeneration:vector:starttime nan
 scalar WirelessB.hostR3.energyStorage powerGeneration:vector:endtime nan
-scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:count 8398
-scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:sum -1018.8001934844186
-scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:sumweights 8398
-scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:mean -0.12131462175332444
-scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:stddev 0.11153366049445856
-scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:min -0.3869519275153145
+scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:count 8387
+scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:sum -1024.1168858031258
+scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:sumweights 8387
+scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:mean -0.12210765301098436
+scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:stddev 0.113370695512561
+scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:min -0.3906534778402735
 scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:max -4.8607083724e-05
 scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:starttime 0.024303541862000004
-scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:endtime 19.994344657409005
+scalar WirelessB.hostR3.energyStorage residualEnergyCapacity:vector:endtime 19.998142439720006
 scalar WirelessB.hostR3.lo[0].lo rcvdPkFromHl:vector(packetBytes):count 0
 scalar WirelessB.hostR3.lo[0].lo rcvdPkFromHl:vector(packetBytes):sum 0
 scalar WirelessB.hostR3.lo[0].lo rcvdPkFromHl:vector(packetBytes):sumweights 0
@@ -4510,49 +4545,49 @@ scalar WirelessB.hostR3.lo[0] packetDropNoCarrier:vector(packetBytes):min inf
 scalar WirelessB.hostR3.lo[0] packetDropNoCarrier:vector(packetBytes):max -inf
 scalar WirelessB.hostR3.lo[0] packetDropNoCarrier:vector(packetBytes):starttime nan
 scalar WirelessB.hostR3.lo[0] packetDropNoCarrier:vector(packetBytes):endtime nan
-scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:count 560
-scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:sum 1640
-scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:sumweights 560
-scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:mean 2.9285714285714284
-scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:stddev 2.638351675867099
+scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:count 557
+scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:sum 1465
+scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:sumweights 557
+scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:mean 2.63016157989228
+scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:stddev 2.2222765586986206
 scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:min 0
-scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:max 10
+scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:max 9
 scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:starttime 0
-scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:endtime 19.994193426832005
-scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:count 560
-scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:sum 13456000
-scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:sumweights 560
-scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:mean 24028.571428571428
-scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:stddev 21743.263249710944
+scalar WirelessB.hostR3.wlan[0].queue queueLength:vector:endtime 19.997662439720006
+scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:count 557
+scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:sum 12016800
+scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:sumweights 557
+scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:mean 21574.14721723519
+scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:stddev 18322.686866283308
 scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:min 0
-scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:max 82240
+scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:max 74016
 scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:starttime 0
-scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:endtime 19.994193426832005
+scalar WirelessB.hostR3.wlan[0].queue queueBitLength:vector:endtime 19.997662439720006
 scalar WirelessB.hostR3.wlan[0].queue queueingTime:vector:count 275
-scalar WirelessB.hostR3.wlan[0].queue queueingTime:vector:sum 21.655268748224998
+scalar WirelessB.hostR3.wlan[0].queue queueingTime:vector:sum 19.951712065793
 scalar WirelessB.hostR3.wlan[0].queue queueingTime:vector:sumweights 275
-scalar WirelessB.hostR3.wlan[0].queue queueingTime:vector:mean 0.07874643181172726
-scalar WirelessB.hostR3.wlan[0].queue queueingTime:vector:stddev 0.07108385094618108
+scalar WirelessB.hostR3.wlan[0].queue queueingTime:vector:mean 0.07255168023924727
+scalar WirelessB.hostR3.wlan[0].queue queueingTime:vector:stddev 0.06129825093066501
 scalar WirelessB.hostR3.wlan[0].queue queueingTime:vector:min 0
-scalar WirelessB.hostR3.wlan[0].queue queueingTime:vector:max 0.28752703984
+scalar WirelessB.hostR3.wlan[0].queue queueingTime:vector:max 0.277480482157
 scalar WirelessB.hostR3.wlan[0].queue queueingTime:vector:starttime 12.062389881374003
-scalar WirelessB.hostR3.wlan[0].queue queueingTime:vector:endtime 19.994193426832005
-scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:count 282
-scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:sum 2287840
-scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:sumweights 282
-scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:mean 8112.90780141844
-scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:stddev 927.7864975647558
+scalar WirelessB.hostR3.wlan[0].queue queueingTime:vector:endtime 19.980117874664003
+scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:count 279
+scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:sum 2263168
+scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:sumweights 279
+scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:mean 8111.713261648745
+scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:stddev 932.7069466990267
 scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:min 384
 scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:max 8224
 scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:starttime 12.062389881374003
-scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:endtime 19.957925394388003
+scalar WirelessB.hostR3.wlan[0].queue incomingPacketLengths:vector:endtime 19.997662439720006
 scalar WirelessB.hostR3.wlan[0].queue incomingDataRate:vector:count 200
-scalar WirelessB.hostR3.wlan[0].queue incomingDataRate:vector:sum 22878400
+scalar WirelessB.hostR3.wlan[0].queue incomingDataRate:vector:sum 22631680
 scalar WirelessB.hostR3.wlan[0].queue incomingDataRate:vector:sumweights 200
-scalar WirelessB.hostR3.wlan[0].queue incomingDataRate:vector:mean 114392
-scalar WirelessB.hostR3.wlan[0].queue incomingDataRate:vector:stddev 158276.2249261854
+scalar WirelessB.hostR3.wlan[0].queue incomingDataRate:vector:mean 113158.4
+scalar WirelessB.hostR3.wlan[0].queue incomingDataRate:vector:stddev 156514.42294044953
 scalar WirelessB.hostR3.wlan[0].queue incomingDataRate:vector:min 0
-scalar WirelessB.hostR3.wlan[0].queue incomingDataRate:vector:max 822400.0000000001
+scalar WirelessB.hostR3.wlan[0].queue incomingDataRate:vector:max 575680
 scalar WirelessB.hostR3.wlan[0].queue incomingDataRate:vector:starttime 0.1
 scalar WirelessB.hostR3.wlan[0].queue incomingDataRate:vector:endtime 20
 scalar WirelessB.hostR3.wlan[0].queue outgoingPacketLengths:vector:count 275
@@ -4563,25 +4598,25 @@ scalar WirelessB.hostR3.wlan[0].queue outgoingPacketLengths:vector:stddev 939.39
 scalar WirelessB.hostR3.wlan[0].queue outgoingPacketLengths:vector:min 384
 scalar WirelessB.hostR3.wlan[0].queue outgoingPacketLengths:vector:max 8224
 scalar WirelessB.hostR3.wlan[0].queue outgoingPacketLengths:vector:starttime 12.062389881374003
-scalar WirelessB.hostR3.wlan[0].queue outgoingPacketLengths:vector:endtime 19.994193426832005
+scalar WirelessB.hostR3.wlan[0].queue outgoingPacketLengths:vector:endtime 19.980117874664003
 scalar WirelessB.hostR3.wlan[0].queue outgoingDataRate:vector:count 200
-scalar WirelessB.hostR3.wlan[0].queue outgoingDataRate:vector:sum 22302720
+scalar WirelessB.hostR3.wlan[0].queue outgoingDataRate:vector:sum 22302720.000000004
 scalar WirelessB.hostR3.wlan[0].queue outgoingDataRate:vector:sumweights 200
-scalar WirelessB.hostR3.wlan[0].queue outgoingDataRate:vector:mean 111513.6
-scalar WirelessB.hostR3.wlan[0].queue outgoingDataRate:vector:stddev 154827.4505644313
+scalar WirelessB.hostR3.wlan[0].queue outgoingDataRate:vector:mean 111513.60000000002
+scalar WirelessB.hostR3.wlan[0].queue outgoingDataRate:vector:stddev 152839.04289219104
 scalar WirelessB.hostR3.wlan[0].queue outgoingDataRate:vector:min 0
-scalar WirelessB.hostR3.wlan[0].queue outgoingDataRate:vector:max 575680
+scalar WirelessB.hostR3.wlan[0].queue outgoingDataRate:vector:max 493440.00000000006
 scalar WirelessB.hostR3.wlan[0].queue outgoingDataRate:vector:starttime 0.1
 scalar WirelessB.hostR3.wlan[0].queue outgoingDataRate:vector:endtime 20
-scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:count 6
-scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:sum 49344
-scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:sumweights 6
-scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:mean 8224
-scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:stddev 0
-scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:min 8224
-scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:max 8224
-scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:starttime 15.691536047473003
-scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:endtime 18.559220398724005
+scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:count 0
+scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:sum 0
+scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:sumweights 0
+scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:mean nan
+scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:stddev nan
+scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:min inf
+scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:max -inf
+scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:starttime nan
+scalar WirelessB.hostR3.wlan[0].queue droppedPacketLengthsQueueOverflow:vector:endtime nan
 scalar WirelessB.hostR3.wlan[0].queue flowQueueingTime:vector:count 0
 scalar WirelessB.hostR3.wlan[0].queue flowQueueingTime:vector:sum 0
 scalar WirelessB.hostR3.wlan[0].queue flowQueueingTime:vector:sumweights 0
@@ -4609,24 +4644,24 @@ scalar WirelessB.hostR3.wlan[0].queue flowOutgoingDataRate:vector:min 0
 scalar WirelessB.hostR3.wlan[0].queue flowOutgoingDataRate:vector:max 0
 scalar WirelessB.hostR3.wlan[0].queue flowOutgoingDataRate:vector:starttime 0.1
 scalar WirelessB.hostR3.wlan[0].queue flowOutgoingDataRate:vector:endtime 20
-scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 46
-scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 48530
-scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sumweights 46
+scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):count 45
+scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sum 47475
+scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):sumweights 45
 scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):mean 1055
 scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):stddev 0
 scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):min 1055
 scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):max 1055
 scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):starttime 0.06445401696000001
-scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):endtime 19.931085149744003
-scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):count 604
-scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sum 632320
-scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sumweights 604
-scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):mean 1046.887417218543
-scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):stddev 88.8684005195149
+scalar WirelessB.hostR3.wlan[0].mac packetDropIncorrectlyReceived:vector(packetBytes):endtime 17.973493521036005
+scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):count 602
+scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sum 632170
+scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):sumweights 602
+scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):mean 1050.1162790697674
+scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):stddev 69.06605221207897
 scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):min 75
 scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):max 1055
 scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):starttime 0.031836192173
-scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 12.254883798215003
+scalar WirelessB.hostR3.wlan[0].mac packetDropNotAddressedToUs:vector(packetBytes):endtime 12.072318302403001
 scalar WirelessB.hostR3.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):count 0
 scalar WirelessB.hostR3.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sum 0
 scalar WirelessB.hostR3.wlan[0].mac packetDropQueueOverflow:vector(packetBytes):sumweights 0
@@ -4645,42 +4680,42 @@ scalar WirelessB.hostR3.wlan[0].mac packetDropRetryLimitReached:vector(packetByt
 scalar WirelessB.hostR3.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):max -inf
 scalar WirelessB.hostR3.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):starttime nan
 scalar WirelessB.hostR3.wlan[0].mac packetDropRetryLimitReached:vector(packetBytes):endtime nan
-scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:count 15603
-scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:sum 107.742
-scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:sumweights 15603
-scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:mean 0.006905210536435301
-scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:stddev 0.018659441922903475
+scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:count 15587
+scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:sum 107.75800000000001
+scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:sumweights 15587
+scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:mean 0.00691332520690319
+scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:stddev 0.01868333763665856
 scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:min 0
 scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:max 0.1
 scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:starttime 0
-scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:endtime 19.994344657409005
-scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:count 1171
-scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:sum 2922
-scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:sumweights 1171
-scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:mean 2.4953031596925705
-scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:stddev 0.5103410686063261
+scalar WirelessB.hostR3.wlan[0].radio.energyConsumer powerConsumption:vector:endtime 19.998142439720006
+scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:count 1172
+scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:sum 2925
+scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:sumweights 1172
+scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:mean 2.4957337883959045
+scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:stddev 0.5103360933903175
 scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:min 0
 scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:max 3
 scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:starttime 0
-scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:endtime 19.993942410768003
-scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:count 8399
-scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:sum 14090
-scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:sumweights 8399
-scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:mean 1.6775806643648052
-scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:stddev 0.9912025767312084
+scalar WirelessB.hostR3.wlan[0].radio radioMode:vector:endtime 19.998142439720006
+scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:count 8388
+scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:sum 14066
+scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:sumweights 8388
+scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:mean 1.6769194086790653
+scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:stddev 0.9912248582577151
 scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:min 0
 scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:max 3
 scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:starttime 0
-scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:endtime 19.994344657409005
-scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:count 2336
-scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:sum 2336
-scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:sumweights 2336
-scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:mean 1
-scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:stddev 0.7072581797068964
+scalar WirelessB.hostR3.wlan[0].radio receptionState:vector:endtime 19.998142439720006
+scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:count 2338
+scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:sum 2339
+scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:sumweights 2338
+scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:mean 1.0004277159965782
+scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:stddev 0.7072579207677085
 scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:min 0
 scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:max 2
 scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:starttime 12.062599881374002
-scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:endtime 19.993942410768003
+scalar WirelessB.hostR3.wlan[0].radio transmissionState:vector:endtime 19.998142439720006
 scalar WirelessB.hostR3.wlan[0] packetDropInterfaceDown:vector(packetBytes):count 0
 scalar WirelessB.hostR3.wlan[0] packetDropInterfaceDown:vector(packetBytes):sum 0
 scalar WirelessB.hostR3.wlan[0] packetDropInterfaceDown:vector(packetBytes):sumweights 0
