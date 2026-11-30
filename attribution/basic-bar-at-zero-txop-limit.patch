@@ -1,0 +1,60 @@
+diff --git a/src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.cc b/src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.cc
+index ebee078..22e6ce0 100644
+--- a/src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.cc
++++ b/src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.cc
+@@ -2673,15 +2673,7 @@ bool Hcf::transmitFrame(Packet *packet, simtime_t ifs)
+                 setFrameMode(first, protectedData, dataMode);
+                 auto dataEnd = simTime() + ifs + airtime + opening;
+                 std::vector<Packet *> continuations;
+-                auto fragments = forecastBasicFragments(context, first, dataEnd, maxDuration - opening, &continuations);
+-                auto last = first;
+-                if (!continuations.empty()) {
+-                    last = continuations.back();
+-                    continuations.pop_back();
+-                    continuations.push_back(first);
+-                }
+-                duration = opening + fragments + forecastZeroLimitBasicBar(context, last, dataEnd + fragments,
+-                    maxDuration - opening - fragments, continuations);
++                duration = opening + forecastBasicFragments(context, first, dataEnd, maxDuration - opening, &continuations);
+             }
+             else {
+                 auto agreement = qos->blockAckAgreementHandler->getAgreement(protectedData->getReceiverAddress(), protectedData->getTid());
+@@ -2694,8 +2686,6 @@ bool Hcf::transmitFrame(Packet *packet, simtime_t ifs)
+                 auto completion = simTime() + ifs + airtime;
+                 auto budget = (remaining - ifs - airtime).trunc(SIMTIME_US);
+                 duration = forecastBasicFragments(context, packet, completion, budget);
+-                if (duration == 0)
+-                    duration = forecastZeroLimitBasicBar(context, packet, completion, budget);
+             }
+             auto updated = packet->removeAtFront<Ieee80211MacHeader>();
+             updated->setDurationField(encodeDuration(duration, true));
+diff --git a/src/inet/linklayer/ieee80211/mac/framesequence/FrameSequenceContext.cc b/src/inet/linklayer/ieee80211/mac/framesequence/FrameSequenceContext.cc
+index df003da..5933f1e 100644
+--- a/src/inet/linklayer/ieee80211/mac/framesequence/FrameSequenceContext.cc
++++ b/src/inet/linklayer/ieee80211/mac/framesequence/FrameSequenceContext.cc
+@@ -93,8 +93,8 @@ bool FrameSequenceContext::usesZeroLimitBasicProtection(const Ptr<const Ieee8021
+     return qosContext->blockAckVariant == BlockAckVariant::BASIC &&
+         qosContext->txopProcedure->getLimit() == 0 &&
+         qosContext->txopProcedure->getProtectionMechanism() == TxopProcedure::SINGLE_PROTECTION &&
+-        data && data->getType() == ST_DATA_WITH_QOS && data->getAckPolicy() == BLOCK_ACK &&
+-        !data->getReceiverAddress().isMulticast();
++        data && data->getType() == ST_DATA_WITH_QOS && data->getAckPolicy() == BLOCK_ACK && !data->getAMsduPresent() &&
++        (data->getMoreFragments() || data->getFragmentNumber() != 0);
+ }
+
+ bool FrameSequenceContext::isProtectedBasicFragmentContinuation(const Packet *candidate, int numCompletedSteps) const
+diff --git a/src/inet/linklayer/ieee80211/mac/framesequence/HcfFs.cc b/src/inet/linklayer/ieee80211/mac/framesequence/HcfFs.cc
+index 809aa20..6b254ab 100644
+--- a/src/inet/linklayer/ieee80211/mac/framesequence/HcfFs.cc
++++ b/src/inet/linklayer/ieee80211/mac/framesequence/HcfFs.cc
+@@ -73,9 +73,7 @@ bool HcfFs::hasMoreTxOps(RepeatingFs *frameSequence, FrameSequenceContext *conte
+     if (bar && qos->blockAckVariant == BlockAckVariant::BASIC &&
+         qos->txopProcedure->getProtectionMechanism() == TxopProcedure::SINGLE_PROTECTION)
+         // BAR has its own admission check, independent of the reserved DATA identity.
+-        // IEEE Std 802.11-2012, 9.19.2.2(f) and 9.19.2.4: a Basic BAR can follow protected DATA at zero limit.
+-        return frameSequence->getCount() == 0 || qos->txopProcedure->getRemaining() > 0 ||
+-            qos->zeroLimitBasicReservationEnd > simTime();
++        return frameSequence->getCount() == 0 || qos->txopProcedure->getRemaining() > 0;
+     if (qos->txopProcedure->getProtectionMechanism() == TxopProcedure::SINGLE_PROTECTION) {
+         auto step = dynamic_cast<IReceiveStep *>(context->getLastStep());
+         bool followsBasicReply = step && step->getCompletion() == IFrameSequenceStep::Completion::ACCEPTED &&
