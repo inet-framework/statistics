@@ -1,0 +1,83 @@
+diff --git a/src/inet/networklayer/mipv6/Mipv6.cc b/src/inet/networklayer/mipv6/Mipv6.cc
+index 5bb2b770e3..dae5e1591e 100644
+--- a/src/inet/networklayer/mipv6/Mipv6.cc
++++ b/src/inet/networklayer/mipv6/Mipv6.cc
+@@ -642,7 +642,7 @@ Mipv6::BuTransmitIfEntry *Mipv6::fetchBUTransmitIfEntry(NetworkInterface *ie, co
+ }
+ 
+ void Mipv6::sendMobilityMessageToIPv6Module(Packet *msg, const Ipv6Address& destAddr,
+-        const Ipv6Address& srcAddr, int interfaceId) // overloaded for use at CN - CB
++        const Ipv6Address& srcAddr, int interfaceId, simtime_t sendTime) // overloaded for use at CN - CB
+ {
+     EV_INFO << "Appending ControlInfo to mobility message\n";
+     msg->addTagIfAbsent<DispatchProtocolReq>()->setProtocol(&Protocol::ipv6);
+@@ -658,7 +658,10 @@ void Mipv6::sendMobilityMessageToIPv6Module(Packet *msg, const Ipv6Address& dest
+               << " SrcAddr=" << srcAddr
+               << " InterfaceId=" << interfaceId << endl;
+ 
+-    send(msg, "toIPv6");
++    if (sendTime > 0)
++        sendDelayed(msg, sendTime, "toIPv6");
++    else
++        send(msg, "toIPv6");
+ }
+ 
+ void Mipv6::processBUMessage(Packet *inPacket, const Ptr<const BindingUpdate>& bu)
+@@ -888,7 +891,7 @@ void Mipv6::processBUMessage(Packet *inPacket, const Ptr<const BindingUpdate>& b
+                     ASSERT(homeLink != nullptr);
+                 }
+ 
+-                if (homeLink != nullptr) {
++                if (homeLink != nullptr && false) {
+                     // Hold the acknowledgement back until the probe ends; addressProbeCompleted()
+                     // sends it, with status 134 if another node defends the home address.
+                     PendingHomeRegistration& pending = pendingHomeRegistrations[HoA];
+@@ -914,7 +917,7 @@ void Mipv6::processBUMessage(Packet *inPacket, const Ptr<const BindingUpdate>& b
+                     // a correspondent node runs no Duplicate Address Detection, and neither
+                     // does a home agent that already holds a binding for this home address
+                     createAndSendBAMessage(destAddress, CoA, ifTag->getInterfaceId(), status, baSeqNumber,
+-                            bu->getBindingAuthorizationData(), lifeTime);
++                            bu->getBindingAuthorizationData(), lifeTime, rt6->isHomeAgent() && !existingBinding ? 1 : 0);
+                 }
+             }
+             else { // condition: ! bu->getAckFlag()
+@@ -1074,7 +1077,7 @@ bool Mipv6::validateBUderegisterMessage(Packet *inPacket, const Ptr<const Bindin
+ 
+ void Mipv6::createAndSendBAMessage(const Ipv6Address& src, const Ipv6Address& dest,
+         int interfaceId, const BaStatus& baStatus, const uint baSeq,
+-        const int bindingAuthorizationData, const uint lifeTime)
++        const int bindingAuthorizationData, const uint lifeTime, simtime_t sendTime)
+ {
+     EV_TRACE << "Entered createAndSendBAMessage() method" << endl;
+ 
+@@ -1126,7 +1129,7 @@ void Mipv6::createAndSendBAMessage(const Ipv6Address& src, const Ipv6Address& de
+        Solicitation).*/
+     // TODO
+ 
+-    sendMobilityMessageToIPv6Module(packet, dest, src, ie->getInterfaceId());
++    sendMobilityMessageToIPv6Module(packet, dest, src, ie->getInterfaceId(), sendTime);
+ }
+ 
+ NetworkInterface *Mipv6::findHomeLinkInterface(const Ipv6Address& homeAddress)
+diff --git a/src/inet/networklayer/mipv6/Mipv6.h b/src/inet/networklayer/mipv6/Mipv6.h
+index d185c70059..3b9c7478bf 100644
+--- a/src/inet/networklayer/mipv6/Mipv6.h
++++ b/src/inet/networklayer/mipv6/Mipv6.h
+@@ -325,7 +325,7 @@ class INET_API Mipv6 : public OperationalBase, public IIpv6ExtensionHeaderHandle
+      */
+     void sendMobilityMessageToIPv6Module(Packet *msg, const Ipv6Address& destAddr,
+             const Ipv6Address& srcAddr = Ipv6Address::UNSPECIFIED_ADDRESS,
+-            int interfaceId = -1); // overloaded for use at CN - CB
++            int interfaceId = -1, simtime_t sendTime = 0); // overloaded for use at CN - CB
+ 
+     /**
+      * Process a BU - only applicable to HAs and CNs.
+@@ -347,7 +347,7 @@ class INET_API Mipv6 : public OperationalBase, public IIpv6ExtensionHeaderHandle
+      */
+     void createAndSendBAMessage(const Ipv6Address& src,
+             const Ipv6Address& dest, int interfaceId, const BaStatus& baStatus, const uint baSeq,
+-            const int bindingAuthorizationData, const uint lifeTime);
++            const int bindingAuthorizationData, const uint lifeTime, simtime_t sendTime = 0);
+ 
+     /**
+      * Returns this home agent's interface onto the home link of the given home address --
