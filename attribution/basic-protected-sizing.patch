@@ -1,0 +1,43 @@
+diff --git a/src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.cc b/src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.cc
+index 323b2dd8d6..f76897bb40 100644
+--- a/src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.cc
++++ b/src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.cc
+@@ -1039,19 +1039,6 @@ void Hcf::startFrameSequence(AccessCategory ac)
+     auto context = buildContext(ac);
+     auto qos = context->getQoSContext();
+     std::swap(qos->openingBasicBarRetry, edca->getEdcaf(ac)->getPendingBasicBarRetry());
+-    if (originatorBlockAckAgreementHandler && blockAckVariant == BlockAckVariant::BASIC &&
+-        qos->txopProcedure->getProtectionMechanism() == TxopProcedure::SINGLE_PROTECTION && qos->txopProcedure->getLimit() > 0 &&
+-        dynamic_cast<IBasicBlockAckDataPreparation *>(originatorDataService) &&
+-        dynamic_cast<const IBasicBlockAckDataPreview *>(originatorAckPolicy)) {
+-        qos->basicOpeningFits = [this, context, txop = qos->txopProcedure](Packet *packet) {
+-            auto header = packet->peekAtFront<Ieee80211DataHeader>();
+-            auto mode = rateSelection->computeMode(packet, header, txop);
+-            return mode->getDuration(packet->getDataLength()) <= computeBasicOpeningDataBudget(context, header);
+-        };
+-        if (!qos->openingBasicBarRetry.request &&
+-            !originatorAckPolicy->isBlockAckReqNeeded(context->getInProgressFrames(), qos->txopProcedure, originatorBlockAckAgreementHandler))
+-            prepareBasicOpeningData(context);
+-    }
+     frameSequenceHandler->startFrameSequence(new HcfFs(), context, this);
+ }
+ 
+@@ -2320,17 +2307,7 @@ simtime_t Hcf::reserveBasicDataContinuation(const FrameSequenceContext *context,
+         if (!preparation || !ackPreview)
+             return SIMTIME_ZERO;
+         auto candidateId = candidate->getId();
+-        auto mode = rateSelection->computeMode(candidate, data, qos->txopProcedure);
+-        if (precedingData && service->hasAMsduAggregation()) {
+-            auto airtime = mode->getDuration(candidate->getDataLength());
+-            auto minimum = encodeDuration(modeSet->getSifsTime() + airtime, false);
+-            budget = leaveBasicFeedbackAirtime(context, candidate, budget, minimum, start + airtime, precedingData);
+-        }
+-        auto fits = [this, ackPreview, data, mode, budget](b length) {
+-            return ackPreview->isBlockAckPolicyEligibleFrame(length, data) &&
+-                encodeDuration(modeSet->getSifsTime() + mode->getDuration(length), false) <= budget;
+-        };
+-        preview = preparation->prepareFrame(edca->getChannelOwner()->getPendingQueue(), true, fits);
++        preview = service->prepareFrame(edca->getChannelOwner()->getPendingQueue(), true);
+         if (!preview || preview->sourceIds.front() != candidateId || !service->isPreparationValid(*preview, start))
+             return SIMTIME_ZERO;
+         firstFragment = preparation->previewBasicFirstMpdu(preview->packet.get());
