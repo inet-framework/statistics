@@ -1,0 +1,30 @@
+diff --git a/src/inet/linklayer/ieee80211/mac/framesequence/FrameSequenceContext.cc b/src/inet/linklayer/ieee80211/mac/framesequence/FrameSequenceContext.cc
+--- a/src/inet/linklayer/ieee80211/mac/framesequence/FrameSequenceContext.cc
++++ b/src/inet/linklayer/ieee80211/mac/framesequence/FrameSequenceContext.cc
+@@ -90,11 +90,7 @@
+
+ bool FrameSequenceContext::usesProtectedBasicFragment(const Ptr<const Ieee80211DataHeader>& data) const
+ {
+-    return qosContext->blockAckVariant == BlockAckVariant::BASIC &&
+-        qosContext->txopProcedure->getLimit() == 0 &&
+-        qosContext->txopProcedure->getProtectionMechanism() == TxopProcedure::SINGLE_PROTECTION &&
+-        data && data->getType() == ST_DATA_WITH_QOS && data->getAckPolicy() == BLOCK_ACK && !data->getAMsduPresent() &&
+-        (data->getMoreFragments() || data->getFragmentNumber() != 0);
++    return false;
+ }
+
+ bool FrameSequenceContext::isProtectedBasicFragmentContinuation(const Packet *candidate, int numCompletedSteps) const
+diff --git a/src/inet/linklayer/ieee80211/mac/originator/OriginatorQosAckPolicy.cc b/src/inet/linklayer/ieee80211/mac/originator/OriginatorQosAckPolicy.cc
+--- a/src/inet/linklayer/ieee80211/mac/originator/OriginatorQosAckPolicy.cc
++++ b/src/inet/linklayer/ieee80211/mac/originator/OriginatorQosAckPolicy.cc
+@@ -41,9 +41,7 @@
+
+ std::tuple<MacAddress, SequenceNumberCyclic, Tid> OriginatorQosAckPolicy::computeBlockAckReqParameters(InProgressFrames *frames, TxopProcedure *txop, IOriginatorBlockAckAgreementHandler *agreements) const
+ {
+-    bool honorBufferSize = txop && txop->getLimit() == 0 &&
+-        txop->getProtectionMechanism() == TxopProcedure::SINGLE_PROTECTION;
+-    return selectBlockAckRequest(frames, agreements, nullptr, simTime(), nullptr, honorBufferSize);
++    return selectBlockAckRequest(frames, agreements, nullptr, simTime());
+ }
+
+ std::tuple<MacAddress, SequenceNumberCyclic, Tid> OriginatorQosAckPolicy::computeBlockAckReqParametersAfterData(InProgressFrames *frames,
