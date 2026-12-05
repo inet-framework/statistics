@@ -1,0 +1,45 @@
+diff --git a/src/inet/transportlayer/tcp/flavours/Rfc6675Recovery.cc b/src/inet/transportlayer/tcp/flavours/Rfc6675Recovery.cc
+index f32b249e23..86db2bcbed 100644
+--- a/src/inet/transportlayer/tcp/flavours/Rfc6675Recovery.cc
++++ b/src/inet/transportlayer/tcp/flavours/Rfc6675Recovery.cc
+@@ -1083,8 +1083,6 @@ bool Rfc6675Recovery::isRecoveryBlockedAfterRto()
+ 
+ void Rfc6675Recovery::segmentsAcked(uint32_t fromSeq, uint32_t toSeq)
+ {
+-    rackAdvanceOnCumulativeAck(fromSeq, toSeq);
+-
+     // F-RTO (RFC 5682 sec 3.1 step 3.b, cumulative side): the scoreboard for
+     // [fromSeq, toSeq) is still intact here. If any part of the newly
+     // cumulatively-acked range was transmitted exactly once -- i.e. is NOT one of
+@@ -1122,17 +1120,11 @@ void Rfc6675Recovery::segmentsAcked(uint32_t fromSeq, uint32_t toSeq)
+     // reordering in its window at this ACK (BD-75).
+     if (state->sack_enabled && seqLess(fromSeq, state->priorFack)) {
+         auto rq = conn->getRexmitQueue();
+-        if (rq != nullptr && rq->getQueueLength() > 0) {
+-            for (const auto& region : rq->rexmitQueue) {
+-                if (!seqLE(region.endSeqNum, toSeq) || !seqLess(region.beginSeqNum, state->priorFack))
+-                    break;
+-                if (seqLess(region.beginSeqNum, fromSeq))
+-                    continue;
+-                if (region.transmitCount <= 1 && !region.everSacked) {
+-                    checkSackReordering(region.beginSeqNum);
+-                    break;
+-                }
+-            }
++        if (rq != nullptr && rq->getQueueLength() > 0
++            && seqLE(rq->getBufferStartSeq(), fromSeq) && seqLess(fromSeq, rq->getBufferEndSeq())
++            && rq->getRegion(fromSeq).transmitCount <= 1)
++        {
++            checkSackReordering(fromSeq);
+         }
+     }
+ 
+@@ -1332,7 +1324,7 @@ bool Rfc6675Recovery::nextSeg(uint32_t& seqNum)
+     // and Linux retransmits it as any other LOST segment (BD-75).
+     if (state->lossDetectionMode == 1) {
+         for (const auto& region : conn->getRexmitQueue()->rexmitQueue) {
+-            if (!seqLess(region.beginSeqNum, state->snd_max))
++            if (!seqLess(region.beginSeqNum, highestSackedSeqNum))
+                 break;
+             if (!region.sacked && region.lost && !region.rexmitted) {
+                 seqNum = region.beginSeqNum;
