@@ -1,0 +1,254 @@
+diff --git a/showcases/wireless/txop/TxopShowcase.ned b/showcases/wireless/txop/TxopShowcase.ned
+index ac38e14935..dc561f3911 100644
+--- a/showcases/wireless/txop/TxopShowcase.ned
++++ b/showcases/wireless/txop/TxopShowcase.ned
+@@ -1,7 +1,7 @@
+ package inet.showcases.wireless.txop;
+ 
+ import inet.networklayer.configurator.ipv4.Ipv4NetworkConfigurator;
+-import inet.node.inet.AdhocHost;
++import inet.node.inet.WirelessHost;
+ import inet.physicallayer.wireless.ieee80211.packetlevel.Ieee80211RadioMedium;
+ import inet.visualizer.canvas.integrated.IntegratedCanvasVisualizer;
+ 
+@@ -19,10 +19,12 @@ network TxopShowcase
+         visualizer: IntegratedCanvasVisualizer {
+             @display("p=50,150");
+         }
+-        host1: AdhocHost {
++        host1: WirelessHost {
+             @display("p=288,110;i=misc/smartphone");
+         }
+-        host2: AdhocHost {
+-            @display("p=480,258;i=misc/smartphone");
++        host2: WirelessHost {
++            wlan[0].mgmt.typename = "Ieee80211MgmtAp";
++            wlan[0].agent.typename = "";
++            @display("p=480,258;i=device/accesspoint");
+         }
+ }
+diff --git a/showcases/wireless/txop/omnetpp.ini b/showcases/wireless/txop/omnetpp.ini
+index 97eb3aaaeb..8a2dedaa95 100644
+--- a/showcases/wireless/txop/omnetpp.ini
++++ b/showcases/wireless/txop/omnetpp.ini
+@@ -10,13 +10,13 @@ sim-time-limit = 5s
+ *.host1.app[0].destPort = 1000
+ *.host1.app[0].messageLength = 1200B
+ *.host1.app[0].sendInterval = 0.12ms
+-*.host1.app[0].startTime = exponential(0.1ms)
++*.host1.app[0].startTime = 0.5s + exponential(0.1ms)
+ *.host1.app[0].packetName = "small"
+ 
+ *.host1.app[1].destPort = 2000
+ *.host1.app[1].messageLength = intuniform(0,1) == 1 ? 3500B : 3400B
+ *.host1.app[1].sendInterval = 0.2ms
+-*.host1.app[1].startTime = exponential(0.1ms)
++*.host1.app[1].startTime = 0.5s + exponential(0.1ms)
+ *.host1.app[1].packetName = "large"
+ 
+ *.host2.numApps = 2
+@@ -50,4 +50,6 @@ sim-time-limit = 5s
+ 
+ # phy and arp
+ **.wlan[*].opMode = "n(mixed-2.4Ghz)"
++*.host1.wlan[0].agent.channelsToScan = "0"
++*.host1.wlan[0].agent.startingTime = 0s
+ **.arp.typename = "GlobalArp"
+diff --git a/src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.cc b/src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.cc
+index 496d3b1207..c9329163f2 100644
+--- a/src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.cc
++++ b/src/inet/linklayer/ieee80211/mac/coordinationfunction/Hcf.cc
+@@ -527,7 +527,13 @@ bool Hcf::isFrameEligible(const Packet *packet, bool numbered) const
+ bool Hcf::isAMsduPermitted(Packet *packet) const
+ {
+     auto data = dynamicPtrCast<const Ieee80211DataHeader>(packet->peekAtFront<Ieee80211MacHeader>());
+-    if (!data || !originatorBlockAckAgreementHandler)
++    if (!data)
++        return true;
++    // IEEE Std 802.11-2024, 10.11: A-MSDU transmission requires local and peer HT capabilities.
++    auto peer = mib->findPeerHtState(data->getReceiverAddress());
++    if (!mib->isHtOperationSupported() || !peer || !peer->valid)
++        return false;
++    if (!originatorBlockAckAgreementHandler)
+         return true;
+     auto agreement = originatorBlockAckAgreementHandler->getAgreement(data->getReceiverAddress(), data->getTid());
+     return !agreement || !agreement->getIsAddbaResponseReceived() || agreement->isAMsduPermitted();
+@@ -1041,12 +1047,10 @@ void Hcf::processLowerFrame(Packet *packet, const Ptr<const Ieee80211MacHeader>&
+     if (edcaf && frameSequenceHandler->isSequenceRunning()) {
+         // TODO always call processResponse?
+         if ((!isForUs(header) && !startRxTimer->isScheduled()) || isForUs(header)) {
+-            frameSequenceHandler->processResponse(packet);
+-            // Only cancel RxTimer when the current running sequence has been handled by frameSequenceHandler->processResponse().
+-            // If the received frame is not for us, we are still waiting to receive our ACK. In that case, don't cancel the timer.
+-            // Otherwise, current frame sequence stucks in RX step and runs longer than intendeed, preventing sequence from
+-            // another access category (AC) to start running (RuntimeError("Channel access granted while a frame sequence is running")).
++            // End the old response wait before the callback advances the sequence.
++            // The callback can synchronously start a new wait or refuse its next frame.
+             cancelEvent(startRxTimer);
++            frameSequenceHandler->processResponse(packet);
+         }
+         else {
+             EV_INFO << "This frame is not for us" << std::endl;
+@@ -2558,6 +2562,11 @@ simtime_t Hcf::forecastSingleProtectionSuccessor(Packet *packet, const Ptr<const
+     if (!candidate || candidate->peekAtFront<Ieee80211MacHeader>()->getReceiverAddress().isMulticast())
+         return SIMTIME_ZERO;
+     auto timing = estimatePendingExchange(std::unique_ptr<Packet>(candidate->dup()), txop, nullptr);
++    // A following RTS would reserve only its CTS. HCF requires the complete
++    // protected exchange to fit the holder's NAV before starting that RTS.
++    if (timing.protectedPpduEndOffset != SIMTIME_ZERO &&
++        timing.completeDuration >= timing.firstFrameExchangeDuration)
++        return SIMTIME_ZERO;
+     return completionTime + modeSet->getSifsTime() + timing.completeDuration <= txop->getStart() + txop->getLimit() ?
+         timing.firstFrameExchangeDuration : SIMTIME_ZERO;
+ }
+@@ -3149,8 +3158,9 @@ bool Hcf::transmitFrame(Packet *packet, simtime_t ifs)
+                     continuations.pop_back();
+                     continuations.push_back(first);
+                 }
+-                duration = opening + fragments + forecastZeroLimitBasicBar(context, last, dataEnd + fragments,
+-                    maxDuration - opening - fragments, continuations);
++                duration = singleProtection ? opening :
++                    opening + fragments + forecastZeroLimitBasicBar(context, last, dataEnd + fragments,
++                        maxDuration - opening - fragments, continuations);
+             }
+             else {
+                 auto agreement = qos->blockAckAgreementHandler->getAgreement(protectedData->getReceiverAddress(), protectedData->getTid());
+@@ -3164,10 +3174,11 @@ bool Hcf::transmitFrame(Packet *packet, simtime_t ifs)
+                 setFrameMode(packet, header, mode);
+                 auto completion = simTime() + ifs + airtime;
+                 if (singleProtection) {
+-                    auto budget = (remaining - ifs - airtime).trunc(SIMTIME_US);
++                    auto budget = maxDuration;
+                     duration = forecastBasicFragments(context, packet, completion, budget);
+                     if (duration == 0)
+                         duration = forecastZeroLimitBasicBar(context, packet, completion, budget);
++                    qos->zeroLimitBasicReservationEnd = completion + encodeDuration(duration, true);
+                 }
+                 else {
+                     // IEEE Std 802.11-2024, 9.2.5.2(b)(2): keep the established multiple-protection NAV.
+diff --git a/src/inet/linklayer/ieee80211/mac/originator/QosRecoveryProcedure.cc b/src/inet/linklayer/ieee80211/mac/originator/QosRecoveryProcedure.cc
+index b0ec34968f..395e0263a4 100644
+--- a/src/inet/linklayer/ieee80211/mac/originator/QosRecoveryProcedure.cc
++++ b/src/inet/linklayer/ieee80211/mac/originator/QosRecoveryProcedure.cc
+@@ -59,13 +59,6 @@ void QosRecoveryProcedure::edcaTransmissionFailed()
+     cwCalculator->incrementCw();
+ }
+ 
+-//
+-// This SRC shall be reset when a MAC frame of length less than or equal
+-// to dot11RTSThreshold succeeds for that MPDU of type Data or MMPDU.
+-
+-// This LRC shall be reset when a MAC frame of length greater than dot11RTSThreshold
+-// succeeds for that MPDU of type Data or MMPDU.
+-//
+ void QosRecoveryProcedure::ackFrameReceived(Packet *packet, const Ptr<const Ieee80211DataHeader>& ackedHeader)
+ {
+     dropFrame(ackedHeader);
+@@ -89,25 +82,16 @@ void QosRecoveryProcedure::dropFrame(const Ptr<const Ieee80211DataHeader>& heade
+ 
+ void QosRecoveryProcedure::clearRetryCounters(const RetryKey& id)
+ {
+-    // RTS failure can leave an SRC entry even when the protected DATA uses an LRC entry.
++    // Resolve all retry state for this DATA identity.
+     shortRetryCounter.erase(id);
+     longRetryCounter.erase(id);
+ }
+ 
+-//
+-// The SRC for an MPDU of type Data or MMPDU shall be incremented every
+-// time transmission of a MAC frame of length less than or equal to dot11RTSThreshold
+-// fails for that MPDU of type Data or MMPDU.
+-
+-// The LRC for an MPDU of type Data or MMPDU shall be incremented every time
+-// transmission of a MAC frame of length greater than dot11RTSThreshold fails for that MPDU
+-// of type Data or MMPDU.
+-//
+ void QosRecoveryProcedure::dataFrameTransmissionFailed(Packet *packet, const Ptr<const Ieee80211DataHeader>& failedHeader)
+ {
+     edcaTransmissionFailed();
+-    auto& retries = packet->getByteLength() >= rtsThreshold ? longRetryCounter : shortRetryCounter;
+-    incrementCounter(failedHeader, retries);
++    // EDCA counts DATA failures and associated RTS failures for the same MSDU.
++    incrementCounter(failedHeader, shortRetryCounter);
+ }
+ 
+ //
+@@ -120,29 +104,22 @@ void QosRecoveryProcedure::rtsFrameTransmissionFailed(const Ptr<const Ieee80211D
+ }
+ 
+ //
+-// Retries for failed transmission attempts shall continue until the SRC for the MPDU of type
+-// Data or MMPDU is equal to dot11ShortRetryLimit or until the LRC for the MPDU of type Data
+-// or MMPDU is equal to dot11LongRetryLimit. When either of these limits is reached, retry attempts
+-// shall cease, and the MPDU of type Data (and any MSDU of which it is a part) or MMPDU shall be discarded.
++// The EDCA frame retry count uses dot11ShortRetryLimit regardless of frame length.
+ //
+ bool QosRecoveryProcedure::isRetryLimitReached(Packet *packet, const Ptr<const Ieee80211DataHeader>& failedHeader)
+ {
+-    if (packet->getByteLength() >= rtsThreshold)
+-        return getRc(packet, failedHeader, longRetryCounter) >= longRetryLimit;
+-    else
+-        return getRc(packet, failedHeader, shortRetryCounter) >= shortRetryLimit;
++    return getRc(packet, failedHeader, shortRetryCounter) >= shortRetryLimit;
+ }
+ 
+ int QosRecoveryProcedure::getRetryCount(Packet *packet, const Ptr<const Ieee80211DataHeader>& header)
+ {
+-    return getRc(packet, header, packet->getByteLength() >= rtsThreshold ? longRetryCounter : shortRetryCounter);
++    return getRc(packet, header, shortRetryCounter);
+ }
+ 
+ int QosRecoveryProcedure::getRetryCountOrZero(Packet *packet, const Ptr<const Ieee80211DataHeader>& header) const
+ {
+-    const auto& counters = packet->getByteLength() >= rtsThreshold ? longRetryCounter : shortRetryCounter;
+-    auto it = counters.find(getRetryKey(header));
+-    return it == counters.end() ? 0 : it->second;
++    auto it = shortRetryCounter.find(getRetryKey(header));
++    return it == shortRetryCounter.end() ? 0 : it->second;
+ }
+ 
+ bool QosRecoveryProcedure::isRtsFrameRetryLimitReached(Packet *packet, const Ptr<const Ieee80211DataHeader>& protectedHeader)
+diff --git a/src/inet/linklayer/ieee80211/mac/originator/QosRecoveryProcedure.ned b/src/inet/linklayer/ieee80211/mac/originator/QosRecoveryProcedure.ned
+index 8e91746c16..a3a52dc73e 100644
+--- a/src/inet/linklayer/ieee80211/mac/originator/QosRecoveryProcedure.ned
++++ b/src/inet/linklayer/ieee80211/mac/originator/QosRecoveryProcedure.ned
+@@ -12,9 +12,8 @@ import inet.common.SimpleModule;
+ //
+ // Implements frame retransmission and recovery procedures for QoS frames in IEEE
+ // 802.11 networks. Manages retry counters for failed transmissions, adjusts
+-// contention window size, and enforces retry limits. Maintains separate short and
+-// long retry counters based on frame size relative to RTS threshold, and tracks
+-// per-TID frame status to support Quality of Service requirements.
++// contention window size, and enforces the EDCA frame retry limit per receiver,
++// TID, and sequence control value.
+ //
+ // @see IRtsPolicy, Dcaf, Edcaf
+ //
+@@ -26,7 +25,7 @@ simple QosRecoveryProcedure extends SimpleModule
+         string rtsPolicyModule;
+ 
+         int shortRetryLimit = default(7);
+-        int longRetryLimit = default(4);
++        int longRetryLimit = default(4); // Retained for configuration compatibility.
+         @display("i=block/cogwheel");
+         @signal[retryLimitReached](type=inet::Packet);
+         @statistic[retryLimitReached](title="retry limit reached"; record=count);
+diff --git a/examples/adhoc/qos/omnetpp.ini b/examples/adhoc/qos/omnetpp.ini
+index 695152d993..19b6a1b6e9 100644
+--- a/examples/adhoc/qos/omnetpp.ini
++++ b/examples/adhoc/qos/omnetpp.ini
+@@ -79,8 +79,14 @@ extends = MacNonQos
+ **.cliHost.app[*].sendInterval = 0.01s
+ 
+ [Config MsduAggregation]
++description = "A-MSDU aggregation between associated 802.11n devices"
++network = inet.examples.wireless.qos.QosThroughput
++**.opMode = "n(mixed-2.4Ghz)"
+ **.wlan[*].mac.qosStation = true
+ **.wlan[*].classifier.typename = "ExampleQosClassifier"
++**.mac.hcf.originatorMacDataService.msduAggregationPolicy.typename = "BasicMsduAggregationPolicy"
++*.ap.mobility.initialX = 200m
++*.ap.mobility.initialY = 100m
+ 
+ # cli
+ **.cliHost.numApps = 1
