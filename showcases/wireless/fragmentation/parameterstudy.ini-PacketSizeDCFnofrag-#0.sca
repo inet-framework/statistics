@@ -1,8 +1,8 @@
 version 3
-run PacketSizeDCFnofrag-0-20261118-18:59:06-5168
+run PacketSizeDCFnofrag-0-20261210-14:10:14-1187749
 attr configname PacketSizeDCFnofrag
-attr datetime 20261118-18:59:06
-attr datetimef 20261118-185906
+attr datetime 20261210-14:10:14
+attr datetimef 20261210-141014
 attr experiment PacketSizeDCFnofrag
 attr inifile parameterstudy.ini
 attr iterationvars $packetSize=100
@@ -10,7 +10,7 @@ attr iterationvarsd packetSize=100
 attr iterationvarsf packetSize=100-
 attr measurement $packetSize=100
 attr network FragmentationShowcase
-attr processid 5168
+attr processid 1187749
 attr repetition 0
 attr replication #0
 attr resultdir results
@@ -18,7 +18,7 @@ attr runnumber 0
 attr seedset 0
 itervar packetSize 100
 config **.param-recording false
-config image-path /home/runner/work/inet/inet/inet/images
+config image-path /opt/workspace-opt/inet-aggregation-ht.6j9Y7N/remaining-showcases/ofdm/images
 config output-scalar-file results/parameterstudy.ini-PacketSizeDCFnofrag-#0.sca
 config output-scalar-precision 17
 config output-vector-file results/parameterstudy.ini-PacketSizeDCFnofrag-#0.vec
@@ -27,9 +27,12 @@ config record-eventlog false
 config sim-time-limit 1s
 config extends IterationPacketSize
 config **.fragmentationThreshold 2250B
+config sim-time-limit 1s
 config *.wifiHost1.app[0].messageLength 100B
+config **.fragmentationThreshold "int((100 + 8 + 20 + 8 + 15) / 16) * 1B + 24B + 4B"
 config **.mtu 12250B
 config network FragmentationShowcase
+config sim-time-limit 10s
 config **.app*.throughput:vector.vector-recording true
 config **.*.wlan[*].radio.minSnir:vector.vector-recording true
 config **.app*.throughput.result-recording-modes +vector
@@ -41,6 +44,7 @@ config *.wifiHost1.app[0].typename UdpBasicApp
 config *.wifiHost1.app[0].destAddresses "\"wifiHost2\""
 config *.wifiHost1.app[0].destPort 4000
 config *.wifiHost1.app[0].sendInterval 0.5ms
+config *.wifiHost1.app[0].messageLength 2000Byte
 config *.wifiHost2.numApps 1
 config *.wifiHost2.app[0].typename UdpSink
 config *.wifiHost2.app[0].localPort 4000
@@ -61,23 +65,23 @@ scalar FragmentationShowcase.wifiHost1.lo[0] packetDropInterfaceDown:count 0
 scalar FragmentationShowcase.wifiHost1.lo[0] packetDropInterfaceDown:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost1.lo[0] packetDropNoCarrier:count 0
 scalar FragmentationShowcase.wifiHost1.lo[0] packetDropNoCarrier:sum(packetBytes) 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:last 100
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:last 99
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:max 100
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:timeavg 94.217309531776
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:last 131200
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueLength:timeavg 94.197745615008
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:last 129888
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:max 131200
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:timeavg 123613.11010569011
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPackets:count 1139
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:sum 1494368
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueBitLength:timeavg 123587.4422468905
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPackets:count 1118
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:sum 1466816
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPackets:count 2000
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:sum 2624000
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue droppedPacketsQueueOverflow:count 761
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue droppedPacketLengthsQueueOverflow:sum 998432
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue droppedPacketsQueueOverflow:count 783
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue droppedPacketLengthsQueueOverflow:sum 1027296
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:max 2
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:timeavg 1.585578343456
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.contention channelAccessGranted:count 1517
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.contention stateChanged:count 12240
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess channelOwnershipChanged:count 3034
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:timeavg 1.598856191264
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.contention channelAccessGranted:count 1494
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.contention stateChanged:count 12058
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess channelOwnershipChanged:count 2987
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.originatorMacDataService packetAggregated:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.originatorMacDataService packetFragmented:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.recipientMacDataService packetDeaggregated:count 0
@@ -85,37 +89,37 @@ scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.recipientMacDataService p
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.recipientMacDataService packetDropDuplicateDetected:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.recipientMacDataService packetDropDuplicateDetected:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.recoveryProcedure retryLimitReached:count 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceFinished:count 1517
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeer:count 1138
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeer:sum(packetBytes) 15932
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeerUnicast:count 1138
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeerUnicast:sum(packetBytes) 15932
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceFinished:count 1493
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeer:count 1116
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeer:sum(packetBytes) 15624
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeerUnicast:count 1116
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeerUnicast:sum(packetBytes) 15624
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeerMulticast:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeerMulticast:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:sum(packetBytes) 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:count 1138
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:sum(packetBytes) 15932
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeer:count 1517
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeer:sum(packetBytes) 248788
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerUnicast:count 1517
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerUnicast:sum(packetBytes) 248788
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:count 1116
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:sum(packetBytes) 15624
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeer:count 1494
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeer:sum(packetBytes) 245016
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerUnicast:count 1494
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerUnicast:sum(packetBytes) 245016
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerMulticast:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerMulticast:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerBroadcast:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerBroadcast:sum(packetBytes) 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerWithRetry:count 379
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerWithRetry:sum(packetBytes) 62156
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerWithoutRetry:count 1138
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerWithoutRetry:sum(packetBytes) 186632
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetDrop:count 761
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetDrop:sum(packetBytes) 124804
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerWithRetry:count 377
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerWithRetry:sum(packetBytes) 61828
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerWithoutRetry:count 1117
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetSentToPeerWithoutRetry:sum(packetBytes) 183188
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetDrop:count 783
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetDrop:sum(packetBytes) 128412
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetDropNotAddressedToUs:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetDropNotAddressedToUs:sum(packetBytes) 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetDropQueueOverflow:count 761
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetDropQueueOverflow:sum(packetBytes) 124804
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetDropQueueOverflow:count 783
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetDropQueueOverflow:sum(packetBytes) 128412
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetDropRetryLimitReached:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf packetDropRetryLimitReached:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf linkBroken:count 0
@@ -127,22 +131,22 @@ scalar FragmentationShowcase.wifiHost1.wlan[0].mac frameRetryLimitReached:count 
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac frameRetryLimitReached:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac frameDroppedBeforeTx:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac frameDroppedBeforeTx:sum(packetBytes) 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetReceivedFromLower:count 1188
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetReceivedFromLower:sum(packetBytes) 16632
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetSentToLower:count 1517
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetSentToLower:sum(packetBytes) 248788
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetReceivedFromLower:count 1169
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetReceivedFromLower:sum(packetBytes) 16366
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetSentToLower:count 1494
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetSentToLower:sum(packetBytes) 245016
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetReceivedFromUpper:count 2000
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetReceivedFromUpper:sum(packetBytes) 272000
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetSentToUpper:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetSentToUpper:sum(packetBytes) 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDrop:count 811
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDrop:sum(packetBytes) 125504
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropIncorrectlyReceived:count 50
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropIncorrectlyReceived:sum(packetBytes) 700
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDrop:count 836
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDrop:sum(packetBytes) 129154
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropIncorrectlyReceived:count 53
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropIncorrectlyReceived:sum(packetBytes) 742
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropNotAddressedToUs:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropNotAddressedToUs:sum(packetBytes) 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropQueueOverflow:count 761
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropQueueOverflow:sum(packetBytes) 124804
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropQueueOverflow:count 783
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropQueueOverflow:sum(packetBytes) 128412
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropRetryLimitReached:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropRetryLimitReached:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropDuplicateDetected:count 0
@@ -150,9 +154,9 @@ scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropDuplicateDetected:s
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropOther:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac packetDropOther:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac linkBroken:count 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].radio radioMode:count 3037
-scalar FragmentationShowcase.wifiHost1.wlan[0].radio receptionState:count 5411
-scalar FragmentationShowcase.wifiHost1.wlan[0].radio transmissionState:count 6068
+scalar FragmentationShowcase.wifiHost1.wlan[0].radio radioMode:count 2991
+scalar FragmentationShowcase.wifiHost1.wlan[0].radio receptionState:count 5327
+scalar FragmentationShowcase.wifiHost1.wlan[0].radio transmissionState:count 5976
 scalar FragmentationShowcase.wifiHost1.wlan[0] packetDropInterfaceDown:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0] packetDropInterfaceDown:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost1.wlan[0] packetDropNoCarrier:count 0
@@ -209,42 +213,42 @@ scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.channelAccess.pendingQueu
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:max 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.channelAccess.inProgressFrames queueLength:timeavg 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.channelAccess.contention channelAccessGranted:count 0
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.channelAccess.contention stateChanged:count 11480
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.channelAccess.contention stateChanged:count 11302
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.channelAccess channelOwnershipChanged:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.originatorMacDataService packetAggregated:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.originatorMacDataService packetFragmented:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.recipientMacDataService packetDeaggregated:count 0
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.recipientMacDataService packetDefragmented:count 1138
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.recipientMacDataService packetDropDuplicateDetected:count 50
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.recipientMacDataService packetDropDuplicateDetected:sum(packetBytes) 8200
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.recipientMacDataService packetDefragmented:count 1117
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.recipientMacDataService packetDropDuplicateDetected:count 53
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.recipientMacDataService packetDropDuplicateDetected:sum(packetBytes) 8692
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf.recoveryProcedure retryLimitReached:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf frameSequenceFinished:count 0
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeer:count 1188
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeer:sum(packetBytes) 194832
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerUnicast:count 1188
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerUnicast:sum(packetBytes) 194832
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeer:count 1170
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeer:sum(packetBytes) 191880
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerUnicast:count 1170
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerUnicast:sum(packetBytes) 191880
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerMulticast:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerMulticast:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerBroadcast:sum(packetBytes) 0
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:count 289
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:sum(packetBytes) 47396
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:count 899
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:sum(packetBytes) 147436
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeer:count 1188
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeer:sum(packetBytes) 16632
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeerUnicast:count 1188
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeerUnicast:sum(packetBytes) 16632
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:count 286
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerWithRetry:sum(packetBytes) 46904
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:count 884
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetReceivedFromPeerWithoutRetry:sum(packetBytes) 144976
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeer:count 1169
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeer:sum(packetBytes) 16366
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeerUnicast:count 1169
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeerUnicast:sum(packetBytes) 16366
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeerMulticast:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeerMulticast:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeerBroadcast:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeerBroadcast:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeerWithRetry:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeerWithRetry:sum(packetBytes) 0
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeerWithoutRetry:count 1188
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeerWithoutRetry:sum(packetBytes) 16632
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetDrop:count 50
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetDrop:sum(packetBytes) 8200
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeerWithoutRetry:count 1169
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetSentToPeerWithoutRetry:sum(packetBytes) 16366
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetDrop:count 53
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetDrop:sum(packetBytes) 8692
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetDropNotAddressedToUs:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetDropNotAddressedToUs:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac.dcf packetDropQueueOverflow:count 0
@@ -260,32 +264,32 @@ scalar FragmentationShowcase.wifiHost2.wlan[0].mac frameRetryLimitReached:count 
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac frameRetryLimitReached:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac frameDroppedBeforeTx:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac frameDroppedBeforeTx:sum(packetBytes) 0
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetReceivedFromLower:count 1517
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetReceivedFromLower:sum(packetBytes) 248788
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetSentToLower:count 1188
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetSentToLower:sum(packetBytes) 16632
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetReceivedFromLower:count 1494
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetReceivedFromLower:sum(packetBytes) 245016
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetSentToLower:count 1169
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetSentToLower:sum(packetBytes) 16366
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetReceivedFromUpper:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetReceivedFromUpper:sum(packetBytes) 0
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetSentToUpper:count 1138
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetSentToUpper:sum(packetBytes) 154768
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDrop:count 379
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDrop:sum(packetBytes) 62156
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropIncorrectlyReceived:count 329
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropIncorrectlyReceived:sum(packetBytes) 53956
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetSentToUpper:count 1117
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetSentToUpper:sum(packetBytes) 151912
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDrop:count 377
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDrop:sum(packetBytes) 61828
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropIncorrectlyReceived:count 324
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropIncorrectlyReceived:sum(packetBytes) 53136
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropNotAddressedToUs:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropNotAddressedToUs:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropQueueOverflow:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropQueueOverflow:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropRetryLimitReached:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropRetryLimitReached:sum(packetBytes) 0
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropDuplicateDetected:count 50
-scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropDuplicateDetected:sum(packetBytes) 8200
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropDuplicateDetected:count 53
+scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropDuplicateDetected:sum(packetBytes) 8692
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropOther:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac packetDropOther:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].mac linkBroken:count 0
-scalar FragmentationShowcase.wifiHost2.wlan[0].radio radioMode:count 2379
-scalar FragmentationShowcase.wifiHost2.wlan[0].radio receptionState:count 5411
-scalar FragmentationShowcase.wifiHost2.wlan[0].radio transmissionState:count 4752
+scalar FragmentationShowcase.wifiHost2.wlan[0].radio radioMode:count 2341
+scalar FragmentationShowcase.wifiHost2.wlan[0].radio receptionState:count 5327
+scalar FragmentationShowcase.wifiHost2.wlan[0].radio transmissionState:count 4676
 scalar FragmentationShowcase.wifiHost2.wlan[0] packetDropInterfaceDown:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0] packetDropInterfaceDown:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost2.wlan[0] packetDropNoCarrier:count 0
@@ -306,22 +310,22 @@ scalar FragmentationShowcase.wifiHost2.ipv4.ip packetDropPacketTooBig:count 0
 scalar FragmentationShowcase.wifiHost2.ipv4.ip packetDropPacketTooBig:sum(packetBytes) 0
 scalar FragmentationShowcase.wifiHost2.ipv4.ip packetDropUndefined:count 0
 scalar FragmentationShowcase.wifiHost2.ipv4.ip packetDropUndefined:sum(packetBytes) 0
-scalar FragmentationShowcase.wifiHost2.udp packetReceived:count 1138
-scalar FragmentationShowcase.wifiHost2.udp packetReceived:sum(packetBytes) 122904
+scalar FragmentationShowcase.wifiHost2.udp packetReceived:count 1117
+scalar FragmentationShowcase.wifiHost2.udp packetReceived:sum(packetBytes) 120636
 scalar FragmentationShowcase.wifiHost2.udp packetSent:count 0
 scalar FragmentationShowcase.wifiHost2.udp packetSent:sum(packetBytes) 0
-scalar FragmentationShowcase.wifiHost2.udp passedUpPk:count 1138
+scalar FragmentationShowcase.wifiHost2.udp passedUpPk:count 1117
 scalar FragmentationShowcase.wifiHost2.udp droppedPkWrongPort:count 0
 scalar FragmentationShowcase.wifiHost2.udp droppedPkBadChecksum:count 0
-scalar FragmentationShowcase.wifiHost2.app[0] packetReceived:count 1138
-scalar FragmentationShowcase.wifiHost2.app[0] packetReceived:sum(packetBytes) 113800
-scalar FragmentationShowcase.radioMedium.propagation "Arrival computation count" 2705
-scalar FragmentationShowcase.radioMedium "transmission count" 2705
-scalar FragmentationShowcase.radioMedium "signal send count" 2705
-scalar FragmentationShowcase.radioMedium "reception computation count" 2705
-scalar FragmentationShowcase.radioMedium "interference computation count" 10824
-scalar FragmentationShowcase.radioMedium "reception decision computation count" 2705
-scalar FragmentationShowcase.radioMedium "listening decision computation count" 5414
+scalar FragmentationShowcase.wifiHost2.app[0] packetReceived:count 1117
+scalar FragmentationShowcase.wifiHost2.app[0] packetReceived:sum(packetBytes) 111700
+scalar FragmentationShowcase.radioMedium.propagation "Arrival computation count" 2663
+scalar FragmentationShowcase.radioMedium "transmission count" 2663
+scalar FragmentationShowcase.radioMedium "signal send count" 2663
+scalar FragmentationShowcase.radioMedium "reception computation count" 2663
+scalar FragmentationShowcase.radioMedium "interference computation count" 10656
+scalar FragmentationShowcase.radioMedium "reception decision computation count" 2663
+scalar FragmentationShowcase.radioMedium "listening decision computation count" 5330
 scalar FragmentationShowcase.radioMedium "reception cache hit" 85.71428571428571
 scalar FragmentationShowcase.radioMedium "interference cache hit" 66.66666666666667
 scalar FragmentationShowcase.radioMedium "noise cache hit" 0
@@ -335,19 +339,19 @@ scalar FragmentationShowcase.wifiHost1.app[0] rcvdPkLifetime:stats:stddev nan
 scalar FragmentationShowcase.wifiHost1.app[0] rcvdPkLifetime:stats:min nan
 scalar FragmentationShowcase.wifiHost1.app[0] rcvdPkLifetime:stats:max nan
 scalar FragmentationShowcase.wifiHost1.app[0] rcvdPkLifetime:stats:numbins 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:count 1139
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:sumweights 1139
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:mean 0.07973073707794205
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:stddev 0.027813553991709095
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:count 1118
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:sumweights 1118
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:mean 0.07891524652505189
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:stddev 0.027837923333864336
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:min 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:max 0.145597479136
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:max 0.144715832544
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:numbins 73
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:rangemin 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:rangemax 0.14600000000000002
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:underflows 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram:overflows 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:histogram:count 1139
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:histogram:sumweights 1139
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:histogram:count 1118
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:histogram:sumweights 1118
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:histogram:mean 1312
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:histogram:stddev 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:histogram:min 1312
@@ -379,10 +383,10 @@ scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueu
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:histogram:rangemax 1313
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:histogram:underflows 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue incomingPacketLengths:histogram:overflows 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram:count 1138
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram:sumweights 1138
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram:mean 0.001392920121757469
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram:stddev 0.002574448832095281
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram:count 1116
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram:sumweights 1116
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram:mean 0.0014322419437419354
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram:stddev 0.002740576371652653
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram:min 0.000127397088
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram:max 0.052914191264
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram:numbins 53
@@ -390,19 +394,19 @@ scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressF
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram:rangemax 0.053000000000000005
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram:underflows 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram:overflows 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:count 1517
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:sumweights 1517
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:mean 0.0001297962334502307
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:stddev 4.158639688828079e-06
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:count 1493
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:sumweights 1493
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:mean 0.00012855937723241795
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:stddev 2.0004197283744812e-06
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:min 0.000127397088
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:max 0.000137
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:numbins 74
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:rangemin 0.00012480000000000002
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:rangemax 0.00013960000000000003
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:max 0.000132
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:numbins 70
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:rangemin 0.00012620000000000003
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:rangemax 0.00013320000000000004
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:underflows 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram:overflows 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceNumPackets:histogram:count 1517
-scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceNumPackets:histogram:sumweights 1517
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceNumPackets:histogram:count 1493
+scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceNumPackets:histogram:sumweights 1493
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceNumPackets:histogram:mean 2
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceNumPackets:histogram:stddev 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceNumPackets:histogram:min 2
@@ -423,8 +427,8 @@ scalar FragmentationShowcase.wifiHost1.wlan[0].radio radioChannel:histogram:rang
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio radioChannel:histogram:rangemax 0.5
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio radioChannel:histogram:underflows 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio radioChannel:histogram:overflows 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:histogram:count 1188
-scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:histogram:sumweights 1188
+scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:histogram:count 1169
+scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:histogram:sumweights 1169
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:histogram:mean 17.84547201845912
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:histogram:stddev 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:histogram:min 17.84547201845912
@@ -434,8 +438,8 @@ scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:histogram:rangemin 
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:histogram:rangemax 18.36
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:histogram:underflows 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:histogram:overflows 0
-scalar FragmentationShowcase.wifiHost1.wlan[0].radio packetErrorRate:histogram:count 1188
-scalar FragmentationShowcase.wifiHost1.wlan[0].radio packetErrorRate:histogram:sumweights 1188
+scalar FragmentationShowcase.wifiHost1.wlan[0].radio packetErrorRate:histogram:count 1169
+scalar FragmentationShowcase.wifiHost1.wlan[0].radio packetErrorRate:histogram:sumweights 1169
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio packetErrorRate:histogram:mean 0.03684021756825462
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio packetErrorRate:histogram:stddev 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio packetErrorRate:histogram:min 0.03684021756825462
@@ -555,8 +559,8 @@ scalar FragmentationShowcase.wifiHost2.wlan[0].radio radioChannel:histogram:rang
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio radioChannel:histogram:rangemax 0.5
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio radioChannel:histogram:underflows 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio radioChannel:histogram:overflows 0
-scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:histogram:count 1517
-scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:histogram:sumweights 1517
+scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:histogram:count 1494
+scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:histogram:sumweights 1494
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:histogram:mean 17.84547201845912
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:histogram:stddev 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:histogram:min 17.84547201845912
@@ -566,8 +570,8 @@ scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:histogram:rangemin 
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:histogram:rangemax 18.36
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:histogram:underflows 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:histogram:overflows 0
-scalar FragmentationShowcase.wifiHost2.wlan[0].radio packetErrorRate:histogram:count 1517
-scalar FragmentationShowcase.wifiHost2.wlan[0].radio packetErrorRate:histogram:sumweights 1517
+scalar FragmentationShowcase.wifiHost2.wlan[0].radio packetErrorRate:histogram:count 1494
+scalar FragmentationShowcase.wifiHost2.wlan[0].radio packetErrorRate:histogram:sumweights 1494
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio packetErrorRate:histogram:mean 0.23106721262853702
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio packetErrorRate:histogram:stddev 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio packetErrorRate:histogram:min 0.23106721262853702
@@ -599,15 +603,15 @@ scalar FragmentationShowcase.wifiHost2.wlan[0].radio symbolErrorRate:histogram:r
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio symbolErrorRate:histogram:rangemax 1
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio symbolErrorRate:histogram:underflows 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio symbolErrorRate:histogram:overflows 0
-scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:count 1138
-scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:sumweights 1138
-scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:mean 0.08100774259908611
-scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:stddev 0.02791425492159323
+scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:count 1117
+scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:sumweights 1117
+scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:mean 0.08017909623237958
+scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:stddev 0.027940532366043748
 scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:min 8.2698544e-05
-scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:max 0.146292368944
-scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:numbins 74
+scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:max 0.14554411944
+scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:numbins 73
 scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:rangemin 0
-scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:rangemax 0.14800000000000002
+scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:rangemax 0.14600000000000002
 scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:underflows 0
 scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram:overflows 0
 statistic FragmentationShowcase.wifiHost1.app[0] rcvdPkLifetime:stats
@@ -619,13 +623,13 @@ field max nan
 field sum 0
 field sqrsum 0
 statistic FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue queueingTime:histogram
-field count 1139
-field mean 0.07973073707794205
-field stddev 0.027813553991709095
+field count 1118
+field mean 0.07891524652505189
+field stddev 0.027837923333864336
 field min 0
-field max 0.145597479136
-field sum 90.813309531776
-field sqrsum 8.120961833525179
+field max 0.144715832544
+field sum 88.227245615008
+field sqrsum 7.8280939606151945
 bin	-inf	0
 bin	0	7
 bin	0.002	0
@@ -656,62 +660,62 @@ bin	0.05	2
 bin	0.052000000000000005	4
 bin	0.054	0
 bin	0.056	7
-bin	0.058	1
-bin	0.06	17
-bin	0.062	26
-bin	0.064	14
-bin	0.066	92
-bin	0.068	79
-bin	0.07	37
-bin	0.07200000000000001	38
-bin	0.074	89
-bin	0.076	82
-bin	0.078	31
-bin	0.08	22
-bin	0.082	28
-bin	0.084	36
-bin	0.08600000000000001	46
-bin	0.088	68
-bin	0.09	41
-bin	0.092	39
+bin	0.058	0
+bin	0.06	7
+bin	0.062	32
+bin	0.064	30
+bin	0.066	61
+bin	0.068	54
+bin	0.07	56
+bin	0.07200000000000001	90
+bin	0.074	83
+bin	0.076	67
+bin	0.078	52
+bin	0.08	78
+bin	0.082	29
+bin	0.084	26
+bin	0.08600000000000001	47
+bin	0.088	30
+bin	0.09	3
+bin	0.092	18
 bin	0.094	6
-bin	0.096	6
-bin	0.098	27
-bin	0.1	18
-bin	0.10200000000000001	8
-bin	0.10400000000000001	5
-bin	0.106	2
+bin	0.096	17
+bin	0.098	6
+bin	0.1	14
+bin	0.10200000000000001	14
+bin	0.10400000000000001	9
+bin	0.106	10
 bin	0.108	4
-bin	0.11	2
-bin	0.112	5
-bin	0.114	19
-bin	0.116	11
-bin	0.11800000000000001	1
+bin	0.11	12
+bin	0.112	23
+bin	0.114	1
+bin	0.116	0
+bin	0.11800000000000001	0
 bin	0.12000000000000001	0
 bin	0.12200000000000001	0
-bin	0.12400000000000001	1
+bin	0.124	0
 bin	0.126	0
-bin	0.128	9
-bin	0.13	5
-bin	0.132	7
-bin	0.134	5
-bin	0.136	3
-bin	0.138	8
-bin	0.14	22
+bin	0.128	0
+bin	0.13	3
+bin	0.132	6
+bin	0.134	10
+bin	0.136	11
+bin	0.138	10
+bin	0.14	27
 bin	0.14200000000000002	26
-bin	0.14400000000000002	14
+bin	0.14400000000000002	7
 bin	0.14600000000000002	0
 statistic FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue outgoingPacketLengths:histogram
-field count 1139
+field count 1118
 field mean 1312
 field stddev 0
 field min 1312
 field max 1312
-field sum 1494368
-field sqrsum 1960610816
+field sum 1466816
+field sqrsum 1924462592
 bin	-inf	0
 bin	1311	0
-bin	1312	1139
+bin	1312	1118
 bin	1313	0
 statistic FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.pendingQueue flowQueueingTime:histogram
 field count 0
@@ -737,45 +741,45 @@ bin	1311	0
 bin	1312	2000
 bin	1313	0
 statistic FragmentationShowcase.wifiHost1.wlan[0].mac.dcf.channelAccess.inProgressFrames queueingTime:histogram
-field count 1138
-field mean 0.001392920121757469
-field stddev 0.002574448832095281
+field count 1116
+field mean 0.0014322419437419354
+field stddev 0.002740576371652653
 field min 0.000127397088
 field max 0.052914191264
-field sum 1.58514309856
-field sqrsum 0.009743771297029481
+field sum 1.598382009216
+field sqrsum 0.010663765872201478
 bin	-inf	0
-bin	0	696
-bin	0.001	266
+bin	0	682
+bin	0.001	249
 bin	0.002	87
-bin	0.003	41
-bin	0.004	22
-bin	0.005	8
-bin	0.006	3
-bin	0.007	0
-bin	0.008	4
+bin	0.003	45
+bin	0.004	26
+bin	0.005	6
+bin	0.006	5
+bin	0.007	1
+bin	0.008	6
 bin	0.009000000000000001	5
 bin	0.010000000000000002	0
 bin	0.011000000000000001	0
 bin	0.012000000000000002	0
 bin	0.013000000000000001	0
-bin	0.014000000000000002	2
-bin	0.015000000000000003	1
-bin	0.016	1
+bin	0.014000000000000002	0
+bin	0.015000000000000003	0
+bin	0.016	0
 bin	0.017	0
 bin	0.018000000000000002	0
 bin	0.019000000000000003	0
-bin	0.02	0
+bin	0.020000000000000004	0
 bin	0.021	0
 bin	0.022000000000000002	0
 bin	0.023	0
 bin	0.024	0
 bin	0.025	0
 bin	0.026000000000000002	0
-bin	0.027000000000000003	0
-bin	0.028000000000000004	0
-bin	0.029	0
-bin	0.030000000000000002	0
+bin	0.027000000000000003	1
+bin	0.028000000000000004	1
+bin	0.029000000000000005	0
+bin	0.030000000000000006	0
 bin	0.031	0
 bin	0.032	0
 bin	0.033	0
@@ -784,116 +788,112 @@ bin	0.035	0
 bin	0.036000000000000004	0
 bin	0.037000000000000005	0
 bin	0.038000000000000006	0
-bin	0.03900000000000001	0
+bin	0.039	0
 bin	0.04	0
 bin	0.041	0
 bin	0.042	0
 bin	0.043000000000000003	0
-bin	0.044	0
-bin	0.045	0
-bin	0.046	0
-bin	0.047	0
-bin	0.048	0
+bin	0.044000000000000004	0
+bin	0.045000000000000005	0
+bin	0.046000000000000006	0
+bin	0.04700000000000001	0
+bin	0.04800000000000001	0
 bin	0.049	0
 bin	0.05	1
 bin	0.051000000000000004	0
 bin	0.052000000000000005	1
 bin	0.053000000000000005	0
 statistic FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceDuration:histogram
-field count 1517
-field mean 0.0001297962334502307
-field stddev 4.158639688828079e-06
+field count 1493
+field mean 0.00012855937723241795
+field stddev 2.0004197283744812e-06
 field min 0.000127397088
-field max 0.000137
-field sum 0.19690088614399998
-field sqrsum 2.5583211519141143e-05
+field max 0.000132
+field sum 0.19193915020799998
+field sqrsum 2.468154812246179e-05
 bin	-inf	0
-bin	0.00012480000000000002	0
-bin	0.00012500000000000003	0
-bin	0.00012520000000000003	0
-bin	0.0001254	0
-bin	0.00012560000000000002	0
-bin	0.00012580000000000002	0
-bin	0.00012600000000000003	0
 bin	0.00012620000000000003	0
+bin	0.00012630000000000003	0
 bin	0.00012640000000000004	0
-bin	0.00012660000000000001	0
+bin	0.00012650000000000004	0
+bin	0.00012660000000000004	0
+bin	0.00012670000000000004	0
 bin	0.00012680000000000002	0
+bin	0.00012690000000000002	0
 bin	0.00012700000000000002	0
-bin	0.00012720000000000003	1138
+bin	0.00012710000000000003	0
+bin	0.00012720000000000003	0
+bin	0.00012730000000000003	1116
 bin	0.00012740000000000003	0
+bin	0.00012750000000000004	0
 bin	0.00012760000000000004	0
-bin	0.00012780000000000002	0
+bin	0.00012770000000000004	0
+bin	0.00012780000000000004	0
+bin	0.00012790000000000002	0
 bin	0.00012800000000000002	0
+bin	0.00012810000000000002	0
 bin	0.00012820000000000003	0
+bin	0.00012830000000000003	0
 bin	0.00012840000000000003	0
+bin	0.00012850000000000003	0
 bin	0.00012860000000000004	0
-bin	0.00012880000000000001	0
-bin	0.00012900000000000002	0
+bin	0.00012870000000000004	0
+bin	0.00012880000000000004	0
+bin	0.00012890000000000004	0
+bin	0.00012900000000000005	0
+bin	0.00012910000000000002	0
 bin	0.00012920000000000002	0
+bin	0.00012930000000000003	0
 bin	0.00012940000000000003	0
+bin	0.00012950000000000003	0
 bin	0.00012960000000000003	0
+bin	0.00012970000000000004	0
 bin	0.00012980000000000004	0
-bin	0.00013000000000000002	0
+bin	0.00012990000000000004	0
+bin	0.00013000000000000004	0
+bin	0.00013010000000000005	0
 bin	0.00013020000000000002	0
+bin	0.00013030000000000002	0
 bin	0.00013040000000000003	0
+bin	0.00013050000000000003	0
 bin	0.00013060000000000003	0
+bin	0.00013070000000000003	0
 bin	0.00013080000000000004	0
+bin	0.00013090000000000004	0
 bin	0.00013100000000000004	0
-bin	0.00013120000000000002	0
+bin	0.00013110000000000004	0
+bin	0.00013120000000000004	0
+bin	0.00013130000000000002	0
 bin	0.00013140000000000002	0
+bin	0.00013150000000000003	0
 bin	0.00013160000000000003	0
+bin	0.00013170000000000003	0
 bin	0.00013180000000000003	0
+bin	0.00013190000000000003	377
 bin	0.00013200000000000004	0
-bin	0.00013220000000000001	0
+bin	0.00013210000000000004	0
+bin	0.00013220000000000004	0
+bin	0.00013230000000000004	0
 bin	0.00013240000000000002	0
+bin	0.00013250000000000002	0
 bin	0.00013260000000000002	0
+bin	0.00013270000000000003	0
 bin	0.00013280000000000003	0
+bin	0.00013290000000000003	0
 bin	0.00013300000000000003	0
+bin	0.00013310000000000004	0
 bin	0.00013320000000000004	0
-bin	0.00013340000000000002	0
-bin	0.00013360000000000002	0
-bin	0.00013380000000000003	0
-bin	0.00013400000000000003	0
-bin	0.00013420000000000004	0
-bin	0.00013440000000000001	0
-bin	0.00013460000000000002	0
-bin	0.00013480000000000002	0
-bin	0.00013500000000000003	0
-bin	0.00013520000000000003	0
-bin	0.00013540000000000004	0
-bin	0.00013560000000000002	0
-bin	0.00013580000000000002	0
-bin	0.00013600000000000003	0
-bin	0.00013620000000000003	0
-bin	0.00013640000000000004	0
-bin	0.0001366	0
-bin	0.00013680000000000002	379
-bin	0.00013700000000000002	0
-bin	0.00013720000000000003	0
-bin	0.00013740000000000003	0
-bin	0.00013760000000000004	0
-bin	0.00013780000000000002	0
-bin	0.00013800000000000002	0
-bin	0.00013820000000000003	0
-bin	0.00013840000000000003	0
-bin	0.00013860000000000004	0
-bin	0.00013880000000000004	0
-bin	0.00013900000000000002	0
-bin	0.00013920000000000002	0
-bin	0.00013940000000000003	0
-bin	0.00013960000000000003	0
 statistic FragmentationShowcase.wifiHost1.wlan[0].mac.dcf frameSequenceNumPackets:histogram
-field count 1517
+field count 1493
 field mean 2
 field stddev 0
 field min 2
 field max 2
-field sum 3034
-field sqrsum 6068
+field sum 2986
+field sqrsum 5972
 bin	-inf	0
 bin	1	0
-bin	2	1517
+bin	2	1493
 bin	3	0
 statistic FragmentationShowcase.wifiHost1.wlan[0].radio radioChannel:histogram
 field count 1
@@ -956,13 +956,13 @@ bin	0.45999999999999996	0
 bin	0.48	0
 bin	0.5	0
 statistic FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:histogram
-field count 1188
+field count 1169
 field mean 17.84547201845912
 field stddev 0
 field min 17.84547201845912
 field max 17.84547201845912
-field sum 21200.420757929434
-field sqrsum 378331.5154151896
+field sum 20861.35678957871
+field sqrsum 372280.75885551906
 bin	-inf	0
 bin	17.34	0
 bin	17.36	0
@@ -989,7 +989,7 @@ bin	17.76	0
 bin	17.78	0
 bin	17.8	0
 bin	17.82	0
-bin	17.84	1188
+bin	17.84	1169
 bin	17.86	0
 bin	17.88	0
 bin	17.9	0
@@ -1017,18 +1017,18 @@ bin	18.32	0
 bin	18.34	0
 bin	18.36	0
 statistic FragmentationShowcase.wifiHost1.wlan[0].radio packetErrorRate:histogram
-field count 1188
+field count 1169
 field mean 0.03684021756825462
 field stddev 0
 field min 0.03684021756825462
 field max 0.03684021756825462
-field sum 43.766178471086484
-field sqrsum 1.6123555370058875
+field sum 43.06621433728965
+field sqrsum 1.586568706026837
 bin	-inf	0
 bin	0	0
 bin	0.01	0
 bin	0.02	0
-bin	0.03	1188
+bin	0.03	1169
 bin	0.04	0
 bin	0.05	0
 bin	0.06	0
@@ -1240,13 +1240,13 @@ bin	0.45999999999999996	0
 bin	0.48	0
 bin	0.5	0
 statistic FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:histogram
-field count 1517
+field count 1494
 field mean 17.84547201845912
 field stddev 0
 field min 17.84547201845912
 field max 17.84547201845912
-field sum 27071.581052002486
-field sqrsum 483105.1421589584
+field sum 26661.135195577925
+field sqrsum 475780.54211304145
 bin	-inf	0
 bin	17.34	0
 bin	17.36	0
@@ -1273,7 +1273,7 @@ bin	17.76	0
 bin	17.78	0
 bin	17.8	0
 bin	17.82	0
-bin	17.84	1517
+bin	17.84	1494
 bin	17.86	0
 bin	17.88	0
 bin	17.9	0
@@ -1301,13 +1301,13 @@ bin	18.32	0
 bin	18.34	0
 bin	18.36	0
 statistic FragmentationShowcase.wifiHost2.wlan[0].radio packetErrorRate:histogram
-field count 1517
+field count 1494
 field mean 0.23106721262853702
 field stddev 0
 field min 0.23106721262853702
 field max 0.23106721262853702
-field sum 350.5289615574907
-field sqrsum 80.99575009266498
+field sum 345.2144156670343
+field sqrsum 79.76773278737078
 bin	-inf	0
 bin	0	0
 bin	0.01	0
@@ -1332,7 +1332,7 @@ bin	0.19	0
 bin	0.2	0
 bin	0.21	0
 bin	0.22	0
-bin	0.23	1517
+bin	0.23	1494
 bin	0.24	0
 bin	0.25	0
 bin	0.26	0
@@ -1407,13 +1407,13 @@ bin	-inf	0
 bin	0	0
 bin	1	0
 statistic FragmentationShowcase.wifiHost2.app[0] endToEndDelay:histogram
-field count 1138
-field mean 0.08100774259908611
-field stddev 0.02791425492159323
+field count 1117
+field mean 0.08017909623237958
+field stddev 0.027940532366043748
 field min 8.2698544e-05
-field max 0.146292368944
-field sum 92.18681107776
-field sqrsum 8.353802261657847
+field max 0.14554411944
+field sum 89.56005049156799
+field sqrsum 8.052075364310303
 bin	-inf	0
 bin	0	6
 bin	0.002	0
@@ -1445,51 +1445,50 @@ bin	0.052000000000000005	1
 bin	0.054	5
 bin	0.056	7
 bin	0.058	0
-bin	0.06	3
-bin	0.062	28
-bin	0.064	18
-bin	0.066	41
-bin	0.068	119
-bin	0.07	39
-bin	0.07200000000000001	34
-bin	0.074	73
-bin	0.076	73
-bin	0.078	51
-bin	0.08	31
-bin	0.082	23
-bin	0.084	43
+bin	0.06	0
+bin	0.062	15
+bin	0.064	37
+bin	0.066	45
+bin	0.068	52
+bin	0.07	63
+bin	0.07200000000000001	70
+bin	0.074	86
+bin	0.076	75
+bin	0.078	58
+bin	0.08	67
+bin	0.082	56
+bin	0.084	26
 bin	0.08600000000000001	18
-bin	0.088	71
-bin	0.09	59
-bin	0.092	38
-bin	0.094	14
-bin	0.096	12
-bin	0.098	14
-bin	0.1	33
-bin	0.10200000000000001	6
-bin	0.10400000000000001	7
-bin	0.106	6
-bin	0.108	0
+bin	0.088	55
+bin	0.09	15
+bin	0.092	8
+bin	0.094	17
+bin	0.096	14
+bin	0.098	6
+bin	0.1	6
+bin	0.10200000000000001	22
+bin	0.10400000000000001	9
+bin	0.106	10
+bin	0.108	9
 bin	0.11	5
-bin	0.112	5
-bin	0.114	11
-bin	0.116	16
-bin	0.11800000000000001	7
+bin	0.112	23
+bin	0.114	10
+bin	0.116	0
+bin	0.11800000000000001	0
 bin	0.12000000000000001	0
 bin	0.12200000000000001	0
-bin	0.12400000000000001	0
-bin	0.126	2
-bin	0.128	3
-bin	0.13	9
-bin	0.132	6
-bin	0.134	7
-bin	0.136	3
-bin	0.138	7
-bin	0.14	9
-bin	0.14200000000000002	32
-bin	0.14400000000000002	20
-bin	0.14600000000000002	4
-bin	0.14800000000000002	0
+bin	0.124	0
+bin	0.126	0
+bin	0.128	0
+bin	0.13	0
+bin	0.132	5
+bin	0.134	10
+bin	0.136	11
+bin	0.138	11
+bin	0.14	20
+bin	0.14200000000000002	24
+bin	0.14400000000000002	21
+bin	0.14600000000000002	0
 scalar FragmentationShowcase.wifiHost1.lo[0].lo rcvdPkFromHl:vector(packetBytes):count 0
 scalar FragmentationShowcase.wifiHost1.lo[0].lo rcvdPkFromHl:vector(packetBytes):sum 0
 scalar FragmentationShowcase.wifiHost1.lo[0].lo rcvdPkFromHl:vector(packetBytes):sumweights 0
@@ -2021,15 +2020,15 @@ scalar FragmentationShowcase.wifiHost1.wlan[0].radio transmissionState:vector:mi
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio transmissionState:vector:max -inf
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio transmissionState:vector:starttime nan
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio transmissionState:vector:endtime nan
-scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:vector:count 1188
-scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:vector:sum 21200.420757929434
-scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:vector:sumweights 1188
+scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:vector:count 1169
+scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:vector:sum 20861.35678957871
+scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:vector:sumweights 1169
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:vector:mean 17.84547201845912
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:vector:stddev 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:vector:min 17.84547201845912
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:vector:max 17.84547201845912
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:vector:starttime 0.0006273970880000001
-scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:vector:endtime 0.9996921521920001
+scalar FragmentationShowcase.wifiHost1.wlan[0].radio minSnir:vector:endtime 0.9997416075200003
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio radioChannel:vector:count 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio radioChannel:vector:sum 0
 scalar FragmentationShowcase.wifiHost1.wlan[0].radio radioChannel:vector:sumweights 0
@@ -2759,15 +2758,15 @@ scalar FragmentationShowcase.wifiHost2.wlan[0].radio transmissionState:vector:mi
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio transmissionState:vector:max -inf
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio transmissionState:vector:starttime nan
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio transmissionState:vector:endtime nan
-scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:vector:count 1517
-scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:vector:sum 27071.581052002486
-scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:vector:sumweights 1517
+scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:vector:count 1494
+scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:vector:sum 26661.135195577925
+scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:vector:sumweights 1494
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:vector:mean 17.84547201845912
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:vector:stddev 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:vector:min 17.84547201845912
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:vector:max 17.84547201845912
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:vector:starttime 0.0005826985440000001
-scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:vector:endtime 0.9996474536480002
+scalar FragmentationShowcase.wifiHost2.wlan[0].radio minSnir:vector:endtime 0.9999943060640002
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio radioChannel:vector:count 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio radioChannel:vector:sum 0
 scalar FragmentationShowcase.wifiHost2.wlan[0].radio radioChannel:vector:sumweights 0
@@ -2931,12 +2930,12 @@ scalar FragmentationShowcase.wifiHost2.app[0] packetReceived:vector(packetBytes)
 scalar FragmentationShowcase.wifiHost2.app[0] packetReceived:vector(packetBytes):starttime nan
 scalar FragmentationShowcase.wifiHost2.app[0] packetReceived:vector(packetBytes):endtime nan
 scalar FragmentationShowcase.wifiHost2.app[0] throughput:vector:count 12
-scalar FragmentationShowcase.wifiHost2.app[0] throughput:vector:sum 11223656.041707061
+scalar FragmentationShowcase.wifiHost2.app[0] throughput:vector:sum 10989647.756231703
 scalar FragmentationShowcase.wifiHost2.app[0] throughput:vector:sumweights 12
-scalar FragmentationShowcase.wifiHost2.app[0] throughput:vector:mean 935304.6701422551
-scalar FragmentationShowcase.wifiHost2.app[0] throughput:vector:stddev 223065.8011411363
-scalar FragmentationShowcase.wifiHost2.app[0] throughput:vector:min 360000.00000000006
-scalar FragmentationShowcase.wifiHost2.app[0] throughput:vector:max 1199443.9453873555
+scalar FragmentationShowcase.wifiHost2.app[0] throughput:vector:mean 915803.9796859752
+scalar FragmentationShowcase.wifiHost2.app[0] throughput:vector:stddev 227931.749232618
+scalar FragmentationShowcase.wifiHost2.app[0] throughput:vector:min 368000.00000000006
+scalar FragmentationShowcase.wifiHost2.app[0] throughput:vector:max 1226361.6937908183
 scalar FragmentationShowcase.wifiHost2.app[0] throughput:vector:starttime 0.09015161316800002
 scalar FragmentationShowcase.wifiHost2.app[0] throughput:vector:endtime 1
 scalar FragmentationShowcase.wifiHost2.app[0] endToEndDelay:vector:count 0
