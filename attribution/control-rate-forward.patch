@@ -1,0 +1,107 @@
+diff --git a/src/inet/linklayer/ieee80211/mac/rateselection/Ieee80211PeerModeSelection.cc b/src/inet/linklayer/ieee80211/mac/rateselection/Ieee80211PeerModeSelection.cc
+index 344d07838e..b382e6ba8e 100644
+--- a/src/inet/linklayer/ieee80211/mac/rateselection/Ieee80211PeerModeSelection.cc
++++ b/src/inet/linklayer/ieee80211/mac/rateselection/Ieee80211PeerModeSelection.cc
+@@ -163,5 +163,48 @@ const IIeee80211Mode *selectPeerCompatibleResponseMode(const Ieee80211ModeSet *m
+             negotiated != nullptr ? &negotiated->operation : nullptr);
+ }
+ 
++const IIeee80211Mode *selectAckCtsResponseMode(const Ieee80211ModeSet *modeSet, const Ieee80211Mib *mib,
++        const IIeee80211Mode *elicitingMode, const IIeee80211Mode *configuredMode,
++        bool cts, const MacAddress& peerAddress, ResponseQueryRole role, b responseLength)
++{
++    using Class = IIeee80211Mode::ModulationClass;
++    auto receivedClass = elicitingMode->getModulationClass();
++    // IEEE Std 802.11-2024, 10.6.6.5.2 and 10.6.6.5.4: select the
++    // highest qualifying basic rate, then mandatory rate, and allow an
++    // alternate only when the response airtime and modulation class match.
++    auto referenceRate = elicitingMode->getNonHtReferenceRate();
++    bool highThroughput = receivedClass == Class::HT || receivedClass == Class::VHT;
++    auto matchesClass = [&](const IIeee80211Mode *candidate) {
++        auto modulation = candidate->getModulationClass();
++        if (highThroughput)
++            return modulation == Class::OFDM || modulation == Class::ERP_OFDM;
++        return modulation == receivedClass && candidate->getLegacyPreambleType() == elicitingMode->getLegacyPreambleType();
++    };
++    auto basic = mib ? &mib->getBssRateSet().basic : nullptr;
++    const IIeee80211Mode *primary = nullptr;
++    for (bool useBasic : {true, false}) {
++        if (useBasic && (!basic || !basic->known))
++            continue;
++        for (auto candidate : modeSet->getLegacyOperationalModes()) {
++            auto rate = candidate->getDataMode()->getNetBitrate();
++            bool eligible = useBasic ? basic->legacyRates.count(rate) != 0 : modeSet->getIsMandatory(candidate);
++            if (eligible && matchesClass(candidate) && rate <= referenceRate &&
++                    (!primary || rate > primary->getDataMode()->getNetBitrate()))
++                primary = candidate;
++        }
++        if (primary)
++            break;
++    }
++    if (!primary)
++        throw cRuntimeError("No legal ACK or CTS response mode for '%s'", elicitingMode->getName());
++    if (configuredMode && modeSet->containsMode(configuredMode) && matchesClass(configuredMode) &&
++            configuredMode->getModulationClass() == primary->getModulationClass() &&
++            ((basic && basic->known && basic->legacyRates.count(configuredMode->getDataMode()->getNetBitrate())) ||
++                    modeSet->getIsMandatory(configuredMode)) &&
++            configuredMode->getDuration(responseLength) == primary->getDuration(responseLength))
++        return configuredMode;
++    return primary;
++}
++
+ } // namespace ieee80211
+ } // namespace inet
+diff --git a/src/inet/linklayer/ieee80211/mac/rateselection/Ieee80211PeerModeSelection.h b/src/inet/linklayer/ieee80211/mac/rateselection/Ieee80211PeerModeSelection.h
+index 70af5cddfd..a966e2439f 100644
+--- a/src/inet/linklayer/ieee80211/mac/rateselection/Ieee80211PeerModeSelection.h
++++ b/src/inet/linklayer/ieee80211/mac/rateselection/Ieee80211PeerModeSelection.h
+@@ -43,6 +43,14 @@ INET_API const physicallayer::IIeee80211Mode *selectPeerCompatibleResponseMode(
+         const MacAddress& peerAddress,
+         ResponseQueryRole role);
+ 
++/** Select the ordinary ACK or CTS response using the eliciting PPDU. */
++INET_API const physicallayer::IIeee80211Mode *selectAckCtsResponseMode(
++        const physicallayer::Ieee80211ModeSet *modeSet, const Ieee80211Mib *mib,
++        const physicallayer::IIeee80211Mode *elicitingMode,
++        const physicallayer::IIeee80211Mode *configuredMode,
++        bool cts, const MacAddress& peerAddress, ResponseQueryRole role,
++        units::values::b responseLength = units::values::B(14));
++
+ } // namespace ieee80211
+ } // namespace inet
+ 
+diff --git a/src/inet/linklayer/ieee80211/mac/rateselection/RateSelection.cc b/src/inet/linklayer/ieee80211/mac/rateselection/RateSelection.cc
+index 97f6594039..c9e51b9e55 100644
+--- a/src/inet/linklayer/ieee80211/mac/rateselection/RateSelection.cc
++++ b/src/inet/linklayer/ieee80211/mac/rateselection/RateSelection.cc
+@@ -105,26 +105,14 @@ const IIeee80211Mode *RateSelection::getMode(Packet *packet, const Ptr<const Iee
+ //
+ const IIeee80211Mode *RateSelection::computeResponseAckFrameMode(Packet *packet, const Ptr<const Ieee80211DataOrMgmtHeader>& dataOrMgmtHeader, ResponseQueryRole role)
+ {
+-    if (responseAckFrameMode)
+-        return getPeerCompatibleResponseMode(dataOrMgmtHeader, responseAckFrameMode, role);
+-    else {
+-        auto mode = getMode(packet, dataOrMgmtHeader);
+-        ASSERT(modeSet->containsMode(mode));
+-        auto responseMode = modeSet->getIsMandatory(mode) ? mode : modeSet->getSlowerMandatoryMode(mode); // TODO BSSBasicRateSet
+-        return getPeerCompatibleResponseMode(dataOrMgmtHeader, responseMode, role);
+-    }
++    auto peer = role == ResponseQueryRole::PREDICT ? dataOrMgmtHeader->getReceiverAddress() : dataOrMgmtHeader->getTransmitterAddress();
++    return selectAckCtsResponseMode(modeSet, mib, getMode(packet, dataOrMgmtHeader), responseAckFrameMode, false, peer, role);
+ }
+ 
+ const IIeee80211Mode *RateSelection::computeResponseCtsFrameMode(Packet *packet, const Ptr<const Ieee80211RtsFrame>& rtsFrame, ResponseQueryRole role)
+ {
+-    if (responseCtsFrameMode)
+-        return getPeerCompatibleResponseMode(rtsFrame, responseCtsFrameMode, role);
+-    else {
+-        auto mode = getMode(packet, rtsFrame);
+-        ASSERT(modeSet->containsMode(mode));
+-        auto responseMode = modeSet->getIsMandatory(mode) ? mode : modeSet->getSlowerMandatoryMode(mode); // TODO BSSBasicRateSet
+-        return getPeerCompatibleResponseMode(rtsFrame, responseMode, role);
+-    }
++    auto peer = role == ResponseQueryRole::PREDICT ? rtsFrame->getReceiverAddress() : rtsFrame->getTransmitterAddress();
++    return selectAckCtsResponseMode(modeSet, mib, getMode(packet, rtsFrame), responseCtsFrameMode, true, peer, role);
+ }
+ 
+ // 802.11-1999 Std.
