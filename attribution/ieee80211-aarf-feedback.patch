@@ -1,0 +1,98 @@
+diff --git a/src/inet/linklayer/ieee80211/mac/ratecontrol/AarfRateControl.cc b/src/inet/linklayer/ieee80211/mac/ratecontrol/AarfRateControl.cc
+index 0b2e47b79f..eba2d2314b 100644
+--- a/src/inet/linklayer/ieee80211/mac/ratecontrol/AarfRateControl.cc
++++ b/src/inet/linklayer/ieee80211/mac/ratecontrol/AarfRateControl.cc
+@@ -54,38 +54,45 @@ AarfRateControl::State& AarfRateControl::getState(const MacAddress& receiverAddr
+
+ void AarfRateControl::frameTransmitted(Packet *frame, int retryCount, bool isSuccessful, bool isGivenUp)
+ {
++    Enter_Method("frameTransmitted");
+     State& state = getState(getReceiverAddress(frame));
+-    increaseRateIfTimerIsExpired(state);
+-
+-    if (!isSuccessful && state.probing) { // probing packet failed
+-        state.numberOfConsSuccTransmissions = 0;
+-        state.mode = decreaseRateIfPossible(state.mode);
+-        emitDatarateChangedSignal(state.address, state.mode);
+-        EV_DETAIL << "Decreased rate to " << *state.mode << endl;
+-        multiplyIncreaseThreshold(state, factor);
+-        resetTimer(state);
++    auto previousMode = state.mode;
++    if (isSuccessful) {
++        state.numberOfConsSuccTransmissions = std::min(state.numberOfConsSuccTransmissions + 1, state.increaseThreshold);
++        auto fasterMode = increaseRateIfPossible(state.mode);
++        state.probing = (state.numberOfConsSuccTransmissions >= state.increaseThreshold ||
++                         state.packetTimer >= state.packetTimerThreshold) && fasterMode != state.mode;
++        if (state.probing) {
++            state.mode = fasterMode;
++            state.packetTimer = 0;
++            state.numberOfConsSuccTransmissions = 0;
++        }
++        else
++            state.packetTimer = std::min(state.packetTimer + 1, state.packetTimerThreshold);
+     }
+-    else if (!isSuccessful && retryCount >= decreaseThreshold - 1) { // decreaseThreshold consecutive failed transmissions
++    else {
++        state.packetTimer = std::min(state.packetTimer + 1, state.packetTimerThreshold);
+         state.numberOfConsSuccTransmissions = 0;
+-        state.mode = decreaseRateIfPossible(state.mode);
+-        emitDatarateChangedSignal(state.address, state.mode);
+-        EV_DETAIL << "Decreased rate to " << *state.mode << endl;
+-        resetIncreaseThreshdold(state);
+-        resetTimer(state);
++        if (state.probing) {
++            state.packetTimer = 0;
++            if (retryCount == 1) {
++                state.increaseThreshold = std::min(state.increaseThreshold * factor, double(maxIncreaseThreshold));
++                state.packetTimerThreshold = std::max(int(1.5 * state.increaseThreshold), 30);
++                state.mode = decreaseRateIfPossible(state.mode);
++            }
++        }
++        else {
++            if (retryCount % decreaseThreshold == 0) {
++                resetIncreaseThreshdold(state);
++                state.packetTimerThreshold = 30;
++                state.mode = decreaseRateIfPossible(state.mode);
++            }
++            if (retryCount >= decreaseThreshold)
++                state.packetTimer = 0;
++        }
+     }
+-    else if (isSuccessful && retryCount == 0)
+-        state.numberOfConsSuccTransmissions++;
+-
+-    if (state.numberOfConsSuccTransmissions == state.increaseThreshold) {
+-        state.numberOfConsSuccTransmissions = 0;
+-        state.mode = increaseRateIfPossible(state.mode);
++    if (state.mode != previousMode)
+         emitDatarateChangedSignal(state.address, state.mode);
+-        EV_DETAIL << "Increased rate to " << *state.mode << endl;
+-        resetTimer(state);
+-        state.probing = true;
+-    }
+-    else
+-        state.probing = false;
+ }
+
+ void AarfRateControl::multiplyIncreaseThreshold(State& state, double factor)
+@@ -122,7 +129,6 @@ const IIeee80211Mode *AarfRateControl::getRate(const MacAddress& receiverAddress
+ {
+     Enter_Method("getRate");
+     State& state = getState(receiverAddress);
+-    increaseRateIfTimerIsExpired(state);
+     EV_INFO << "The current mode is " << state.mode << " the net bitrate is " << state.mode->getDataMode()->getNetBitrate() << std::endl;
+     return state.mode;
+ }
+diff --git a/src/inet/linklayer/ieee80211/mac/ratecontrol/AarfRateControl.h b/src/inet/linklayer/ieee80211/mac/ratecontrol/AarfRateControl.h
+index eeb35081f6..08d510964c 100644
+--- a/src/inet/linklayer/ieee80211/mac/ratecontrol/AarfRateControl.h
++++ b/src/inet/linklayer/ieee80211/mac/ratecontrol/AarfRateControl.h
+@@ -24,6 +24,8 @@ class INET_API AarfRateControl : public RateControlBase
+         MacAddress address; // the receiver this state belongs to (for per-station rate attribution)
+         const physicallayer::IIeee80211Mode *mode = nullptr;
+         simtime_t timer = SIMTIME_ZERO;
++        int packetTimer = 0;
++        int packetTimerThreshold = 30;
+         bool probing = false;
+         int increaseThreshold = -1;
+         int numberOfConsSuccTransmissions = 0;
